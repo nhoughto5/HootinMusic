@@ -12,6 +12,9 @@ who isn't signed in, which is what Metricool needs too. The check runs from
 this script, not your browser, so being signed into Google doesn't fool it.
 Drive takes a few minutes to make a thumbnail for a new upload.
 
+The "To record yourself" list ticks off a recording once a file named after
+its post, like "R-4 Wed voice.wav", is in campaign/videos/Recorded/.
+
 The players play the suggested part of each music video, from the files in
 campaign/videos/ named in [videos]. VS Code's built-in browser can't play
 MP4s, so use Chrome or Edge.
@@ -30,6 +33,7 @@ import webbrowser
 import build_csv as bc
 
 VIDEOS = bc.HERE.parent / "videos"
+RECORDED = VIDEOS / "Recorded"
 PORT = 8765
 DAYS = list(bc.DAY_OFFSET)
 _thumbnails = {}  # Drive file id -> (when fetched, image bytes, or None if Drive wouldn't share it)
@@ -73,6 +77,48 @@ def drive_thumbnail(file_id):
         image = None
     _thumbnails[file_id] = (time.time(), image)
     return image
+
+
+def version():
+    """Changes whenever posts.toml is saved or a recording lands in videos/Recorded/, so the page reloads."""
+    recorded = RECORDED.stat().st_mtime_ns if RECORDED.is_dir() else 0
+    return f"{bc.POSTS.stat().st_mtime_ns}-{recorded}"
+
+
+def recording_file(label):
+    """The file in videos/Recorded/ named after this post, like "R-4 Wed.mov" or "R-4 Wed voice.wav"."""
+    if RECORDED.is_dir():
+        for file in sorted(RECORDED.iterdir()):
+            if file.is_file() and (file.stem == label or file.stem.startswith(label + " ")):
+                return file.name
+    return None
+
+
+def render_recordings(pairs):
+    """Every post with something to record, grouped by kind so alike ones can be done together."""
+    groups = {}
+    for index, (week, post) in enumerate(pairs):
+        if post.get("clip", {}).get("record"):
+            groups.setdefault(post["clip"]["record"], []).append((index, week, post))
+    if not groups:
+        return ""
+    done, sections = 0, []
+    for record, posts in groups.items():
+        items = []
+        for index, week, post in posts:
+            label = f"{bc.week_label(week['week'])} {post.get('day', '?')}"
+            file = recording_file(label)
+            done += bool(file)
+            status = f"found {file}" if file else f"save as “{label}”"
+            lines = post["clip"].get("say") or post["clip"].get("steps", [])[:1]
+            items.append(f'<li class="{"done" if file else ""}"><a href="#p{index}">'
+                         f'{html.escape(label.replace("-", "−"))} · {html.escape(post.get("name", "?"))}</a> '
+                         f'<span class="muted">{html.escape(status)}</span>'
+                         f'<span class="lines">{html.escape(" ".join(lines))}</span></li>')
+        sections.append(f'<h4>{html.escape(record)}</h4><ul class="todo">{"".join(items)}</ul>')
+    total = sum(len(posts) for posts in groups.values())
+    return (f'<details class="guide" open><summary>To record yourself: {done} of {total} done</summary>'
+            f'{"".join(sections)}</details>')
 
 
 def render_clip(post, videos):
@@ -230,11 +276,11 @@ def render_page():
   <div class="stat">{html.escape(release.get('ep_title') or 'EP title not set')} · {html.escape(f'{date:%A, %B} {date.day}, {date.year}' if date else 'date not set')}</div>
 </div>
 {f'<details class="kickoff"><summary>To fill in on kickoff day ({len(release_errors)})</summary><ul>{kickoff}</ul></details>' if kickoff else ''}"""
-    return page("Hootin EP posts", summary + guide + calendar + "".join(sections))
+    return page("Hootin EP posts", summary + guide + render_recordings(pairs) + calendar + "".join(sections))
 
 
 def page(title, body):
-    version = bc.POSTS.stat().st_mtime_ns
+    current = version()
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
@@ -263,6 +309,13 @@ mark {{ background:var(--mark); color:inherit; border-radius:3px; padding:0 2px;
           margin-bottom:16px; font-size:14px; }}
 .guide summary, .kickoff summary {{ cursor:pointer; font-weight:600; }}
 .guide ul {{ margin:8px 0 0; padding-left:20px; }}
+.guide h4 {{ margin:12px 0 4px; }}
+.guide .todo {{ list-style:none; padding:0; margin:4px 0 0; }}
+.todo li {{ position:relative; padding-left:22px; margin-bottom:8px; }}
+.todo li::before {{ content:"○"; position:absolute; left:2px; color:var(--muted); }}
+.todo li.done::before {{ content:"✓"; color:var(--ready); font-weight:700; }}
+.todo a {{ color:var(--accent); font-weight:600; }}
+.todo .lines {{ display:block; color:var(--muted); font-size:13px; }}
 .calendar {{ width:100%; border-collapse:collapse; table-layout:fixed; background:var(--card);
             border:1px solid var(--line); border-radius:10px; overflow:hidden; }}
 .calendar th, .calendar td {{ border:1px solid var(--line); padding:6px; vertical-align:top; font-size:12px; }}
@@ -325,7 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {{
 setInterval(async () => {{
   try {{
     const version = await (await fetch('/version')).text();
-    if (version !== '{version}') {{
+    if (version !== '{current}') {{
       try {{ sessionStorage.setItem('scroll', window.scrollY); }} catch (e) {{}}
       location.reload();
     }}
@@ -342,7 +395,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path == "/":
                 self.send_bytes(render_page().encode("utf-8"), "text/html; charset=utf-8")
             elif path == "/version":
-                self.send_bytes(str(bc.POSTS.stat().st_mtime_ns).encode(), "text/plain")
+                self.send_bytes(version().encode(), "text/plain")
             elif path.startswith("/thumb/") and re.fullmatch(r"[\w-]+", path[7:]):
                 image = drive_thumbnail(path[7:])
                 if image:
