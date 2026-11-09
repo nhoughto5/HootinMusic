@@ -18,7 +18,7 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 
 ## R−5 · The story
 
-**Scheduled:** Mon *The story* · Wed *Teaser* · Fri *How to help*
+**Scheduled:** Mon *The story* · Wed *Teaser* · Fri *Pre-save*
 **DM #1, sent by hand on Monday or Tuesday after the story post is up.** The wording is in the DMs section below.
 **Website:** nothing to do. The release page and news post went live on kickoff day, because the site can't schedule posts.
 **Optional Story:** a pre-save link sticker with "Four new songs, [DATE]."

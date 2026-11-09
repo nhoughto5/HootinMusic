@@ -131,13 +131,13 @@ steps = [
 
 [[week.post]]
 day = "Fri"
-name = "How to help"
+name = "Pre-save"
 clip_url = ""
 title = "How to pre-save the new Hootin songs"
 caption = """
-If you've ever wanted to help a small artist, pre-saving is the easiest way. It takes about ten seconds.
+The new songs are up to pre-save.
 
-Open the pre-save link, pick the app you listen on, and the songs show up in your library on [DATE]. That's it, and it genuinely helps.
+Open the link, pick the app you listen on, and they'll be in your library on [DATE].
 
 Pre-save: [LINK]
 """
@@ -145,15 +145,14 @@ Pre-save: [LINK]
 [week.post.clip]
 record = "Voice-over"
 say = [
-  "If you've ever wanted to help a small artist, pre-saving is the easiest way.",
-  "Tap the link, pick the app you listen on, and the songs land in your library on release day.",
-  "That's it. It takes ten seconds.",
+  "The new songs are up to pre-save.",
+  "Tap the link, pick the app you listen on, and they'll be in your library on release day.",
 ]
 parts = [{ video = "Old Glitch", start = "1:49", end = "2:08" }]
 steps = [
   "The “automatic” section (“Our machines will serve you”), with the bar shots. It suits a how-to.",
-  "Your voice over the clip, with the song turned down underneath. Bring the song back up once you've finished.",
-  "Captions on screen of what you say.",
+  "Your voice over the first part of the clip, with the song turned down underneath. Captions on screen of what you say.",
+  "Bring the song back up once you've finished, with lyric captions for the rest.",
 ]
 
 
