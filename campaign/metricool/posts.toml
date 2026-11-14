@@ -55,12 +55,18 @@ every = [
 ]
 # Goes for the posts with a `record`: phone videos, voice-overs and demos.
 recording = [
-  "Record them all in one sitting. It's about an evening's work.",
-  "Phone videos: vertical, on the phone's main (back) camera, propped at eye level. Face a window for light, in a quiet room with fans and music off.",
+  "Record them all in one sitting, at night, in the studio. It's about an evening's work. The full guide, with the reasons, is campaign/recording-guide.md.",
+  "Where: a chair in the middle of the room, facing the doors, with the drums and corner desk 8–10 feet behind you. Not the couch: it's against the wall, so there's no depth behind you.",
+  "Lights: overhead fluorescents off. One ring light about 45° to one side of the phone, a little above eye level, 2–3 feet from your face. The other on the opposite side, turned down to about a third. Both on the same neutral white.",
+  "Background: LED strips behind the drums and corner desk, in the Faster Than Slow sunrise colors (purple and orange). Dimmer than your face, never on it, and not cycling. Light ball off. Window blind down.",
   "Check the background before you film: no photos of your daughter, and nothing with her name on it.",
+  "iPhone: back camera, vertical, 1x, on a tripod at eye level. In Settings > Camera > Record Video, pick 4K at 24 fps and turn HDR Video off. Hold a finger on your face to lock focus and exposure.",
+  "Talking videos: the wireless mic, clipped to your shirt a hand's width below your chin, recording straight into the phone. Turn its noise cancelling off if it has a switch. Speakers off, phone on airplane mode.",
+  "The acoustic take and the voice-overs: your studio mic through the iD44 into your DAW, at 48 kHz. For the acoustic, clap once at the start so Claude can line the sound up with the video.",
+  "Before the real takes, film 10 seconds of talking with the wireless mic and save it in campaign/videos/Recorded/ as “test.mov”. Claude checks the light, framing and sound.",
   "Read the “What to say” points, then say them in your own words. Don't read them out. Do two or three takes and keep the most natural one.",
-  "Start talking straight away, with no “hi” or “so”. The first second decides whether people keep watching.",
-  "Voice-overs: your studio mic, or a phone voice memo held close, in a quiet room. Leave a second of silence before and after.",
+  "Look at the lens, not the screen. Start talking straight away, with no “hi” or “so”. The first second decides whether people keep watching.",
+  "Voice-overs: at the studio desk, into your DAW. Leave a second of silence before and after.",
   "Your own voice only, never text-to-speech.",
   "Put the files in campaign/videos/Recorded/, named after the post, like “R-5 Mon.mov” or “R-4 Wed voice.wav”. Claude cuts them in and times captions to what you say.",
 ]
@@ -351,7 +357,7 @@ record = "Phone video of you playing the opening"
 parts = [{ video = "Stay Deranged", start = "0:34", end = "0:54" }]
 steps = [
   "Play and sing “Please don't tell me it's ok / Or there's nothing wrong with being that way”, on whatever the song opens with. 20–30 seconds. Part 1 is how it goes on the record.",
-  "One take from a fixed spot, framed from the chest up with your hands and the instrument in shot. The phone's own sound is fine. A quiet room matters more than the mic.",
+  "One take, in the same spot as the talking videos, with the phone moved back so you're in frame from the waist up, hands and instrument included. Record the sound in your DAW, mic'd however you'd normally record it, with a clap at the start.",
   "Lyric captions as you sing.",
   "End card, last 2 seconds: “Stay Deranged”.",
   "If you'd rather not: use part 1 from the video with the same lyric captions, ending just as the song lifts.",

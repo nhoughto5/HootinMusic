@@ -61,6 +61,7 @@ The repo is **public**, and the artist chose (2026-11-01) to commit the campaign
 - `src/`, `gatsby-*.js`, `package.json`: the website (committed).
 - `campaign/marketing-plan.md`: the plan.
 - `campaign/content-calendar.md`: by-hand tasks week by week, plus the DMs and other copy.
+- `campaign/recording-guide.md`: how the artist sets up and records the posts they record themselves (room, lights, camera, sound).
 - `campaign/metricool/`:
   - `posts.toml`: the feed posts.
   - `build_csv.py`: builds the import CSV.

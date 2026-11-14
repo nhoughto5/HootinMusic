@@ -90,7 +90,7 @@ Everything here gets finished before a date is picked:
 
 - [ ] Cut **2–3 vertical clips (15–30s)** from each of the four 9:16 videos. Export the audio at 128 kbps or lower, because Instagram rejects anything higher.
 - [ ] Cut **one teaser** that mixes all four songs.
-- [ ] Record the **personal pieces**, in about an evening: two short videos to camera, Stay Deranged's opening played live, an early demo, and four voice-overs. What to record and say is in `metricool/posts.toml`, and the preview marks those posts with ●. Put the files in `videos/Recorded/`.
+- [ ] Record the **personal pieces**, in about an evening: two short videos to camera, Stay Deranged's opening played live, an early demo, and four voice-overs. What to record and say is in `metricool/posts.toml`, and the preview marks those posts with ●. How to set up and record them is in [recording-guide.md](recording-guide.md). Put the files in `videos/Recorded/`.
 - [ ] Cut short looping **Spotify Canvas** clips (3–8s, vertical) from each video.
 - [ ] Upload every clip to **Google Drive**. Share each file as "Anyone with the link" with Editor access, which Metricool requires. Paste each share link into its post's `clip_url` in `metricool/posts.toml`. Keep the files there, shared, until the campaign ends.
 - [ ] Write **every post caption** for the whole campaign, with `[DATE]` and `[LINK]` placeholders. Done: they're in `metricool/posts.toml`.
