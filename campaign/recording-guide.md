@@ -1,6 +1,6 @@
 # Hootin EP: Recording Guide
 
-How to set up and record the eight posts you record yourself. Written 2026-11-14.
+How to set up and record the three posts you film yourself, and get the old video a fourth one uses. Written 2026-11-14. On 2026-11-22 the voice-overs were dropped, and the early demo was swapped for your 2022 Instagram video.
 
 What to say in each one lives in [metricool/posts.toml](metricool/posts.toml). The preview page (`python campaign/metricool/preview.py`) lists them all in its "To record yourself" box, and its "For anything you record yourself" box is the short checklist version of this guide.
 
@@ -9,11 +9,10 @@ What to say in each one lives in [metricool/posts.toml](metricool/posts.toml). T
 | What | Posts | Gear |
 |---|---|---|
 | Two videos to camera | The story (R−5 Mon), Thank you (R+1 Fri) | iPhone and the wireless mic |
-| Stay Deranged's opening, played live | About the song (R−2 Wed) | iPhone, plus studio mic → iD44 → DAW |
-| Four voice-overs | Pre-save (R−5 Fri), Little hands over sound (R−4 Wed), Lena (R−3 Wed), Old Jack (R−3 Fri) | Studio mic → iD44 → DAW |
-| An early demo, screen-recorded | Finally finishing these (R−1 Wed) | The laptop |
+| Stay Deranged's ending, played live | Big ending (R−2 Fri) | iPhone, plus studio mic → iD44 → DAW |
+| Your 2022 Instagram video of Stay Deranged | Finally finishing these (R−1 Wed) | Nothing to film: just get the file |
 
-Do them all in one evening, in the studio.
+Film them all in one evening, in the studio.
 
 ## When: at night
 
@@ -73,9 +72,7 @@ Do them all in one evening, in the studio.
 - You only need one transmitter. Charge the transmitters and the receiver the day before.
 - **Optional safety net:** run the studio mic into your DAW at the same time and clap at the start. If the wireless sound crackles or drops out, Claude uses the DAW recording instead.
 
-**Acoustic take and voice-overs: studio mic → iD44 → DAW,** with the Ableton or Logic project set to 48 kHz, the standard for video.
-- **Acoustic:** mic your voice and instrument the way you normally would. Clap once at the start of the take so Claude can line the sound up with the video.
-- **Voice-overs:** at the studio desk, with no camera.
+**Acoustic take: studio mic → iD44 → DAW,** with the Ableton or Logic project set to 48 kHz, the standard for video. Mic your voice and instrument the way you normally would. Clap once at the start of the take so Claude can line the sound up with the video.
 
 **Every time:** fluorescents off, speakers off, phone on airplane mode.
 
@@ -92,30 +89,24 @@ Do them all in one evening, in the studio.
 
 ### Stay Deranged, played live
 
+Done 2026-11-22: the "Oooo, what a state I'm in" ending, several takes, with the sound recorded in Logic. The post plays the end of one take, then hard-cuts into the finished song's big ending.
 - Same spot and lights. Move the phone back so you're in frame from the waist up, with both hands and the instrument showing.
-- Play and sing "Please don't tell me it's ok / Or there's nothing wrong with being that way", 20–30 seconds.
-- Record the sound in your DAW, with a clap at the start.
+- Record the sound in your DAW, and say "take N" and clap before each take, so Claude can line the sound up with the video.
 
-### The voice-overs
+### The 2022 Instagram video
 
-- Four short lines, on the preview page. Stay close to the written wording: each is timed to fit in the few seconds before a lyric.
-- Leave a second of silence before and after each one.
-- Your own voice only, never text-to-speech.
-
-### The demo
-
-- 5–10 seconds of an early demo or rough mix, ideally of the Seasons bridge.
-- Screen-record the laptop while the old session plays, with the DAW full screen and zoomed in so the waveforms are big. Claude fits it into the vertical frame.
-- Make sure nothing personal shows: file names, other windows, notifications.
-- If there's no demo, skip it. The post falls back to the finished Seasons bridge.
+Done 2026-11-22: you found the original. The post cuts its first chorus against the same chorus in the finished song.
+- **Look for the original first:** your camera roll from 2022, iCloud or Google Photos, or an old phone's backup. It will look and sound better than Instagram's compressed copy.
+- **Otherwise, get it from Instagram:** check the ⋯ menu on the post for a download option. If there isn't one, use Accounts Center → Your information and permissions → Download (or Export) your information. Pick the Instagram account and just your posts, at high quality. Instagram emails a link when the file is ready, which can take a while.
+- **Not a third-party "Instagram downloader" site.** They're unofficial, and the campaign sticks to official tools.
 
 ## The test take
 
-Before the real takes, film 10 seconds of yourself talking with the wireless mic and save it as `campaign/videos/Recorded/test.mov`. Claude checks the light, the framing and the sound, including that the phone really is recording from the wireless mic. Listen back on headphones yourself too.
+Before the real takes, film 10 seconds of yourself talking with the wireless mic and save it as `campaign/videos/SelfRecorded/test.mov`. Claude checks the light, the framing and the sound, including that the phone really is recording from the wireless mic. Listen back on headphones yourself too.
 
 ## Files
 
-- Save everything in `campaign/videos/Recorded/`. It's inside `campaign/videos/`, which git ignores, so none of it reaches the public repo.
-- Name each file after its post: `R-5 Mon.mov`, `R-4 Wed voice.wav`, `R-2 Wed.mov` with its DAW sound as `R-2 Wed audio.wav`.
-- The preview's "To record yourself" box ticks each post off as its file appears.
+- Save everything in `campaign/videos/SelfRecorded/`. It's inside `campaign/videos/`, which git ignores, so none of it reaches the public repo.
+- Name the files however you like, and tell Claude what each one is. Claude adds them to `[videos]` in `posts.toml` and points each post at the right moments.
+- The preview's "To record yourself" box ticks a post off once its footage is wired in and the file is there.
 - Claude then cuts them in and times the captions to what you say.

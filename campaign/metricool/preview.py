@@ -12,10 +12,10 @@ who isn't signed in, which is what Metricool needs too. The check runs from
 this script, not your browser, so being signed into Google doesn't fool it.
 Drive takes a few minutes to make a thumbnail for a new upload.
 
-The "To record yourself" list ticks off a recording once a file named after
-its post, like "R-4 Wed voice.wav", is in campaign/videos/Recorded/.
+The "To record yourself" list ticks off a post once one of its parts plays
+from a file in campaign/videos/SelfRecorded/ that's there.
 
-The players play the suggested part of each music video, from the files in
+The players play the suggested part of each video, from the files in
 campaign/videos/ named in [videos]. VS Code's built-in browser can't play
 MP4s, so use Chrome or Edge.
 """
@@ -33,7 +33,7 @@ import webbrowser
 import build_csv as bc
 
 VIDEOS = bc.HERE.parent / "videos"
-RECORDED = VIDEOS / "Recorded"
+RECORDED = VIDEOS / "SelfRecorded"
 PORT = 8765
 DAYS = list(bc.DAY_OFFSET)
 _thumbnails = {}  # Drive file id -> (when fetched, image bytes, or None if Drive wouldn't share it)
@@ -80,21 +80,19 @@ def drive_thumbnail(file_id):
 
 
 def version():
-    """Changes whenever posts.toml is saved or a recording lands in videos/Recorded/, so the page reloads."""
+    """Changes whenever posts.toml is saved or a file lands in videos/SelfRecorded/, so the page reloads."""
     recorded = RECORDED.stat().st_mtime_ns if RECORDED.is_dir() else 0
     return f"{bc.POSTS.stat().st_mtime_ns}-{recorded}"
 
 
-def recording_file(label):
-    """The file in videos/Recorded/ named after this post, like "R-4 Wed.mov" or "R-4 Wed voice.wav"."""
-    if RECORDED.is_dir():
-        for file in sorted(RECORDED.iterdir()):
-            if file.is_file() and (file.stem == label or file.stem.startswith(label + " ")):
-                return file.name
-    return None
+def recorded_files(post, videos):
+    """The files in videos/SelfRecorded/ that this post's parts play from, if they're there."""
+    paths = [videos.get(part.get("video"), "") for part in post.get("clip", {}).get("parts", [])]
+    return [path.rsplit("/", 1)[-1] for path in paths
+            if path.startswith(f"{RECORDED.name}/") and (VIDEOS / path).is_file()]
 
 
-def render_recordings(pairs):
+def render_recordings(pairs, videos):
     """Every post with something to record, grouped by kind so alike ones can be done together."""
     groups = {}
     for index, (week, post) in enumerate(pairs):
@@ -107,11 +105,11 @@ def render_recordings(pairs):
         items = []
         for index, week, post in posts:
             label = f"{bc.week_label(week['week'])} {post.get('day', '?')}"
-            file = recording_file(label)
-            done += bool(file)
-            status = f"found {file}" if file else f"save as “{label}”"
+            files = recorded_files(post, videos)
+            done += bool(files)
+            status = f"found {', '.join(files)}" if files else f"put it in videos/{RECORDED.name}/"
             lines = post["clip"].get("say") or post["clip"].get("steps", [])[:1]
-            items.append(f'<li class="{"done" if file else ""}"><a href="#p{index}">'
+            items.append(f'<li class="{"done" if files else ""}"><a href="#p{index}">'
                          f'{html.escape(label.replace("-", "−"))} · {html.escape(post.get("name", "?"))}</a> '
                          f'<span class="muted">{html.escape(status)}</span>'
                          f'<span class="lines">{html.escape(" ".join(lines))}</span></li>')
@@ -156,7 +154,7 @@ def render_clip(post, videos):
     record = clip.get("record", "")
     say = "".join(f"<li>{html.escape(line)}</li>" for line in clip.get("say", []))
     steps = "".join(f"<li>{html.escape(step)}</li>" for step in clip.get("steps", []))
-    body = ((f'<p class="record">You record: {html.escape(record)}</p>' if record else "")
+    body = ((f'<p class="record">From you: {html.escape(record)}</p>' if record else "")
             + (f'<div class="say"><h4>What to say</h4><ul>{say}</ul></div>' if say else "")
             + f'<div class="parts{" multi" if len(parts) > 1 else ""}">{"".join(parts)}</div>'
             + (f'<ol class="steps">{steps}</ol>' if steps else ""))
@@ -276,7 +274,7 @@ def render_page():
   <div class="stat">{html.escape(release.get('ep_title') or 'EP title not set')} · {html.escape(f'{date:%A, %B} {date.day}, {date.year}' if date else 'date not set')}</div>
 </div>
 {f'<details class="kickoff"><summary>To fill in on kickoff day ({len(release_errors)})</summary><ul>{kickoff}</ul></details>' if kickoff else ''}"""
-    return page("Hootin EP posts", summary + guide + render_recordings(pairs) + calendar + "".join(sections))
+    return page("Hootin EP posts", summary + guide + render_recordings(pairs, videos) + calendar + "".join(sections))
 
 
 def page(title, body):
