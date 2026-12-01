@@ -171,8 +171,8 @@ main > section ~ section { border-top: 3px double var(--ink); }
 .press-link:hover { color: var(--rust); text-decoration: underline; }
 
 /* ----- Music page entries ----- */
-.release { display: grid; gap: 18px; padding: 26px var(--gutter); }
-.release + .release, .singles { border-top: 3px double var(--ink); }
+.release { display: grid; gap: 18px; padding: 26px var(--gutter); border-top: 3px double var(--ink); }
+.singles { border-top: 3px double var(--ink); }
 @media (min-width: 560px) { .release { grid-template-columns: 176px 1fr; align-items: start; } .release .videos { grid-column: 1 / -1; } }
 .release h2 { font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.1; margin: 0; }
 .release .meta { margin: 6px 0 10px; }
