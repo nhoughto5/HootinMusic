@@ -1,0 +1,85 @@
+[
+  {
+    "slug": "muffin-music",
+    "title": "Muffin Music",
+    "type": "EP",
+    "date": null,
+    "cover": "muffin-music-placeholder.jpg",
+    "tracks": [
+      { "title": "Faster Than Slow" },
+      { "title": "Old Glitch" },
+      { "title": "Stay Deranged" },
+      { "title": "Seasons", "featuring": "Nicole Smith" }
+    ],
+    "story": "Before my daughter was born, I was finishing four songs. The plan was to put them out when she arrived. She showed up six weeks early, and the songs waited. They're finally done.",
+    "mainLink": "",
+    "links": {}
+  },
+  {
+    "slug": "aptitude",
+    "title": "Aptitude",
+    "type": "single",
+    "date": "2023-09-01",
+    "cover": "aptitude.jpg",
+    "tracks": [{ "title": "Aptitude", "featuring": "Sandy Beach" }],
+    "blurb": "This one features my really good friend Sandy Beach, who is an incredible rapper. Aptitude is about two toxic people in a relationship, each accusing the other of being toxic.",
+    "mainLink": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+    "links": {
+      "spotify": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+      "apple": "https://music.apple.com/us/artist/hootin/1540209406"
+    }
+  },
+  {
+    "slug": "exit-conditions",
+    "title": "Exit Conditions",
+    "type": "album",
+    "date": "2021-05-07",
+    "cover": "exit-conditions.jpg",
+    "tracks": [
+      { "title": "Wisdom", "featuring": "Martha Goddard" },
+      { "title": "Gentle Break" },
+      { "title": "Groceries", "featuring": "Ian Crowe" },
+      { "title": "Spaceman" },
+      { "title": "White Lies" },
+      { "title": "Babs" },
+      { "title": "Oh My My" },
+      { "title": "Detonated" },
+      { "title": "Stingy" },
+      { "title": "Pace" },
+      { "title": "Hypnotized" },
+      { "title": "Say What You Will" }
+    ],
+    "mainLink": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+    "links": {
+      "spotify": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+      "apple": "https://music.apple.com/us/artist/hootin/1540209406"
+    },
+    "playlist": "PLLNoaX2PYOknl5siWo4Vu5K8m9JlX5f4x",
+    "credits": {
+      "intro": "Recorded at home in Vancouver, B.C., with the help of a lot of friends, without whom I would be lost:",
+      "names": ["Brin Porter", "Kevin Brown", "Martha Goddard", "Ian Crowe"]
+    }
+  },
+  {
+    "slug": "the-sinclair-session",
+    "title": "The Sinclair Session",
+    "type": "album",
+    "date": "2016-01-10",
+    "cover": "the-sinclair-session.jpg",
+    "tracks": [
+      { "title": "Clockwise" },
+      { "title": "Myself Over" },
+      { "title": "I'm Heavy" },
+      { "title": "Bring You To The Edge" },
+      { "title": "A Movement In Groovequility" },
+      { "title": "The Will" },
+      { "title": "Be Nice To Yourself" },
+      { "title": "747" },
+      { "title": "No Hands" },
+      { "title": "The Man Who Brought Me" }
+    ],
+    "mainLink": "https://tidal.com/album/162054979",
+    "links": { "tidal": "https://tidal.com/album/162054979" },
+    "playlist": "PLJzkwQ6ijj6k"
+  }
+]
