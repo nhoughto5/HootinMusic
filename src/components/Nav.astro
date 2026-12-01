@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import owl from '../assets/owl.png';
+
+const LINKS = [
+  { href: '/music/', label: 'Music' },
+  { href: '/videos/', label: 'Videos' },
+  { href: '/streams/', label: 'Streams' },
+  { href: '/30MinuteJams/', label: '30 Minute Jams' },
+];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<nav class="site-nav" aria-label="Main">
+  <a class="brand" href="/">
+    <Image src={owl} alt="" width={32} height={32} densities={[1, 2]} loading="eager" />
+    <span>Hootin</span>
+  </a>
+  <div class="nav-links">
+    {LINKS.map(link => (
+      <a href={link.href} aria-current={here === link.href ? 'page' : undefined}>{link.label}</a>
+    ))}
+  </div>
+</nav>

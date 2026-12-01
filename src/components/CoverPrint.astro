@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { coverFor } from '../lib/covers';
+import type { Release } from '../lib/releases';
+
+interface Props {
+  release: Release;
+  size: 'hero' | 'entry' | 'thumb';
+  /** Ink stamped over the cover, like "Coming Friday, January 15". */
+  stamp?: string | null;
+}
+
+const WIDTHS = { hero: 236, entry: 160, thumb: 120 } as const;
+const { release, size, stamp } = Astro.props;
+---
+
+<figure class={`print ${size}`}>
+  <Image
+    src={coverFor(release.cover)}
+    alt={`Cover of ${release.title}`}
+    width={WIDTHS[size]}
+    densities={[1, 2]}
+    loading={size === 'hero' ? 'eager' : 'lazy'}
+  />
+  {stamp && <span class="stamp" data-stamp>{stamp}</span>}
+</figure>
+
+<style>
+  figure { margin: 0; }
+</style>
