@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoGrid from '../components/VideoGrid.astro';
+import playlists from '../data/playlists.json';
+import { getPlaylist } from '../lib/videos';
+
+// A playlist that doesn't exist yet, or has nothing public in it, gets no section at all
+const sections = (
+  await Promise.all(playlists.videos.map(async s => ({ title: s.title, videos: await getPlaylist(s.playlist) })))
+).filter(s => s.videos.length > 0);
+---
+
+<Base title="Videos" description="Loops, odd tracks and videos from Hootin." path="/videos/">
+  <section class="page-intro">
+    <h1>Videos</h1>
+  </section>
+  {sections.map(s => (
+    <section>
+      <h2 class="section-title">{s.title}</h2>
+      <VideoGrid videos={s.videos} />
+    </section>
+  ))}
+</Base>

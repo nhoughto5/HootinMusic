@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoGrid from '../components/VideoGrid.astro';
+import playlists from '../data/playlists.json';
+import { getPlaylist } from '../lib/videos';
+
+const INTRO = '30 Minute Jams is a series where I give myself 30 minutes to write and record a quick track';
+const videos = await getPlaylist(playlists.jams);
+---
+
+<Base title="30 Minute Jams" description={`${INTRO}.`} path="/30MinuteJams/">
+  <section class="page-intro">
+    <h1>30 Minute Jams</h1>
+    <p>{INTRO}.</p>
+  </section>
+  <section>
+    <VideoGrid videos={videos} />
+  </section>
+</Base>

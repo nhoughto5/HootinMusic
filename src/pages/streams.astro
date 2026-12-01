@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoGrid from '../components/VideoGrid.astro';
+import playlists from '../data/playlists.json';
+import { getPlaylist } from '../lib/videos';
+
+const videos = await getPlaylist(playlists.streams);
+---
+
+<Base title="Streams" description="Recorded live streams from the studio." path="/streams/">
+  <section class="page-intro">
+    <h1>Streams</h1>
+    <p>Recorded live streams from the studio.</p>
+  </section>
+  <section>
+    <VideoGrid videos={videos} />
+  </section>
+</Base>
