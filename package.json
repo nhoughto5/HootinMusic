@@ -1,61 +1,38 @@
 {
   "name": "hootinmusic",
   "private": true,
-  "description": "Personal Website for Hootin",
-  "version": "0.1.0",
+  "type": "module",
+  "description": "The Hootin website: www.hootinmusic.com",
   "author": "Nick Houghton",
-  "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^1.2.29",
-    "@fortawesome/free-brands-svg-icons": "^5.13.1",
-    "@fortawesome/free-solid-svg-icons": "^5.13.1",
-    "@fortawesome/react-fontawesome": "^0.1.11",
-    "babel-plugin-styled-components": "^1.10.7",
-    "bootstrap": "^4.3.1",
-    "gatsby": "^2.24.2",
-    "gatsby-image": "^2.0.41",
-    "gatsby-plugin-manifest": "^2.0.29",
-    "gatsby-plugin-offline": "^2.0.25",
-    "gatsby-plugin-react-helmet": "^3.0.12",
-    "gatsby-plugin-react-svg": "^3.0.0",
-    "gatsby-plugin-sass": "^2.0.11",
-    "gatsby-plugin-sharp": "^2.0.35",
-    "gatsby-plugin-styled-components": "^3.3.9",
-    "gatsby-source-filesystem": "^2.3.20",
-    "gatsby-transformer-json": "^2.4.11",
-    "gatsby-transformer-sharp": "^2.1.18",
-    "node-sass": "^4.12.0",
-    "prop-types": "^15.7.2",
-    "react": "^16.8.6",
-    "react-bootstrap": "^1.0.0-beta.8",
-    "react-bootstrap-icons": "^1.0.3-alpha5",
-    "react-dom": "^16.8.6",
-    "react-helmet": "^5.2.0",
-    "react-icons": "^3.6.1",
-    "styled-components": "^5.1.1"
-  },
-  "devDependencies": {
-    "gh-pages": "^2.2.0",
-    "prettier": "^1.17.0"
-  },
-  "keywords": [
-    "gatsby"
-  ],
   "license": "MIT",
-  "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop -H 0.0.0.0 -p 8000",
-    "format": "prettier --write src/**/*.{js,jsx}",
-    "start": "npm run develop",
-    "serve": "gatsby serve",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\"",
-    "deploy": "gatsby build --prefix-paths && gh-pages -d public"
-  },
   "repository": {
     "type": "git",
-    "url": "https://https://github.com/nhoughto5/HootinMusic/"
+    "url": "https://github.com/nhoughto5/HootinMusic"
   },
-  "bugs": {
-    "url": "https://github.com/nhoughto5/HootinMusic/issues"
+  "engines": {
+    "node": ">=22.23.4"
   },
-  "homepage": "hootinMusic.com"
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run --project unit",
+    "test:build": "vitest run --project build",
+    "playlists": "node scripts/list-playlists.mjs",
+    "preview:launch": "node scripts/preview-state.mjs launch",
+    "preview:release": "node scripts/preview-state.mjs release"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource/courier-prime": "^5.3.0",
+    "@fontsource/fraunces": "^5.3.0",
+    "@fontsource/work-sans": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.4.13",
+    "satori": "^0.64.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
 }
