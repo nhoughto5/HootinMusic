@@ -1,0 +1,41 @@
+# The campaign's on-screen text: style F, picked 2026-11-23. These are Text+ settings in
+# DaVinci Resolve. The "Text style F" timeline in the Hootin EP clips project shows them
+# over three clips.
+#
+#   size     Text+'s Size
+#   px       the same size in pixels on a 1080x1920 frame, for the preview page
+#   y        the Layout Center's height: 0 is the bottom of the frame, 1 the top
+#   outline  the Thickness of element 2, a black outline
+#
+# Every style also turns on element 3, a soft black shadow: Alpha 0.8, Offset (0, -0.004),
+# Softness X and Y 6. Long lines get a manual line break; Text+ doesn't wrap on its own.
+
+# Lyrics, and what you say in the talking videos
+[caption]
+font = "Bahnschrift"
+style = "SemiBold"
+size = 0.076
+px = 66
+color = "#ffffff"
+y = 0.271
+outline = 0.07
+
+# A card's main line: "Muffin Music", "This is Lena.", "2022", "Pre-save now."
+[headline]
+font = "Georgia"
+style = "Bold Italic"
+size = 0.135
+px = 104
+color = "#ffa347"
+y = 0.80
+outline = 0.05
+
+# A card's second line, under the headline: "4 new songs. Coming soon."
+[line]
+font = "Bahnschrift"
+style = "SemiBold"
+size = 0.068
+px = 58
+color = "#ffffff"
+y = 0.748
+outline = 0.07

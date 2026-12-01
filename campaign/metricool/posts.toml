@@ -21,15 +21,24 @@
 #   title     the YouTube title for videos (100 characters max), or the
 #             TikTok title for images (90 max)
 #   time      optional; overrides the default time in [release]
-#   clip      how to make the clip: which parts of which video, and the steps.
-#             Only the preview reads it. Some clips also have:
+#   clip      how to make the clip: which parts of which video, the steps, and
+#             the timed text. The preview and the Resolve build read it; the
+#             Metricool CSV doesn't.
+#               parts   the pieces of video, in order, by name from [videos], with
+#                       start and end times in that video (m:ss or m:ss.s)
+#               text    the on-screen text. from and to are times in the finished
+#                       clip (m:ss.s). style is caption, headline or line (see
+#                       ../resolve/text-styles.toml). words is the text, with \n for
+#                       a line break. scale shrinks a headline that's too wide.
+#                       fade_in and fade_out, if given, are how long it takes to
+#                       fade in and out (s).
+#               fade    false for a clip that has to end abruptly (default true)
 #               record  what it needs from you: a phone video, or old
 #                       footage of yours
-#               say     what to say in that recording
 
 [release]
 date = ""         # the release Friday, written as 2027-03-05
-ep_title = ""
+ep_title = "Muffin Music"
 link = ""         # the DistroKid HyperFollow link
 time = "18:00"    # when posts go out, in the brand's time zone in Metricool
 brand = ""        # leave empty unless the Metricool account has more than one brand
@@ -45,9 +54,42 @@ youtube_tags = "Hootin,new music,indie music"
 "Seasons" = "Vertical/Seasons_Vertical.mp4"
 "The story, filmed" = "SelfRecorded/TheStory.mp4"
 "Stay Deranged, 2022" = "SelfRecorded/oldInstagram.MP4"
-# The phone's video of the studio session. Its sound is in StayDeranged_audio.wav
-# from Logic, which runs 0.78–0.84 s ahead of the phone (0.84 at the start, 0.78 by take 7).
+# The phone's video of the studio session. Its sound comes from [sound] below.
 "Stay Deranged, studio" = "SelfRecorded/StayDerangedVideo.mp4"
+"Thank you, filmed" = "SelfRecorded/Thankyou.mp4"
+
+# Sound used instead of a video's own: recorded apart from it, or its own sound levelled
+# by campaign/resolve/level_sound.py (speech to -16 LUFS, the 2022 song to -14). ahead is how
+# many seconds ahead of the video the sound runs, measured at points through it as
+# [video time, seconds ahead]. The studio's two clocks drift slightly, so the build interpolates.
+[sound."Stay Deranged, studio"]
+file = "SelfRecorded/StayDeranged_audio.wav"
+ahead = [[12.4, 0.842], [206.1, 0.812], [430.0, 0.776]]
+
+[sound."The story, filmed"]
+file = "SelfRecorded/Levelled/TheStory.wav"
+ahead = [[0.0, 0.0]]
+
+[sound."Thank you, filmed"]
+file = "SelfRecorded/Levelled/Thankyou.wav"
+ahead = [[0.0, 0.0]]
+
+[sound."Stay Deranged, 2022"]
+file = "SelfRecorded/Levelled/oldInstagram.wav"
+ahead = [[0.0, 0.0]]
+
+# Markers the build puts on a source video in Resolve: [time in the video, name, note].
+# They show on the clip wherever it's used, and move with it when it's slipped.
+[markers]
+"Stay Deranged, studio" = [
+  [12.4, "Take 1", "Singing from 0:21.5"],
+  [106.4, "Take 2", "Singing from 1:56.4"],
+  [206.1, "Take 3", "Singing from 3:36.4"],
+  [302.9, "Take 4", "False start"],
+  [305.7, "Take 5", "Singing from 5:25.1"],
+  [365.3, "Take 6", "False start"],
+  [381.9, "Take 7", "Singing from 6:42.7"],
+]
 
 # Goes for every clip. The preview shows these at the top.
 [clips]
@@ -56,7 +98,8 @@ every = [
   "Export 1080×1920 MP4 (H.264), with AAC audio at 128 kbps or lower. Instagram rejects anything higher.",
   "Keep text out of the bottom fifth of the frame and off the right edge, where Instagram and TikTok put the caption and buttons.",
   "Lyric captions mean the sung words on screen as they're sung. Most people scroll with the sound off.",
-  "No dates, EP title or links on screen unless they're settled when you make the clip. The captions carry those.",
+  "Text style F: captions in white Bahnschrift SemiBold with a thin dark outline; card headlines in orange Georgia Bold Italic, with any second line in the caption style. Settings in campaign/resolve/text-styles.toml.",
+  "No dates or links on screen: the captions carry those. The EP title, Muffin Music, is fine on screen.",
   "Name each file after its post, like “R-4 Wed.mp4”, so it's easy to match up.",
 ]
 # Goes for the posts with a `record`: the phone videos.
@@ -107,7 +150,29 @@ steps = [
   "Part 1, your take: from just before “Oh.” to the jump back in at the end. Keep the walk up to the camera: it's the joke. Captions on screen of what you say.",
   "“My daughter was born last year” (0:31) is only true if this posts before New Year's. If it goes out in 2027, cut “last year” and hide the jump with a second of the sunrise.",
   "Optional: tighten the pause before “don't know if you're keen to hear them” (0:55–0:59).",
-  "Then cut to the sunrise (part 2) for the last few seconds and let the song come in, with the text “4 new songs. Coming soon.”",
+  "Then cut to the sunrise (part 2) for the last few seconds and let the song come in, with the text “Muffin Music. 4 new songs. Coming soon.”",
+]
+text = [
+  { from = "0:00.4", to = "0:03.6", style = "caption", words = "Oh" },
+  { from = "0:03.6", to = "0:06.0", style = "caption", words = "Hello" },
+  { from = "0:06.0", to = "0:07.7", style = "caption", words = "I didn't see you there" },
+  { from = "0:14.1", to = "0:15.3", style = "caption", words = "But since you're here" },
+  { from = "0:15.3", to = "0:17.4", style = "caption", words = "I just wanted\nto tell you that" },
+  { from = "0:17.4", to = "0:20.1", style = "caption", words = "you know, my daughter\nwas born last year" },
+  { from = "0:20.1", to = "0:25.2", style = "caption", words = "and, you know" },
+  { from = "0:25.2", to = "0:26.4", style = "caption", words = "I was trying to\nrelease some songs" },
+  { from = "0:26.4", to = "0:28.9", style = "caption", words = "in hopes that\nit would land" },
+  { from = "0:28.9", to = "0:31.3", style = "caption", words = "the day she was born" },
+  { from = "0:31.3", to = "0:33.6", style = "caption", words = "but she came\nsix weeks early" },
+  { from = "0:33.6", to = "0:37.5", style = "caption", words = "and I never\ngot the chance" },
+  { from = "0:37.5", to = "0:38.6", style = "caption", words = "to really release them" },
+  { from = "0:38.6", to = "0:39.8", style = "caption", words = "So I was thinking" },
+  { from = "0:39.8", to = "0:41.8", style = "caption", words = "I would release\nthem now" },
+  { from = "0:41.8", to = "0:47.6", style = "caption", words = "and I…" },
+  { from = "0:47.6", to = "0:50.8", style = "caption", words = "don't know if you're\nkeen to hear them" },
+  { from = "0:50.8", to = "0:52.3", style = "caption", words = "I'll let you know" },
+  { from = "1:02.0", to = "1:08.0", style = "headline", words = "Muffin Music" },
+  { from = "1:02.0", to = "1:08.0", style = "line", words = "4 new songs. Coming soon." },
 ]
 
 [[week.post]]
@@ -133,8 +198,16 @@ parts = [
 steps = [
   "Join the four parts in this order, with a hard cut on the beat between each.",
   "Each song's title on screen for its part: Faster Than Slow, Old Glitch, Stay Deranged, Seasons.",
-  "End card, 2 seconds: “4 new songs. Coming soon.” Add the EP title if it's settled.",
+  "End card, 2 seconds: “Muffin Music. 4 new songs. Coming soon.”",
   "This teaser is used four times with a different end card each time: here, R-1 Fri, R Fri and R+1 Tue. Edit it once and export four versions.",
+]
+text = [
+  { from = "0:00.0", to = "0:07.0", style = "headline", words = "Faster Than Slow", scale = 0.8 },
+  { from = "0:07.0", to = "0:14.0", style = "headline", words = "Old Glitch" },
+  { from = "0:14.0", to = "0:21.0", style = "headline", words = "Stay Deranged", scale = 0.93 },
+  { from = "0:21.0", to = "0:26.0", style = "headline", words = "Seasons" },
+  { from = "0:26.0", to = "0:28.0", style = "headline", words = "Muffin Music" },
+  { from = "0:26.0", to = "0:28.0", style = "line", words = "4 new songs. Coming soon." },
 ]
 
 [[week.post]]
@@ -145,17 +218,29 @@ title = "How to pre-save the new Hootin songs"
 caption = """
 The new songs are up to pre-save.
 
-Open the link, pick the app you listen on, and they'll be in your library on [DATE].
+Open the link, pick the app you listen on, like Spotify or Apple Music, and they'll be in your library on [DATE].
 
 Pre-save: [LINK]
 """
 
 [week.post.clip]
-parts = [{ video = "Old Glitch", start = "1:49", end = "2:08" }]
+parts = [{ video = "Old Glitch", start = "1:48.4", end = "2:08" }]
 steps = [
   "The “automatic” section (“Our machines will serve you”), with the bar shots.",
   "Lyric captions. The caption does the explaining, so no other text until the end.",
   "End card, last 2 seconds: “Pre-save now.”",
+]
+text = [
+  { from = "0:00.0", to = "0:01.9", style = "caption", words = "And it's automatic" },
+  { from = "0:01.9", to = "0:05.1", style = "caption", words = "No one there to greet you" },
+  { from = "0:05.1", to = "0:08.3", style = "caption", words = "Very systematic" },
+  { from = "0:08.3", to = "0:10.1", style = "caption", words = "Our machines\nwill serve you" },
+  { from = "0:10.1", to = "0:12.3", style = "caption", words = "Lightly programmatic" },
+  { from = "0:12.3", to = "0:15.0", style = "caption", words = "Only thing to turn to" },
+  { from = "0:15.0", to = "0:17.6", style = "caption", words = "Suddenly metallic" },
+  { from = "0:17.6", to = "0:19.6", style = "caption", words = "No one there to talk to" },
+  { from = "0:17.6", to = "0:19.6", style = "headline", words = "Pre-save now.", scale = 0.99 },
+  { from = "0:17.6", to = "0:19.6", style = "line", words = "Muffin Music. 4 new songs." },
 ]
 
 
@@ -186,6 +271,14 @@ steps = [
   "Lyric captions: “I felt it grow / Faster than slow / All said and done / I wasn't running”.",
   "End on the first beat of the chorus, so it leaves people wanting the rest.",
 ]
+text = [
+  { from = "0:00.0", to = "0:04.0", style = "headline", words = "Faster Than Slow", scale = 0.8, fade_out = 1.0 },
+  { from = "0:00.0", to = "0:04.0", style = "line", words = "Muffin Music. Coming soon.", fade_out = 1.0 },
+  { from = "0:03.6", to = "0:06.4", style = "caption", words = "I felt it grow" },
+  { from = "0:06.4", to = "0:12.2", style = "caption", words = "Faster than slow" },
+  { from = "0:12.2", to = "0:14.9", style = "caption", words = "All said and done" },
+  { from = "0:14.9", to = "0:19.9", style = "caption", words = "I wasn't running" },
+]
 
 [[week.post]]
 day = "Wed"
@@ -199,10 +292,18 @@ I wrote that line before my daughter was born, before I knew what it actually fe
 """
 
 [week.post.clip]
-parts = [{ video = "Faster Than Slow", start = "2:05", end = "2:26" }]
+parts = [{ video = "Faster Than Slow", start = "2:04.5", end = "2:26" }]
 steps = [
   "Lyric captions: “It needs sunrise / Your world turned around / Little hands over sound / Anchored, tethered”.",
   "Hold “Little hands over sound” on screen a beat longer than the other lines.",
+]
+text = [
+  { from = "0:00.0", to = "0:04.0", style = "headline", words = "Faster Than Slow", scale = 0.8, fade_out = 1.0 },
+  { from = "0:00.0", to = "0:04.0", style = "line", words = "Muffin Music. Coming soon.", fade_out = 1.0 },
+  { from = "0:00.3", to = "0:03.7", style = "caption", words = "It needs sunrise" },
+  { from = "0:06.0", to = "0:10.2", style = "caption", words = "Your world\nturned around" },
+  { from = "0:10.2", to = "0:14.4", style = "caption", words = "Little hands over sound" },
+  { from = "0:14.4", to = "0:20.6", style = "caption", words = "Anchored, tethered" },
 ]
 
 [[week.post]]
@@ -222,6 +323,18 @@ steps = [
   "“I wasn't running” into the second chorus, ending on “It's time”.",
   "Lyric captions: “Cue the sunrise… It's almost time… It's time”.",
   "End card, last 2 seconds: “Faster Than Slow + 3 more songs. Pre-save now.”",
+]
+text = [
+  { from = "0:01.2", to = "0:05.2", style = "caption", words = "I wasn't running" },
+  { from = "0:07.1", to = "0:09.2", style = "caption", words = "Cue the sunrise" },
+  { from = "0:09.2", to = "0:11.2", style = "caption", words = "Cue the sunrise" },
+  { from = "0:11.2", to = "0:12.9", style = "caption", words = "Cue the sunrise" },
+  { from = "0:12.9", to = "0:15.4", style = "caption", words = "It's almost time" },
+  { from = "0:15.4", to = "0:17.4", style = "caption", words = "Cue the sunrise" },
+  { from = "0:17.4", to = "0:18.5", style = "caption", words = "Cue the sunrise" },
+  { from = "0:18.5", to = "0:20.8", style = "caption", words = "It's time" },
+  { from = "0:19.0", to = "0:21.0", style = "headline", words = "Faster Than Slow", scale = 0.8 },
+  { from = "0:19.0", to = "0:21.0", style = "line", words = "+ 3 more songs.\nPre-save now." },
 ]
 
 
@@ -252,6 +365,15 @@ steps = [
   "Text over the bar shots: “Old Glitch. A bar on a space station.”",
   "If the first few seconds feel slow, start at 0:04.",
 ]
+text = [
+  { from = "0:00.5", to = "0:08.5", style = "headline", words = "Come on in." },
+  { from = "0:08.8", to = "0:12.6", style = "caption", words = "Come on in" },
+  { from = "0:10.0", to = "0:28.0", style = "headline", words = "Old Glitch" },
+  { from = "0:10.0", to = "0:28.0", style = "line", words = "A bar on a space station." },
+  { from = "0:12.6", to = "0:18.4", style = "caption", words = "Come on in" },
+  { from = "0:18.4", to = "0:21.6", style = "caption", words = "Come on in" },
+  { from = "0:21.6", to = "0:28.0", style = "caption", words = "Come on in" },
+]
 
 [[week.post]]
 day = "Wed"
@@ -267,11 +389,22 @@ Old Glitch, out [DATE].
 """
 
 [week.post.clip]
-parts = [{ video = "Old Glitch", start = "0:30", end = "0:52" }]
+parts = [{ video = "Old Glitch", start = "0:29.5", end = "0:52" }]
 steps = [
   "The first verse, ending on the first “Come on in”. The curly-haired woman in pink light lands right on Lena's line, at about 0:40.",
   "Text, first 2 seconds: “This is Lena.”",
   "Lyric captions, especially “Lena's in the corner with a hologram past / Dancing for bytes that she knows won't last”.",
+]
+text = [
+  { from = "0:00.0", to = "0:02.0", style = "headline", words = "This is Lena." },
+  { from = "0:00.0", to = "0:02.0", style = "line", words = "Old Glitch. Coming soon." },
+  { from = "0:00.7", to = "0:03.2", style = "caption", words = "Neon lights and\nelectric ways" },
+  { from = "0:03.2", to = "0:05.6", style = "caption", words = "Cities alive in\na digital age" },
+  { from = "0:05.6", to = "0:10.6", style = "caption", words = "There's a bar down here\nwhere the misfits meet" },
+  { from = "0:10.6", to = "0:13.0", style = "caption", words = "Lena's in the corner\nwith a hologram past" },
+  { from = "0:13.0", to = "0:15.5", style = "caption", words = "Dancing for bytes that\nshe knows won't last" },
+  { from = "0:15.5", to = "0:19.0", style = "caption", words = "When she's alone, she's a\nsinger with a voice so sweet" },
+  { from = "0:19.0", to = "0:22.5", style = "caption", words = "Come on in" },
 ]
 
 [[week.post]]
@@ -295,6 +428,16 @@ steps = [
   "Lyric captions for the whole verse.",
   "Optional: the gold cybernetic hand is at about 0:24 in the video. Cut it in for a second on “cybernetic arm”.",
 ]
+text = [
+  { from = "0:00.0", to = "0:02.0", style = "headline", words = "And that's old Jack.", scale = 0.71 },
+  { from = "0:00.0", to = "0:02.0", style = "line", words = "Old Glitch. Coming soon." },
+  { from = "0:01.3", to = "0:04.2", style = "caption", words = "See right there with\nthe cybernetic arm" },
+  { from = "0:04.2", to = "0:06.6", style = "caption", words = "That's old Jack trying\nto work his charm" },
+  { from = "0:06.6", to = "0:11.3", style = "caption", words = "Lost his wife 'bout a year\nwhen her ship went down" },
+  { from = "0:11.3", to = "0:14.0", style = "caption", words = "Fills his glass\nwith electric blue" },
+  { from = "0:14.0", to = "0:16.4", style = "caption", words = "Downs it all so\nhe won't come to" },
+  { from = "0:16.4", to = "0:21.0", style = "caption", words = "When he's alone, he's a\nsinger with a voice so sweet" },
+]
 
 
 # ---------------------------------------------------------------- R-2
@@ -317,33 +460,44 @@ Out [DATE].
 """
 
 [week.post.clip]
-parts = [
-  { video = "Stay Deranged", start = "0:20", end = "0:40" },
-  { video = "Stay Deranged", start = "3:28", end = "3:33" },
-]
+parts = [{ video = "Stay Deranged", start = "0:18.0", end = "0:52.92" }]
 steps = [
-  "Start just before “Oh this world is cold for some”, at about 0:22. The young man in the chair facing the empty house comes up around 0:28.",
-  "Lyric captions on the quiet part, plus the text “Stay Deranged starts quiet.”",
-  "Hard cut to the big ending (part 2), with the text “It doesn't stay that way.”",
-  "Stop there, mid-noise. Don't fade out.",
+  "The whole quiet opening: from just before “Oh this world is cold for some” (about 0:19) to just before the song lifts (about 0:53). The young man in the chair facing the empty house comes up around 0:28.",
+  "Title card: “Stay Deranged”, with “Muffin Music. Coming soon.” under it. Lyric captions throughout.",
+  "It stays quiet and fades out: the caption's “It doesn't stay that way” is left for Friday's big ending to pay off.",
+]
+text = [
+  { from = "0:00.7", to = "0:07.0", style = "headline", words = "Stay Deranged", scale = 0.93, fade_in = 0.67, fade_out = 0.54 },
+  { from = "0:00.7", to = "0:07.0", style = "line", words = "Muffin Music. Coming soon.", fade_in = 0.67, fade_out = 0.54 },
+  { from = "0:01.4", to = "0:06.1", style = "caption", words = "Oh this world is\ncold for some" },
+  { from = "0:09.7", to = "0:15.1", style = "caption", words = "To be safe hide what I am" },
+  { from = "0:18.2", to = "0:24.96", style = "caption", words = "Please don't\ntell me it's ok" },
+  { from = "0:27.13", to = "0:30.9", style = "caption", words = "Or there's nothing wrong\nwith being that way..." },
 ]
 
 [[week.post]]
 day = "Wed"
 name = "About the song"
 clip_url = ""
-title = "Stay Deranged: please don't tell me it's ok | Hootin"
+title = "Stay Deranged: please don't tell me what you need | Hootin"
 caption = """
 Stay Deranged is about someone who's been pushed to the edges, trying to make peace with how hard it is for people living comfortably to really understand that.
 
-"Please don't tell me it's ok."
+"Please don't tell me what you need. Summer is always guaranteed."
 """
 
 [week.post.clip]
-parts = [{ video = "Stay Deranged", start = "0:34", end = "0:54" }]
+parts = [{ video = "Stay Deranged", start = "1:36.5", end = "2:01" }]
 steps = [
-  "Lyric captions: “Please don't tell me it's ok / Or there's nothing wrong with being that way”.",
-  "End just as the song lifts, at about 0:54.",
+  "The second verse: from just before “For a change I'm in denial” (about 1:37) to just before the second chorus (about 2:01). Monday's clip has the first verse, so none of this footage has been seen yet.",
+  "Title card: “Stay Deranged”, with “Muffin Music. Coming soon.” under it. Lyric captions throughout.",
+]
+text = [
+  { from = "0:00.0", to = "0:04.0", style = "headline", words = "Stay Deranged", scale = 0.93, fade_out = 1.0 },
+  { from = "0:00.0", to = "0:04.0", style = "line", words = "Muffin Music. Coming soon.", fade_out = 1.0 },
+  { from = "0:00.5", to = "0:05.6", style = "caption", words = "For a change I'm in denial" },
+  { from = "0:09.5", to = "0:15.4", style = "caption", words = "Please don't tell me\nwhat you need" },
+  { from = "0:17.0", to = "0:22.9", style = "caption", words = "Summer is always\nguaranteed" },
 ]
 
 [[week.post]]
@@ -367,9 +521,17 @@ parts = [
 ]
 steps = [
   "Part 1, you in the studio: the last three “Oooo, what a state I'm in” lines of take 7, with the sound from Logic. Pick another take if you like one better. The singing starts at about 0:21, 1:56, 3:36, 5:25 and 6:43 for takes 1, 2, 3, 5 and 7 (4 and 6 were false starts).",
+  "In Resolve, the session goes in as one clip: the phone video with the Logic audio linked under it, offset to stay in sync, with a marker at each take. To change takes, slip it with the Trim tool. Then nudge the captions and the cut, or ask Claude to retime them.",
   "Lyric captions: “Oooo, what a state I'm in”.",
   "Hard cut to the finished song right where the big ending hits (part 2), on the beat. No text over the hit.",
   "End card, last 2 seconds: “Pre-save now.”",
+]
+text = [
+  { from = "0:00.4", to = "0:06.8", style = "caption", words = "Oooo, what a state I'm in" },
+  { from = "0:08.5", to = "0:15.1", style = "caption", words = "Oooo, what a state I'm in" },
+  { from = "0:17.4", to = "0:23.0", style = "caption", words = "Oooo, what a state I'm in" },
+  { from = "0:33.0", to = "0:35.0", style = "headline", words = "Pre-save now.", scale = 0.99 },
+  { from = "0:33.0", to = "0:35.0", style = "line", words = "Stay Deranged. Muffin Music." },
 ]
 
 
@@ -383,9 +545,9 @@ hashtags = "#newmusic #indiemusic #singersongwriter"
 day = "Mon"
 name = "Seasons"
 clip_url = ""
-title = "Seasons | Hootin, out [DATE]"
+title = "Seasons ft. Nicole Smith | Hootin, out [DATE]"
 caption = """
-Seasons is about the strange guilt of feeling better: moving on from something hard and feeling like you're leaving part of it behind.
+Seasons, featuring Nicole Smith, is about the strange guilt of feeling better: moving on from something hard and feeling like you're leaving part of it behind.
 
 "I'm burning up with all this hope that's new."
 
@@ -393,11 +555,19 @@ Out [DATE].
 """
 
 [week.post.clip]
-parts = [{ video = "Seasons", start = "2:32", end = "2:53" }]
+parts = [{ video = "Seasons", start = "2:32", end = "2:52.5" }]
 steps = [
   "The second chorus. It has the woman with her arm out of the car window in the wind. Keep those shots in.",
-  "Title card, first 2 seconds: “Seasons”.",
+  "Title card, first 4 seconds: “Seasons / ft. Nicole Smith”, with “Muffin Music. Coming soon.” under it.",
   "Lyric captions: “And I'm burning up with all this hope that's new” through “I have promised to”.",
+]
+text = [
+  { from = "0:00.0", to = "0:03.96", style = "headline", words = "Seasons\nft. Nicole Smith", scale = 0.7, fade_out = 0 },
+  { from = "0:00.0", to = "0:03.96", style = "line", words = "Muffin Music. Coming soon.", fade_in = 0.17, fade_out = 0 },
+  { from = "0:01.33", to = "0:06.0", style = "caption", words = "And I'm burning up with\nall this hope that's new" },
+  { from = "0:06.71", to = "0:10.92", style = "caption", words = "And I'm building up\nlike I've been dying too" },
+  { from = "0:11.71", to = "0:16.42", style = "caption", words = "I said that I've been\ngood, well I lied to you" },
+  { from = "0:16.42", to = "0:20.42", style = "caption", words = "I don't know why but\nI have promised to" },
 ]
 
 [[week.post]]
@@ -416,13 +586,25 @@ Finishing them now feels like closing one season and starting the next.
 [week.post.clip]
 record = "Your 2022 Instagram video of Stay Deranged"
 parts = [
-  { video = "Stay Deranged, 2022", start = "0:48", end = "1:01" },
+  { video = "Stay Deranged, 2022", start = "0:47.5", end = "1:01" },
   { video = "Stay Deranged", start = "2:20", end = "2:35" },
 ]
 steps = [
   "Part 1, 2022: the first chorus, “Honestly, I might change / If this world weren't so strange / Maybe I should stay deranged”. Text: “2022”. It's 576×1024, so it'll look soft scaled up. That's fine: it looks like 2022.",
   "Hard cut to the same chorus in the finished song (part 2). Text: “Now”.",
   "Lyric captions on both parts.",
+]
+text = [
+  { from = "0:00.0", to = "0:13.5", style = "headline", words = "2022" },
+  { from = "0:00.0", to = "0:13.5", style = "line", words = "Stay Deranged" },
+  { from = "0:00.7", to = "0:04.8", style = "caption", words = "Honestly, I might change" },
+  { from = "0:04.8", to = "0:08.9", style = "caption", words = "If this world\nweren't so strange" },
+  { from = "0:08.9", to = "0:13.5", style = "caption", words = "Maybe I should\nstay deranged" },
+  { from = "0:13.5", to = "0:28.5", style = "headline", words = "Now" },
+  { from = "0:13.5", to = "0:28.5", style = "line", words = "Muffin Music. Coming soon." },
+  { from = "0:14.2", to = "0:18.6", style = "caption", words = "Honestly, I might change" },
+  { from = "0:18.6", to = "0:23.4", style = "caption", words = "If this world\nweren't so strange" },
+  { from = "0:23.4", to = "0:28.5", style = "caption", words = "Maybe I should\nstay deranged" },
 ]
 
 [[week.post]]
@@ -444,7 +626,15 @@ parts = [
   { video = "Seasons", start = "1:25", end = "1:32" },
 ]
 steps = [
-  "The teaser from R-5 Wed, with the end card changed to “One week.”",
+  "The teaser from R-5 Wed, with the end card changed to “Muffin Music. One week.”",
+]
+text = [
+  { from = "0:00.0", to = "0:07.0", style = "headline", words = "Faster Than Slow", scale = 0.8 },
+  { from = "0:07.0", to = "0:14.0", style = "headline", words = "Old Glitch" },
+  { from = "0:14.0", to = "0:21.0", style = "headline", words = "Stay Deranged", scale = 0.93 },
+  { from = "0:21.0", to = "0:26.0", style = "headline", words = "Seasons" },
+  { from = "0:26.0", to = "0:28.0", style = "headline", words = "Muffin Music" },
+  { from = "0:26.0", to = "0:28.0", style = "line", words = "One week." },
 ]
 
 
@@ -460,14 +650,27 @@ name = "This Friday"
 clip_url = ""
 title = "This Friday | [EP TITLE] by Hootin"
 caption = """
-This Friday. Four new songs, everywhere you listen.
+This Friday. Four new songs on Spotify, Apple Music, YouTube Music, Amazon Music and everywhere else you listen.
+
+Pre-save: [LINK]
 """
 
 [week.post.clip]
-parts = [{ video = "Faster Than Slow", start = "4:43", end = "4:59" }]
+parts = [{ video = "Faster Than Slow", start = "4:42.5", end = "4:59" }]
 steps = [
   "The last chorus, ending on “It's time”.",
   "Text for the whole clip: “This Friday.” with “4 new songs” under it.",
+]
+text = [
+  { from = "0:00.0", to = "0:16.5", style = "headline", words = "This Friday." },
+  { from = "0:00.0", to = "0:16.5", style = "line", words = "4 new songs." },
+  { from = "0:01.0", to = "0:03.0", style = "caption", words = "Cue the sunrise" },
+  { from = "0:03.0", to = "0:05.1", style = "caption", words = "Cue the sunrise" },
+  { from = "0:05.1", to = "0:06.8", style = "caption", words = "Cue the sunrise" },
+  { from = "0:06.8", to = "0:09.3", style = "caption", words = "It's almost time" },
+  { from = "0:09.3", to = "0:11.3", style = "caption", words = "Cue the sunrise" },
+  { from = "0:11.3", to = "0:12.2", style = "caption", words = "Cue the sunrise" },
+  { from = "0:12.2", to = "0:14.7", style = "caption", words = "It's time" },
 ]
 
 [[week.post]]
@@ -482,10 +685,17 @@ Thank you to everyone who's pre-saved, shared, or just watched these clips. It m
 """
 
 [week.post.clip]
-parts = [{ video = "Seasons", start = "3:31", end = "3:50" }]
+parts = [{ video = "Seasons", start = "3:30.5", end = "3:50" }]
 steps = [
   "The final chorus. The car drives out of a tunnel into daylight at about 3:44. Keep it in.",
   "Text: “Tomorrow.” Lyric captions are optional.",
+]
+text = [
+  { from = "0:00.0", to = "0:19.5", style = "headline", words = "Tomorrow." },
+  { from = "0:00.4", to = "0:05.0", style = "caption", words = "And I'm burning up with\nall this hope that's new" },
+  { from = "0:05.0", to = "0:10.1", style = "caption", words = "And I'm building up\nlike I've been dying too" },
+  { from = "0:10.1", to = "0:15.3", style = "caption", words = "I said that I've been\ngood, well I lied to you" },
+  { from = "0:15.3", to = "0:19.5", style = "caption", words = "I don't know why but\nI have promised to" },
 ]
 
 [[week.post]]
@@ -495,9 +705,9 @@ clip_url = ""
 time = "09:00"
 title = "[EP TITLE] by Hootin is out now"
 caption = """
-[EP TITLE] is out now. Four songs, four videos.
+[EP TITLE] is out now: four songs, and a video for each on YouTube.
 
-Spotify, Apple Music, YouTube, wherever you listen: [LINK]
+Listen on Spotify, Apple Music, YouTube Music, Amazon Music, or wherever you listen: [LINK]
 
 If one of them sticks with you, tell me which.
 """
@@ -511,7 +721,16 @@ parts = [
 ]
 steps = [
   "The teaser from R-5 Wed, with “Out now” on screen for the first 2 seconds as well as on the end card.",
-  "Add the EP title to the end card.",
+  "The end card reads “Muffin Music. Out now.”",
+]
+text = [
+  { from = "0:00.0", to = "0:07.0", style = "headline", words = "Faster Than Slow", scale = 0.8 },
+  { from = "0:00.0", to = "0:02.0", style = "line", words = "Out now." },
+  { from = "0:07.0", to = "0:14.0", style = "headline", words = "Old Glitch" },
+  { from = "0:14.0", to = "0:21.0", style = "headline", words = "Stay Deranged", scale = 0.93 },
+  { from = "0:21.0", to = "0:26.0", style = "headline", words = "Seasons" },
+  { from = "0:26.0", to = "0:28.0", style = "headline", words = "Muffin Music" },
+  { from = "0:26.0", to = "0:28.0", style = "line", words = "Out now." },
 ]
 
 
@@ -530,6 +749,8 @@ caption = """
 It's been a few days, so I have to ask: which one's your favorite?
 
 Faster Than Slow, Old Glitch, Stay Deranged or Seasons. Tell me in the comments.
+
+Haven't heard them yet? They're on Spotify, Apple Music and everywhere else: [LINK]
 """
 
 [week.post.clip]
@@ -543,6 +764,14 @@ steps = [
   "The teaser from R-5 Wed, with the songs numbered on screen: 1 Faster Than Slow, 2 Old Glitch, 3 Stay Deranged, 4 Seasons.",
   "End card: “Which one's yours? Comment the number.”",
 ]
+text = [
+  { from = "0:00.0", to = "0:07.0", style = "headline", words = "1 Faster Than Slow", scale = 0.74 },
+  { from = "0:07.0", to = "0:14.0", style = "headline", words = "2 Old Glitch" },
+  { from = "0:14.0", to = "0:21.0", style = "headline", words = "3 Stay Deranged", scale = 0.84 },
+  { from = "0:21.0", to = "0:26.0", style = "headline", words = "4 Seasons" },
+  { from = "0:26.0", to = "0:28.0", style = "headline", words = "Which one's yours?", scale = 0.72 },
+  { from = "0:26.0", to = "0:28.0", style = "line", words = "Comment the number." },
+]
 
 [[week.post]]
 day = "Fri"
@@ -554,18 +783,24 @@ Thank you, seriously. For listening, sharing, pre-saving, and all the messages.
 
 These songs waited a long time to get out into the world, and you made it worth it.
 
-[EP TITLE], out everywhere: [LINK]
+[EP TITLE] is on Spotify, Apple Music, YouTube Music and everywhere else you listen: [LINK]
 """
 
 [week.post.clip]
 record = "Phone video of you, talking to the camera"
-say = [
-  "Thank you, seriously, for listening, for sharing, and for all the messages.",
-  "These songs waited a long time to get out into the world, and you made it worth it.",
-]
+parts = [{ video = "Thank you, filmed", start = "0:06", end = "0:31" }]
 steps = [
-  "10–20 seconds, filmed in the same sitting as the story. Start on “Thank you”.",
-  "It's filmed weeks ahead, so keep it true whatever happens: no numbers, nothing about how release week went.",
+  "Your take: from walking in and sitting down to just before you reach for the phone. Keep the bit with the dog at the end.",
   "Captions on screen of what you say.",
   "If the cover art is ready, end on it for 2 seconds.",
+]
+text = [
+  { from = "0:03.5", to = "0:06.3", style = "caption", words = "Hey, I just wanted\nto say thanks" },
+  { from = "0:06.3", to = "0:09.7", style = "caption", words = "you know, for checking\nout Muffin Music" },
+  { from = "0:09.7", to = "0:11.7", style = "caption", words = "You know, this\nis just my outlet" },
+  { from = "0:11.7", to = "0:13.0", style = "caption", words = "but it means a lot to me" },
+  { from = "0:13.0", to = "0:15.2", style = "caption", words = "So I just wanted\nto say thank you" },
+  { from = "0:15.2", to = "0:18.7", style = "caption", words = "for checking it out and I\nhope you guys enjoyed it" },
+  { from = "0:18.7", to = "0:21.3", style = "caption", words = "Did you enjoy it, Max?" },
+  { from = "0:21.3", to = "0:24.0", style = "caption", words = "Yeah, I think you do" },
 ]

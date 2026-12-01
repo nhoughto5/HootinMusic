@@ -22,6 +22,7 @@ MP4s, so use Chrome or Edge.
 
 import html
 import http.server
+import json
 import re
 import sys
 import time
@@ -33,6 +34,7 @@ import webbrowser
 import build_csv as bc
 
 VIDEOS = bc.HERE.parent / "videos"
+TEXT_STYLES = bc.HERE.parent / "resolve" / "text-styles.toml"
 RECORDED = VIDEOS / "SelfRecorded"
 PORT = 8765
 DAYS = list(bc.DAY_OFFSET)
@@ -132,24 +134,41 @@ def render_clip(post, videos):
     else:
         status, thumb = "todo", '<div class="thumb none">No clip yet</div>'
 
-    parts = []
+    parts, offset = [], 0.0
     for part in clip.get("parts", []):
         name, start, end = part.get("video", "?"), part.get("start", "?"), part.get("end", "?")
         try:
-            length = f" ({seconds(end) - seconds(start):.0f}s)"
+            a, b = seconds(start), seconds(end)
         except ValueError:
-            length = ""
+            a = b = None
+        length = f" ({b - a:.0f}s)" if a is not None else ""
         player = ""
         file = videos.get(name)
         if file and (VIDEOS / file).is_file():
-            try:
-                fragment = f"#t={seconds(start):g},{seconds(end):g}"
-            except ValueError:
-                fragment = ""
+            fragment = f"#t={a:g},{b:g}" if a is not None else ""
             player = (f'<video controls preload="metadata" '
                       f'src="/videos/{urllib.parse.quote(file)}{fragment}"></video>')
+            if a is not None:
+                # The clip's text that falls in this part, in the source video's time, for the overlay
+                cues = []
+                for t in clip.get("text", []):
+                    t_from, t_to = seconds(t["from"]), seconds(t["to"])
+                    if t_from < offset + b - a and t_to > offset:
+                        cues.append({"a": a + max(t_from, offset) - offset, "b": a + min(t_to, offset + b - a) - offset,
+                                     "s": t.get("style", "caption"), "w": t.get("words", ""), "k": t.get("scale", 1)})
+                player = (f'<div class="screen" data-cues="{html.escape(json.dumps(cues))}">{player}'
+                          '<div class="overlay"></div></div>')
+        if a is not None:
+            offset += b - a
         parts.append(f'<div class="part"><p><b>{html.escape(name)}</b> '
                      f'{html.escape(str(start))}–{html.escape(str(end))}{length}</p>{player}</div>')
+
+    text = "".join(f'<li><span class="when">{html.escape(t.get("from", ""))}–{html.escape(t.get("to", ""))}</span> '
+                   f'<span class="muted">{html.escape(t.get("style", ""))}</span> '
+                   f'{html.escape(t.get("words", "").replace(chr(10), " / "))}</li>' for t in clip.get("text", []))
+    text = f'<details class="cues"><summary>On-screen text ({len(clip["text"])})</summary><ul>{text}</ul></details>' if text else ""
+    if clip.get("fade") is False:
+        text += '<p class="muted">No fade at the end: it stops dead on purpose.</p>'
 
     record = clip.get("record", "")
     say = "".join(f"<li>{html.escape(line)}</li>" for line in clip.get("say", []))
@@ -157,6 +176,7 @@ def render_clip(post, videos):
     body = ((f'<p class="record">From you: {html.escape(record)}</p>' if record else "")
             + (f'<div class="say"><h4>What to say</h4><ul>{say}</ul></div>' if say else "")
             + f'<div class="parts{" multi" if len(parts) > 1 else ""}">{"".join(parts)}</div>'
+            + text
             + (f'<ol class="steps">{steps}</ol>' if steps else ""))
     if not clip:
         body = '<p class="muted">No clip instructions yet.</p>'
@@ -274,7 +294,14 @@ def render_page():
   <div class="stat">{html.escape(release.get('ep_title') or 'EP title not set')} · {html.escape(f'{date:%A, %B} {date.day}, {date.year}' if date else 'date not set')}</div>
 </div>
 {f'<details class="kickoff"><summary>To fill in on kickoff day ({len(release_errors)})</summary><ul>{kickoff}</ul></details>' if kickoff else ''}"""
-    return page("Hootin EP posts", summary + guide + render_recordings(pairs, videos) + calendar + "".join(sections))
+    try:
+        with TEXT_STYLES.open("rb") as f:
+            styles = tomllib.load(f)
+    except (OSError, tomllib.TOMLDecodeError):
+        styles = {}
+    styles_js = f"<script>const TEXT_STYLES = {json.dumps(styles)};</script>"
+    return page("Hootin EP posts", summary + guide + render_recordings(pairs, videos) + calendar
+                + "".join(sections) + styles_js)
 
 
 def page(title, body):
@@ -348,7 +375,19 @@ mark {{ background:var(--mark); color:inherit; border-radius:3px; padding:0 2px;
 .say ul {{ margin:0; padding-left:18px; }}
 .parts.multi {{ display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; }}
 .part p {{ margin:4px 0; font-size:14px; }}
-video {{ display:block; width:auto; max-width:100%; max-height:340px; border-radius:8px; background:#000; }}
+video {{ display:block; width:auto; max-width:100%; max-height:420px; border-radius:8px; background:#000; }}
+.screen {{ position:relative; display:inline-block; max-width:100%; }}
+.overlay {{ position:absolute; left:0; top:0; pointer-events:none; overflow:hidden; }}
+.cue {{ position:absolute; left:50%; transform:translate(-50%, -50%); white-space:pre; text-align:center; line-height:1.15; }}
+.cue.caption, .cue.line {{ font-family:Bahnschrift, "Segoe UI", sans-serif; font-weight:600; color:#fff;
+                          text-shadow:0 0 2px #000, 0 0 2px #000, 0 2px 4px rgba(0,0,0,.8); }}
+.cue.headline {{ font-family:Georgia, serif; font-weight:700; font-style:italic; color:#ffa347;
+                text-shadow:0 0 2px #000, 0 2px 4px rgba(0,0,0,.8); }}
+.cues {{ margin:8px 0 0; font-size:13px; }}
+.cues summary {{ cursor:pointer; font-weight:600; }}
+.cues ul {{ list-style:none; padding:0; margin:6px 0 0; }}
+.cues li {{ margin-bottom:2px; }}
+.cues .when {{ font-variant-numeric:tabular-nums; }}
 .steps {{ padding-left:20px; margin:8px 0 0; }}
 .steps li {{ margin-bottom:4px; }}
 .caption {{ white-space:pre-wrap; border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; }}
@@ -369,6 +408,35 @@ function clipMissing(img) {{
   setStatus(img.closest('.card'), 'missing');
   setTimeout(() => {{ img.src = img.src.split('?')[0] + '?retry=' + Date.now(); }}, 60000);
 }}
+// Draw each player's on-screen text over it, in the style it will have in the finished clip
+function drawCues(screen) {{
+  const video = screen.querySelector('video'), layer = screen.querySelector('.overlay');
+  const t = video.currentTime, h = video.clientHeight;
+  const active = JSON.parse(screen.dataset.cues).filter(c => c.a <= t && t < c.b);
+  const key = active.map(c => c.w).join('|') + '@' + h;
+  if (layer.dataset.key === key) return;
+  layer.dataset.key = key;
+  layer.style.width = video.clientWidth + 'px';
+  layer.style.height = h + 'px';
+  layer.replaceChildren(...active.map(c => {{
+    const style = (typeof TEXT_STYLES !== 'undefined' && TEXT_STYLES[c.s]) || {{y: 0.27, px: 66}};
+    const div = document.createElement('div');
+    div.className = 'cue ' + c.s;
+    div.textContent = c.w;
+    div.style.top = (1 - style.y) * 100 + '%';
+    div.style.fontSize = style.px * c.k * h / 1920 + 'px';
+    return div;
+  }}));
+}}
+for (const kind of ['loadedmetadata', 'seeked', 'timeupdate']) {{
+  document.addEventListener(kind, e => {{ const s = e.target.closest && e.target.closest('.screen'); if (s) drawCues(s); }}, true);
+}}
+document.addEventListener('play', e => {{
+  const s = e.target.closest && e.target.closest('.screen');
+  if (!s) return;
+  const tick = () => {{ drawCues(s); if (!e.target.paused) requestAnimationFrame(tick); }};
+  tick();
+}}, true);
 document.addEventListener('DOMContentLoaded', () => {{
   document.querySelectorAll('.card').forEach(card => setStatus(card, card.dataset.status));
   try {{ const y = sessionStorage.getItem('scroll'); if (y) window.scrollTo(0, +y); }} catch (e) {{}}

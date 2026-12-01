@@ -3,7 +3,7 @@
 This folder holds two things:
 
 1. **The Hootin website repo** (`nhoughto5/HootinMusic`, **public** on GitHub). It's a Gatsby site, with its source on `master`.
-2. **The marketing campaign** for Hootin's four-song EP (*Stay Deranged*, *Faster Than Slow*, *Old Glitch*, *Seasons*). Everything for it lives in `campaign/`.
+2. **The marketing campaign** for Hootin's four-song EP, *Muffin Music* (*Stay Deranged*, *Faster Than Slow*, *Old Glitch*, *Seasons*). Everything for it lives in `campaign/`.
 
 ## What gets committed
 
@@ -24,8 +24,8 @@ The repo is **public**, and the artist chose (2026-11-01) to commit the campaign
 
 - The plan was approved on 2026-10-18.
 - The release date is deliberately unpicked. It gets chosen on kickoff day, once every Phase 1 asset is ready.
-- **Clips:** each post's `clip` table in `posts.toml` holds Claude's suggested clip and instructions, at the artist's request (2026-10-31). The artist makes the clip and sends a Google Drive link. Put it in that post's `clip_url`. Canvas loops stay the artist's call.
-- **Preview:** `python campaign/metricool/preview.py` serves a live page of every post, with its clip instructions, players for the suggested moments, and a ready check. Use Chrome or Edge, because VS Code's built-in browser can't play MP4s.
+- **Clips:** each post's `clip` table in `posts.toml` holds the clip: its parts, its timed on-screen text (`text`) and steps. Claude builds each clip as a Resolve timeline from that table, and the artist reviews and tweaks it. Finished clips go to Google Drive, and each share link goes in that post's `clip_url`. Canvas loops stay the artist's call.
+- **Preview:** `python campaign/metricool/preview.py` serves a live page of every post, with its clip instructions, a player for each part with the on-screen text drawn over it, and a ready check. Use Chrome or Edge, because VS Code's built-in browser can't play MP4s.
 - **Feed posts:** [campaign/metricool/posts.toml](campaign/metricool/posts.toml) is the only place captions live. `build_csv.py` next to it turns them into Metricool's import CSV. Run it with `--test` for a one-post draft file.
 - **Everything else:** [campaign/content-calendar.md](campaign/content-calendar.md) holds the weekly by-hand tasks, the DM drafts, Story ideas, and the website and YouTube copy.
 
@@ -69,7 +69,11 @@ The repo is **public**, and the artist chose (2026-11-01) to commit the campaign
   - `template.csv`: the header row of Metricool's import template. If Metricool changes its template, replace this file.
   - The generated `metricool-*.csv` files also go here.
 - `campaign/lyrics/`: the lyrics for all four songs, exactly as the artist wrote them.
+- `campaign/resolve/`: the Resolve side of the clips.
+  - `build_timelines.py` builds every post's timeline from `posts.toml`, with Resolve open on the campaign project. It never touches a timeline that already exists, unless that post is named with `--rebuild`. The artist may have edited it, so rebuild only when asked.
+  - `level_sound.py` levels the self-recorded sound into `videos/SelfRecorded/Levelled/`, which `[sound]` in `posts.toml` points at. Run it again only if a recording changes.
+  - `text-styles.toml` holds the on-screen text style.
 - `campaign/videos/`: the four finished music videos, in `Horizontal/` (16:9) and `Vertical/` (9:16). They're the same edits, with identical lengths, so clip times work on both. Clips are cut from `Vertical/`. The artist's own footage for the campaign goes in `SelfRecorded/`, and each file is named in `[videos]` in `posts.toml`.
 - `campaign/GoogleDriveSync/`: Google Drive for desktop syncs this folder to Drive. Finished clips go here, and each one's share link goes in its post's `clip_url`. Deleting a file here deletes it from Drive too, which breaks any post that links to it.
-- **DaVinci Resolve Studio 21** is installed and the artist edits in it. External scripting works from here: set `RESOLVE_SCRIPT_API` and `RESOLVE_SCRIPT_LIB`, add `Modules` to the path, and call `scriptapp("Resolve")` while Resolve is running. The API docs are `DaVinciResolveScript.pyi` and `README.md` in `C:\ProgramData\Blackmagic Design\DaVinci Resolve\Support\Developer\Scripting\`. Never modify the artist's existing projects (FasterThanSlow, Old_Glitch, Stay_Deranged, Seasons and others). Work only in projects made for the campaign.
+- **DaVinci Resolve Studio 21** is installed and the artist edits in it. External scripting works from here: set `RESOLVE_SCRIPT_API` and `RESOLVE_SCRIPT_LIB`, add `Modules` to the path, and call `scriptapp("Resolve")` while Resolve is running. The API docs are `DaVinciResolveScript.pyi` and `README.md` in `C:\ProgramData\Blackmagic Design\DaVinci Resolve\Support\Developer\Scripting\`. Never modify the artist's existing projects (FasterThanSlow, Old_Glitch, Stay_Deranged, Seasons and others). Work only in projects made for the campaign. In the campaign project, "Hootin EP clips", every timeline Claude makes goes in the media pool folder "Campaign timelines": a numbered sub-folder per week, plus "Reference" for "Text style F" and the Stay Deranged session.
 - `.superpowers/brainstorm/`: mockups from planning. `roadmap-v2.html` is out of date in places. Where it disagrees with the plan, the plan wins.

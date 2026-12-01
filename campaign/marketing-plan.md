@@ -55,13 +55,18 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
 - Don't lock a release date now. Plan in relative weeks, and pick the date when everything is ready.
 - **Front-load everything.** All posts written and all clips cut before kickoff, with the campaign as automated as possible. Some manual work is fine, such as posting Instagram Stories by hand.
 - **After release: "Option A".** All four videos come out on release day, followed by one wrap-up week. The other option, one video per week after release, was turned down.
-- **Clips: Claude suggests them, the artist makes them.** Each post in `metricool/posts.toml` has clip instructions: which video, start and end times, on-screen text and finishing touches. The artist edits each clip from the 9:16 version of the video (the same edit as the 16:9, so the times match), uploads it to Google Drive and sends Claude the link. Claude adds the link to `posts.toml`. `metricool/preview.py` shows every post with its instructions and whether its clip is ready. Canvas loops stay the artist's call. (Changed 2026-10-31: originally the artist was going to pick every clip alone.)
+- **Clips: Claude builds them in Resolve, the artist reviews them.** Each post in `metricool/posts.toml` holds its clip: the parts of which videos, the timed on-screen text, and steps saying what it's for. Claude builds each clip from that as a timeline in the "Hootin EP clips" Resolve project. The artist reviews and tweaks the timelines, and the finished clips go to Google Drive, each share link going into its post's `clip_url`. `metricool/preview.py` shows every post with its parts playing and the on-screen text drawn over them, and whether its clip is ready. Canvas loops stay the artist's call. (Changed 2026-10-31: originally the artist was going to pick every clip alone. Changed again 2026-11-23: originally the artist was going to edit every clip.)
 - **Personal posts** (decided 2026-11-02). The people this campaign is for respond to the artist more than to polished footage, and twenty posts cut from the same four videos would start to feel like ads. So four of the twenty posts use something the artist records instead of a clip: the story told to camera (R−5 Mon), the artist playing Stay Deranged's ending in the studio, cut into the finished song's big ending (R−2 Fri), Stay Deranged as first posted on Instagram in 2022 cut against the finished song (R−1 Wed), and a thank-you to camera (R+1 Fri, replacing the cover-art image).
   - The other sixteen stay as clips with lyric captions. Every post keeps captions on screen, because many people watch with the sound off.
   - Each post's `clip` table in `posts.toml` says what to record and what to say, with a fallback if the artist would rather not. It's about an evening's recording. The files go in `videos/SelfRecorded/`, and Claude cuts them in and times the captions to the speech.
   - Changed 2026-11-22: the early demo (R−1 Wed) became the 2022 Instagram video, because the artist had no good way to make a demo. The live take moved from Stay Deranged's opening (R−2 Wed, now a plain clip again) to its ending (R−2 Fri), because that's the part the artist recorded.
   - **No voice-overs** (changed 2026-11-22). Four clips were going to open with a short voice-over: Pre-save (R−5 Fri), Little hands over sound (R−4 Wed), Lena (R−3 Wed) and Old Jack (R−3 Fri). The artist tried them and they weren't working, so what each one said now lives in that post's caption instead.
 - **No asking for favors** (decided 2026-11-08). The songs and the story do the persuading. Posts can say plainly where to pre-save or listen, but they don't plead: no "help a small artist", no "it genuinely helps".
+- **Say where to listen** (decided 2026-11-29). On Instagram, TikTok and YouTube the link only reads "link in bio", so a few posts name the services outright: Spotify, Apple Music, YouTube Music, Amazon Music "and everywhere else", all of which DistroKid delivers to. They are the pre-save how-to (R−5 Fri), R Mon, release day, and both wrap-up posts. Every post from R Mon on carries the link, except R Thu's thank-you.
+- **EP title: *Muffin Music*** (decided 2026-11-22). It's in `[release]` in `posts.toml`, and fine on screen in clips.
+- **Seasons features Nicole Smith** (decided 2026-11-29). The song is "Seasons (ft. Nicole Smith)": she's credited on its title card and caption in R−1 Mon, on the website release page, in its YouTube title and description, and as the featured artist on the track in DistroKid. Only the credit goes out, nothing else about her.
+- **Text style "F"** (decided 2026-11-23). Captions are white Bahnschrift SemiBold with a thin dark outline and a soft shadow. Cards have an orange (#ffa347) Georgia Bold Italic headline, the Faster Than Slow sunrise colour, with any second line in the caption style. The settings are in `resolve/text-styles.toml`, and the "Text style F" timeline in Resolve shows them.
+- **Clip finishing** (confirmed 2026-11-23). Every clip gets a short audio fade in and out. The picture fades out at the end but not in, because the first frame has to stop the scroll. (R−2 Mon was going to cut off mid-noise with no fade. On 2026-11-29 the artist dropped its hard cut to the loud ending, so it now stays quiet and fades out like the rest. Monday then ran through all of R−2 Wed's old clip, so Wednesday moved to the second verse.) The phone recordings came in far quieter than the songs, so they're levelled before the build: speech to −16 LUFS across the whole recording (about −13 over the parts the clips use), and the 2022 song to −14. Resolve renders audio at 320 kbps, so after each render Claude re-encodes just the audio to AAC at 128 kbps, Instagram's limit, and leaves the picture untouched.
 - **Accounts:** Instagram, Facebook and YouTube are Hootin accounts. TikTok is the artist's personal account.
 - **Personal messages go by DM only:** Facebook Messenger, Instagram or TikTok. No texts or emails. None of these apps can schedule messages, so the messages are written ahead and sent by hand.
 
@@ -90,21 +95,21 @@ Everything here gets finished before a date is picked:
 
 - [ ] Cut **2–3 vertical clips (15–30s)** from each of the four 9:16 videos. Export the audio at 128 kbps or lower, because Instagram rejects anything higher.
 - [ ] Cut **one teaser** that mixes all four songs.
-- [ ] Record the **personal pieces**, in about an evening: two short videos to camera and Stay Deranged's ending played live. Also get the original file of the 2022 Instagram video of Stay Deranged. (Done by 2026-11-22: the story, the ending and the 2022 video. Still to film: the thank-you.) What to record and say is in `metricool/posts.toml`, and the preview marks those posts with ●. How to set up and record them is in [recording-guide.md](recording-guide.md). Put the files in `videos/SelfRecorded/`.
+- [ ] Record the **personal pieces**, in about an evening: two short videos to camera and Stay Deranged's ending played live. Also get the original file of the 2022 Instagram video of Stay Deranged. (Done 2026-11-22: all four are in.) What to record and say is in `metricool/posts.toml`, and the preview marks those posts with ●. How to set up and record them is in [recording-guide.md](recording-guide.md). Put the files in `videos/SelfRecorded/`.
 - [ ] Cut short looping **Spotify Canvas** clips (3–8s, vertical) from each video.
 - [ ] Upload every clip to **Google Drive**. Share each file as "Anyone with the link" with Editor access, which Metricool requires. Paste each share link into its post's `clip_url` in `metricool/posts.toml`. Keep the files there, shared, until the campaign ends.
 - [ ] Write **every post caption** for the whole campaign, with `[DATE]` and `[LINK]` placeholders. Done: they're in `metricool/posts.toml`.
 - [ ] Write the three **personal messages**: heads-up with pre-save, "it's out", and asking for feedback. Keep them short enough to paste and add a name to.
 - [ ] Make the **list** of friends and family to message, noting which app reaches each person (Messenger, Instagram or TikTok).
-- [ ] EP title and cover art, if not already done.
+- [ ] **Cover art:** being made by a human (non-AI) collage artist on Fiverr (commissioned 2026-11-29). It should be square, 3000 × 3000 px JPG. The only text allowed is "Hootin" and "Muffin Music", and a version with no text, for posts and the website, is asked for if possible. No babies, ultrasounds or anything that could read as the daughter. The EP title is done: *Muffin Music*.
 - [ ] Connect Instagram, Facebook, TikTok and YouTube to Metricool. Check first that the Hootin Instagram is a **Professional** (Creator or Business) account, which Metricool needs before it can publish. Also check that Metricool can publish to the personal TikTok account. If it can't, post the TikTok clips by hand, or use TikTok's own scheduler, which only works about 10 days ahead.
 
 ### Kickoff day (R−6, one sitting, about 2–3 hours)
 
 - Pick a **Friday about 6 weeks out**. Friday is the industry release day and when Release Radar updates. Avoid holiday weeks.
-- Upload to DistroKid with that date, and get the HyperFollow link.
+- Upload to DistroKid with that date, and get the HyperFollow link. On Seasons, add **Nicole Smith as a featured artist**, so streaming services show "Seasons (feat. Nicole Smith)".
 - Load **every** feed post through the wrap-up week into Metricool:
-  1. Fill in `[release]` at the top of `metricool/posts.toml`: the date, the EP title and the HyperFollow link.
+  1. Fill in `[release]` at the top of `metricool/posts.toml`: the date and the HyperFollow link. The EP title is already there.
   2. Run `python campaign/metricool/build_csv.py --test`. Import `metricool-test.csv` into Metricool. It holds one post, as drafts. Check that it shows up at the right time in your time zone and that the video plays. Then delete it.
   3. Run `python campaign/metricool/build_csv.py` and import `metricool-import.csv`, which has all 20 posts as 40 rows. Each post has one row for Instagram, TikTok and YouTube, and a separate row for Facebook because its caption carries the link.
 - Upload the YouTube videos as scheduled for release day, and set up the Premiere.
@@ -177,7 +182,7 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 
 ## Still unknown
 
-- The EP title, and whether cover art exists.
+- Whether cover art exists.
 - Whether the artist already has Spotify for Artists access for Hootin.
 - How active the Facebook and TikTok audiences are compared with Instagram.
 - How many people are on the message list.

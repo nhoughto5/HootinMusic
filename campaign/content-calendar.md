@@ -8,8 +8,8 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 
 - **Weeks** count back from release day (**R**, a Friday). Feed posts go out **Monday, Wednesday and Friday**.
 - Each feed post goes to **Instagram, TikTok, YouTube Shorts and Facebook** from Metricool, using the same vertical clip.
+- **The EP is called *Muffin Music*.**
 - **Placeholders** get filled in on kickoff day:
-  - `[EP TITLE]`
   - `[DATE]`: the release date, written like "Friday, March 5"
   - `[LINK]`: the DistroKid HyperFollow link. In `posts.toml`, the script writes "link in bio" for Instagram, TikTok and YouTube, and the link itself for Facebook.
 - **The story stays conservative.** Your daughter is mentioned only as "my daughter". There's no name, no photo, and no hospital details, and your wife isn't named.
@@ -57,7 +57,7 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 ## R · Release week
 
 **Scheduled:** Mon *This Friday* · Thu *Tomorrow* · Fri *Out now* (9 am)
-**Fri on YouTube (set up in YouTube Studio on kickoff day):** the *Faster Than Slow* Premiere, plus the other three videos published at the same moment in an "[EP TITLE]" playlist. Descriptions are in the YouTube section below.
+**Fri on YouTube (set up in YouTube Studio on kickoff day):** the *Faster Than Slow* Premiere, plus the other three videos published at the same moment in a "Muffin Music" playlist. Descriptions are in the YouTube section below.
 **DM #2, sent by hand on Friday.**
 **Optional Story:** "Out now" with a link sticker.
 **By hand, Saturday or Sunday (about 5 min):** boost whichever lead-up clip did best.
@@ -100,7 +100,7 @@ Send these one by one, by hand, from Messenger, Instagram or TikTok, depending o
 ## Website
 
 **Release page.** Put this up on kickoff day and keep it live.
-> **[EP TITLE]**: four new songs from Hootin, out [DATE].
+> **Muffin Music**: four new songs from Hootin, out [DATE].
 >
 > Before my daughter was born, I was finishing four songs. The plan was to put them out when she arrived. She showed up six weeks early, and the songs waited. They're finally done.
 >
@@ -109,7 +109,7 @@ Send these one by one, by hand, from Messenger, Instagram or TikTok, depending o
 > - **Faster Than Slow:** cue the sunrise.
 > - **Old Glitch:** a bar on a space station, where the misfits meet.
 > - **Stay Deranged:** starts quiet, ends loud.
-> - **Seasons:** moving on, and the guilt that comes with it.
+> - **Seasons (ft. Nicole Smith):** moving on, and the guilt that comes with it.
 
 **News post (kickoff day, deployed with the release page).** Use the same text as the R−5 *The story* post in `posts.toml`, plus the button.
 
@@ -121,13 +121,15 @@ Send these one by one, by hand, from Messenger, Instagram or TikTok, depending o
 
 Use this for all four videos, and adjust the one-line description for each song:
 
-> **[SONG]** by Hootin, from the EP [EP TITLE].
+> **[SONG]** by Hootin, from the EP Muffin Music.
 > [One line about the song, taken from its week's posts.]
 >
 > Listen everywhere: [LINK]
 >
 > Lyrics:
 > [paste from the `lyrics/` folder]
+
+For Seasons, credit Nicole Smith in both places: title the video "Seasons (ft. Nicole Smith)", and start the description with "**Seasons** by Hootin, featuring Nicole Smith, from the EP Muffin Music."
 
 ---
 
