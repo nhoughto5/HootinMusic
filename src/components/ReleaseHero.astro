@@ -1,0 +1,40 @@
+---
+import CoverPrint from './CoverPrint.astro';
+import { releaseDayNoon } from '../lib/dates';
+import { heroText, trackLine, type Release } from '../lib/releases';
+
+interface Props {
+  release: Release;
+  now: Date;
+}
+
+const WHERE = 'Spotify, Apple Music, YouTube Music, Amazon Music and more';
+const { release, now } = Astro.props;
+const date = release.date as string;
+const text = heroText(release, now);
+const upcoming = text.button === 'Pre-save';
+// The words for release day, for the browser to swap in if this build is still up when the day comes.
+// Only an upcoming release needs them; one that's already out is labelled correctly by the build.
+const out = heroText(release, releaseDayNoon(date));
+const switchData = upcoming
+  ? { 'data-release-date': date, 'data-out-meta': out.meta, 'data-out-stamp': out.stamp ?? '', 'data-out-button': out.button }
+  : {};
+const words = release.story ?? release.blurb;
+---
+
+<section class="hero" {...switchData}>
+  <p class="label">{text.label}</p>
+  <CoverPrint release={release} size="hero" stamp={text.stamp} />
+  <h1>{release.title}</h1>
+  <p class="meta" data-meta>{text.meta}</p>
+  {words && <p class="story">{words}</p>}
+  <a class="btn" href={release.mainLink || '#'} data-button>{text.button}</a>
+  <p class="where">{WHERE}</p>
+  <ol class="tracks">
+    {release.tracks.map(t => <li>{trackLine(t)}</li>)}
+  </ol>
+</section>
+
+<script>
+  import '../scripts/release-switch';
+</script>

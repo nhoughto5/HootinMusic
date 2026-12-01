@@ -1,7 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
+import CoverPrint from '../components/CoverPrint.astro';
+import ReleaseHero from '../components/ReleaseHero.astro';
+import VideoGrid from '../components/VideoGrid.astro';
+import playlists from '../data/playlists.json';
+import site from '../data/site.json';
+import { moreMusic } from '../lib/releases';
+import { latest, now, releases } from '../lib/site-data';
+import { getPlaylist } from '../lib/videos';
+import { newestVideos } from '../lib/youtube';
+
+const others = moreMusic(releases, latest);
+const videos = newestVideos(await Promise.all(playlists.videos.map(s => getPlaylist(s.playlist))), 2);
 ---
 
 <Base description="Music by Hootin, recorded at home in Vancouver." path="/">
-  <section class="page-intro"><h1>Hootin</h1></section>
+  <ReleaseHero release={latest} now={now} />
+
+  {others.length > 0 && (
+    <section>
+      <h2 class="section-title">More music</h2>
+      <div class="covers">
+        {others.map(r => (
+          <a href={`/music#${r.slug}`}>
+            <CoverPrint release={r} size="thumb" />
+            <span class="caption">{r.title}</span>
+          </a>
+        ))}
+      </div>
+      <a class="more" href="/music/">All the music</a>
+    </section>
+  )}
+
+  {videos.length > 0 && (
+    <section>
+      <h2 class="section-title">Videos</h2>
+      <VideoGrid videos={videos} />
+      <a class="more" href="/videos/">All the videos</a>
+    </section>
+  )}
+
+  <section>
+    <h2 class="section-title">Press</h2>
+    <ul class="press">
+      {site.press.map(p => (
+        <li><a class="press-link" href={p.url}>{p.name}</a></li>
+      ))}
+    </ul>
+  </section>
 </Base>

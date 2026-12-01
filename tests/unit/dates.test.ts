@@ -12,6 +12,11 @@ test('isOnOrAfter flips at Vancouver midnight', () => {
   expect(isOnOrAfter('2027-01-15', new Date('2027-01-15T08:00:00Z'))).toBe(true);
 });
 
+test('a visitor in London on release eve still sees Pre-save', () => {
+  // The browser backup on the home page uses this same rule
+  expect(isOnOrAfter('2027-01-15', new Date('2027-01-15T02:00:00Z'))).toBe(false);
+});
+
 test('dates format the same in any machine time zone', () => {
   expect(longDate('2027-01-15')).toBe('Friday, January 15');
   expect(monthYear('2021-05-07')).toBe('May 2021');

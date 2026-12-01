@@ -62,7 +62,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rust); outline-
 
 /* ----- Sections ----- */
 main > section, .page-intro { padding: 22px var(--gutter); }
-main > section + section { border-top: 3px double var(--ink); }
+/* `~`, not `+`: Astro can place a component's script tag between two sections */
+main > section ~ section { border-top: 3px double var(--ink); }
 .section-title { color: var(--rust); font-size: 14px; letter-spacing: 0.14em; font-weight: 400; margin: 0 0 14px; }
 .page-intro h1 { font-family: var(--serif); font-weight: 600; font-size: 34px; line-height: 1.1; margin: 0 0 8px; }
 .page-intro p { margin: 0; color: var(--muted); }
