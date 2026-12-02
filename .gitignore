@@ -54,9 +54,10 @@ typings/
 # dotenv environment variables file
 .env
 
-# gatsby files
-.cache/
-public
+# Astro: the build output, the test builds, and its generated types
+dist/
+dist-test/
+.astro/
 
 # Mac files
 .DS_Store

@@ -1,0 +1,11 @@
+---
+import site from '../data/site.json';
+---
+
+<footer class="site-footer">
+  <ul>
+    {site.socials.map(s => (
+      <li><a href={s.url} rel="me noopener">{s.name}</a></li>
+    ))}
+  </ul>
+</footer>

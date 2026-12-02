@@ -1,0 +1,25 @@
+---
+import type { Video } from '../lib/youtube';
+
+interface Props {
+  videos: Video[];
+}
+
+const { videos } = Astro.props;
+---
+
+<div class="videos">
+  {videos.map(v => (
+    <a class="video" href={`https://www.youtube.com/watch?v=${v.id}`} data-video-id={v.id} data-title={v.title} aria-label={`Play ${v.title}`}>
+      <span class="frame">
+        <img src={v.thumbnail} alt="" loading="lazy" decoding="async" width="480" height="270" />
+        <span class="play" aria-hidden="true">▶</span>
+      </span>
+      <span class="caption">{v.title}</span>
+    </a>
+  ))}
+</div>
+
+<script>
+  import '../scripts/video-player';
+</script>

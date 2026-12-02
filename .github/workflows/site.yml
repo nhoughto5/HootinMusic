@@ -1,0 +1,56 @@
+# Builds the site on every push, and deploys master to GitHub Pages.
+# It also runs every hour on master, so new videos in the YouTube playlists appear without a push,
+# and "Pre-save" switches to "Listen" on release day by itself.
+# (GitHub pauses scheduled runs after 60 days without a commit: re-enable it in the Actions tab.)
+name: Site
+
+on:
+  push:
+    paths-ignore: ['campaign/**', 'docs/**', 'CLAUDE.md']
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time per branch, in order: an hourly run that started before a push can't finish
+# after it and redeploy older content
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:build
+      - run: npm run build
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      - if: github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    # Only this job can publish to Pages; the build job (which runs npm ci on every branch) can't
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

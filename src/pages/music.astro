@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import ReleaseEntry from '../components/ReleaseEntry.astro';
+import VideoGrid from '../components/VideoGrid.astro';
+import playlists from '../data/playlists.json';
+import { now, releases } from '../lib/site-data';
+import { getPlaylist } from '../lib/videos';
+
+// The Singles playlist has the singles' videos, including Sign Here, which is on YouTube only
+const singles = await getPlaylist(playlists.singles);
+---
+
+<Base title="Music" description="Every Hootin release, and where to listen." path="/music/">
+  <section class="page-intro">
+    <h1>Music</h1>
+    <p>Every release, and where to listen.</p>
+  </section>
+  {releases.map(r => <ReleaseEntry release={r} now={now} />)}
+  {singles.length > 0 && (
+    <section id="singles" class="singles">
+      <h2 class="section-title">Singles</h2>
+      <VideoGrid videos={singles} />
+    </section>
+  )}
+</Base>
