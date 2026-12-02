@@ -5,6 +5,10 @@ This folder holds two things:
 1. **The Hootin website repo** (`nhoughto5/HootinMusic`, **public** on GitHub). It's a Gatsby site, with its source on `master`.
 2. **The marketing campaign** for Hootin's four-song EP, *Muffin Music* (*Stay Deranged*, *Faster Than Slow*, *Old Glitch*, *Seasons*). Everything for it lives in `campaign/`.
 
+## Git
+
+**Never run any git command in this project unless the artist explicitly says to.** That includes read-only ones like `git status`, `git log` and `git diff`, as well as commit, push, checkout, merge, reset and revert. Ask first, every time (rule set 2026-12-01).
+
 ## What gets committed
 
 The repo is **public**, and the artist chose (2026-11-01) to commit the campaign anyway. Treat everything committed as readable by anyone.
