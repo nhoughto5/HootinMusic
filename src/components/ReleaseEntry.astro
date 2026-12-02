@@ -1,6 +1,6 @@
 ---
 import CoverPrint from './CoverPrint.astro';
-import { heroText, trackLine, type LinkName, type Release } from '../lib/releases';
+import { featuringLine, heroText, trackLine, trackListFor, type LinkName, type Release } from '../lib/releases';
 
 interface Props {
   release: Release;
@@ -26,12 +26,15 @@ const links: { href: string; label: string }[] = [
   ...(release.playlist ? [{ href: `https://www.youtube.com/playlist?list=${release.playlist}`, label: 'YouTube' }] : []),
 ];
 const words = release.story ?? release.blurb;
+const tracks = trackListFor(release);
+const featuring = featuringLine(release);
 ---
 
 <article class="release" id={release.slug}>
   <CoverPrint release={release} size="entry" stamp={text.stamp} />
   <div>
     <h2>{release.title}</h2>
+    {featuring && <p class="featuring">{featuring}</p>}
     <p class="meta">{TYPES[release.type]} · {when}</p>
     {words && <p>{words}</p>}
     <a class="btn" href={release.mainLink || '#'}>{text.button}</a>
@@ -40,9 +43,11 @@ const words = release.story ?? release.blurb;
         {links.map(l => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     )}
-    <ol class="tracks">
-      {release.tracks.map(t => <li>{trackLine(t)}</li>)}
-    </ol>
+    {tracks.length > 0 && (
+      <ol class="tracks">
+        {tracks.map(t => <li>{trackLine(t)}</li>)}
+      </ol>
+    )}
     {release.credits && (
       <div class="credits">
         <p>{release.credits.intro}</p>

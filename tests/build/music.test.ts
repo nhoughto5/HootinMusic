@@ -24,6 +24,15 @@ test('an album links to its YouTube playlist instead of showing every video', ()
   expect(exit).toContain('Groceries (ft. Ian Crowe)'); // so its songs are listed as text instead
 });
 
+test('a single has no track list, but keeps its featured artist', () => {
+  const h = page('launch', 'music');
+  const aptitude = h.slice(h.indexOf('id="aptitude"'), h.indexOf('id="good-catastrophe"'));
+  expect(aptitude).not.toContain('class="tracks"');
+  expect(aptitude).toContain('ft. Sandy Beach');
+  const exit = h.slice(h.indexOf('id="exit-conditions"'), h.indexOf('id="the-sinclair-session"'));
+  expect(exit).toContain('class="tracks"');
+});
+
 test('an upcoming release shows its date and pre-save on the Music page too', () => {
   const muffin = page('launch', 'music').split('id="aptitude"')[0];
   expect(muffin).toContain('Coming Friday, January 15');

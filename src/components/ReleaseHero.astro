@@ -1,7 +1,7 @@
 ---
 import CoverPrint from './CoverPrint.astro';
 import { releaseDayNoon } from '../lib/dates';
-import { heroText, trackLine, type Release } from '../lib/releases';
+import { featuringLine, heroText, trackLine, trackListFor, type Release } from '../lib/releases';
 
 interface Props {
   release: Release;
@@ -20,19 +20,24 @@ const switchData = upcoming
   ? { 'data-release-date': date, 'data-out-meta': out.meta, 'data-out-stamp': out.stamp ?? '', 'data-out-button': out.button }
   : {};
 const words = release.story ?? release.blurb;
+const tracks = trackListFor(release);
+const featuring = featuringLine(release);
 ---
 
 <section class="hero" {...switchData}>
   <p class="label">{text.label}</p>
   <CoverPrint release={release} size="hero" stamp={text.stamp} />
   <h1>{release.title}</h1>
+  {featuring && <p class="featuring">{featuring}</p>}
   <p class="meta" data-meta>{text.meta}</p>
   {words && <p class="story">{words}</p>}
   <a class="btn" href={release.mainLink || '#'} data-button>{text.button}</a>
   <p class="where">{WHERE}</p>
-  <ol class="tracks">
-    {release.tracks.map(t => <li>{trackLine(t)}</li>)}
-  </ol>
+  {tracks.length > 0 && (
+    <ol class="tracks">
+      {tracks.map(t => <li>{trackLine(t)}</li>)}
+    </ol>
+  )}
 </section>
 
 <script>

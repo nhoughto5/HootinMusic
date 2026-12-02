@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { heroText, moreMusic, trackLine, validateReleases, visibleReleases, type Release } from '../../src/lib/releases';
+import { featuringLine, heroText, moreMusic, trackLine, trackListFor, validateReleases, visibleReleases, type Release } from '../../src/lib/releases';
 
 test('the real releases.json is valid, and Muffin Music stays a draft until kickoff', () => {
   const data = JSON.parse(readFileSync('src/data/releases.json', 'utf8'));
@@ -81,4 +81,12 @@ test('moreMusic shows every album and the four newest singles, never the latest 
 
 test('trackLine credits features', () => {
   expect(trackLine({ title: 'Seasons', featuring: 'Nicole Smith' })).toBe('Seasons (ft. Nicole Smith)');
+});
+
+test('a single gets no track list; its featured artist goes under the title instead', () => {
+  expect(trackListFor(APTITUDE)).toEqual([]);
+  expect(trackListFor(MUFFIN).map(t => t.title)).toEqual(['Faster Than Slow', 'Old Glitch', 'Stay Deranged', 'Seasons']);
+  expect(featuringLine(APTITUDE)).toBe('ft. Sandy Beach');
+  expect(featuringLine({ ...APTITUDE, tracks: [{ title: 'Aptitude' }] })).toBeNull();
+  expect(featuringLine(MUFFIN)).toBeNull(); // an EP credits features in its track list
 });

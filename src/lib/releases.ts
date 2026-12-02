@@ -120,6 +120,17 @@ export function heroText(release: Release, now: Date): HeroText {
   };
 }
 
+/** A single's one song is its title, so it gets no track list. */
+export function trackListFor(release: Release): Track[] {
+  return release.type === 'single' ? [] : release.tracks;
+}
+
+/** A single's featured artist, "ft. Sandy Beach", shown under its title since it has no track list. */
+export function featuringLine(release: Release): string | null {
+  const featuring = release.type === 'single' ? release.tracks[0]?.featuring : undefined;
+  return featuring ? `ft. ${featuring}` : null;
+}
+
 /** "Seasons (ft. Nicole Smith)" */
 export function trackLine(track: Track): string {
   return track.featuring ? `${track.title} (ft. ${track.featuring})` : track.title;
