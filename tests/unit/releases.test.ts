@@ -6,7 +6,12 @@ test('the real releases.json is valid, and Muffin Music stays a draft until kick
   const data = JSON.parse(readFileSync('src/data/releases.json', 'utf8'));
   const releases = validateReleases(data, readdirSync('src/assets/covers'));
   expect(releases.find(r => r.slug === 'muffin-music')?.tracks.map(trackLine)).toEqual(['Faster Than Slow', 'Old Glitch', 'Stay Deranged', 'Seasons (ft. Nicole Smith)']);
-  expect(visibleReleases(releases).map(r => r.slug)).toEqual(['aptitude', 'exit-conditions', 'the-sinclair-session']);
+  // The singles came out on The Animal Farm and were re-added through DistroKid on 2026-10-01;
+  // each keeps its original release date
+  expect(visibleReleases(releases).map(r => `${r.slug} ${r.date}`)).toEqual([
+    'aptitude 2023-09-22', 'good-catastrophe 2023-03-24', 'small 2022-12-09', 'the-new-queen 2022-05-06',
+    'wake-up-call 2022-01-14', 'exit-conditions 2021-05-07', 'the-sinclair-session 2016-01-10',
+  ]);
 });
 
 const COVERS = ['muffin-music.jpg', 'muffin-music-placeholder.jpg', 'aptitude.jpg', 'exit-conditions.jpg', 'the-sinclair-session.jpg'];

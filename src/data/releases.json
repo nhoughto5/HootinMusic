@@ -19,10 +19,62 @@
     "slug": "aptitude",
     "title": "Aptitude",
     "type": "single",
-    "date": "2023-09-01",
+    "date": "2023-09-22",
     "cover": "aptitude.jpg",
     "tracks": [{ "title": "Aptitude", "featuring": "Sandy Beach" }],
     "blurb": "This one features my really good friend Sandy Beach, who is an incredible rapper. Aptitude is about two toxic people in a relationship, each accusing the other of being toxic.",
+    "mainLink": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+    "links": {
+      "spotify": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+      "apple": "https://music.apple.com/us/artist/hootin/1540209406"
+    }
+  },
+  {
+    "slug": "good-catastrophe",
+    "title": "Good Catastrophe",
+    "type": "single",
+    "date": "2023-03-24",
+    "cover": "good-catastrophe.jpg",
+    "tracks": [{ "title": "Good Catastrophe" }],
+    "mainLink": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+    "links": {
+      "spotify": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+      "apple": "https://music.apple.com/us/artist/hootin/1540209406"
+    }
+  },
+  {
+    "slug": "small",
+    "title": "Small",
+    "type": "single",
+    "date": "2022-12-09",
+    "cover": "small.jpg",
+    "tracks": [{ "title": "Small" }],
+    "mainLink": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+    "links": {
+      "spotify": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+      "apple": "https://music.apple.com/us/artist/hootin/1540209406"
+    }
+  },
+  {
+    "slug": "the-new-queen",
+    "title": "The New Queen",
+    "type": "single",
+    "date": "2022-05-06",
+    "cover": "the-new-queen.jpg",
+    "tracks": [{ "title": "The New Queen" }],
+    "mainLink": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+    "links": {
+      "spotify": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+      "apple": "https://music.apple.com/us/artist/hootin/1540209406"
+    }
+  },
+  {
+    "slug": "wake-up-call",
+    "title": "Wake Up Call",
+    "type": "single",
+    "date": "2022-01-14",
+    "cover": "wake-up-call.jpg",
+    "tracks": [{ "title": "Wake Up Call" }],
     "mainLink": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
     "links": {
       "spotify": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
@@ -79,7 +131,11 @@
       { "title": "The Man Who Brought Me" }
     ],
     "mainLink": "https://tidal.com/album/162054979",
-    "links": { "tidal": "https://tidal.com/album/162054979" },
+    "links": {
+      "spotify": "https://open.spotify.com/artist/0ncw0A7qZrFgdErqI7c1SU",
+      "apple": "https://music.apple.com/us/artist/hootin/1540209406",
+      "tidal": "https://tidal.com/album/162054979"
+    },
     "playlist": "PLJzkwQ6ijj6k"
   }
 ]
