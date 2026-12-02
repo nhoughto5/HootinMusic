@@ -1,8 +1,6 @@
 ---
 import CoverPrint from './CoverPrint.astro';
-import VideoGrid from './VideoGrid.astro';
 import { heroText, trackLine, type LinkName, type Release } from '../lib/releases';
-import { getPlaylist } from '../lib/videos';
 
 interface Props {
   release: Release;
@@ -22,8 +20,11 @@ const { release, now } = Astro.props;
 const text = heroText(release, now);
 const upcoming = text.button === 'Pre-save';
 const when = upcoming ? (text.meta.split(' · ').pop() as string) : (release.date as string).slice(0, 4);
-const links = LINKS.filter(([key]) => release.links[key]);
-const videos = await getPlaylist(release.playlist);
+// The stores, then the release's own YouTube playlist, as plain links
+const links: { href: string; label: string }[] = [
+  ...LINKS.filter(([key]) => release.links[key]).map(([key, label]) => ({ href: release.links[key] as string, label })),
+  ...(release.playlist ? [{ href: `https://www.youtube.com/playlist?list=${release.playlist}`, label: 'YouTube' }] : []),
+];
 const words = release.story ?? release.blurb;
 ---
 
@@ -36,14 +37,12 @@ const words = release.story ?? release.blurb;
     <a class="btn" href={release.mainLink || '#'}>{text.button}</a>
     {links.length > 0 && (
       <ul class="links">
-        {links.map(([key, label]) => <li><a href={release.links[key]}>{label}</a></li>)}
+        {links.map(l => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     )}
-    {videos.length === 0 && (
-      <ol class="tracks">
-        {release.tracks.map(t => <li>{trackLine(t)}</li>)}
-      </ol>
-    )}
+    <ol class="tracks">
+      {release.tracks.map(t => <li>{trackLine(t)}</li>)}
+    </ol>
     {release.credits && (
       <div class="credits">
         <p>{release.credits.intro}</p>
@@ -51,5 +50,4 @@ const words = release.story ?? release.blurb;
       </div>
     )}
   </div>
-  {videos.length > 0 && <VideoGrid videos={videos} />}
 </article>

@@ -16,6 +16,14 @@ test('Sign Here appears only in the Singles section', () => {
   expect(h).not.toContain('id="sign-here"');
 });
 
+test('an album links to its YouTube playlist instead of showing every video', () => {
+  const h = page('launch', 'music');
+  const exit = h.slice(h.indexOf('id="exit-conditions"'), h.indexOf('id="the-sinclair-session"'));
+  expect(exit).toMatch(/<a href="https:\/\/www\.youtube\.com\/playlist\?list=PLLNoaX2PYOknl5siWo4Vu5K8m9JlX5f4x"[^>]*>YouTube<\/a>/);
+  expect(exit).not.toContain('class="video"');
+  expect(exit).toContain('Groceries (ft. Ian Crowe)'); // so its songs are listed as text instead
+});
+
 test('an upcoming release shows its date and pre-save on the Music page too', () => {
   const muffin = page('launch', 'music').split('id="aptitude"')[0];
   expect(muffin).toContain('Coming Friday, January 15');

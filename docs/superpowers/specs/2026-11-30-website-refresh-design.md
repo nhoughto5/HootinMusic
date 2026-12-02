@@ -79,11 +79,11 @@ The artist chose this over "After dark" and "Cover-led". The mockup is `.superpo
      - The title, then a line with the song count and the date: "Out Friday, [date]" before release, "Out now" after.
      - The story text, the button, and a line under it: "Spotify, Apple Music, YouTube Music, Amazon Music and more".
      - The track list, with featured credits.
-  3. **"More music":** the next four releases' covers, linking to `/music`.
+  3. **"More music":** two shelves, each cover captioned with its year and linking to its entry on `/music`. *Albums* has every album and EP, and *Singles* has the four newest singles. The latest release isn't repeated. (Changed 2026-12-01, after the artist's review: a single row of "the next four releases" would have shown only singles.)
   4. **"Videos":** the two newest videos from the Videos page's playlists, linking to `/videos`.
-  5. **Press:** the seven links on today's home page: Evolution 1079, Drop The Spotlight, Volatile Weekly, Nataliez World, The Musical Hype, On Magazine and The Phoenix Remix. The URLs are in the current `src/pages/index.js`.
+  5. **Press:** Drop The Spotlight, Nataliez World, On Magazine and The Phoenix Remix. The old home page also had Evolution 1079, Volatile Weekly and The Musical Hype, but those pages are gone or no longer about Hootin, so the artist dropped them (2026-12-01).
   6. **Footer:** Instagram (`instagram.com/hootinmusic`), Facebook (`facebook.com/hootinMusic`), TikTok (`tiktok.com/@nhoughton`) and YouTube (`youtube.com/@hootinmusic`). Twitter is dropped.
-- **`/music`.** Every release, newest first: cover, title, type, year, links (Spotify, Apple Music, and others where known), and credits. Each album's and EP's YouTube playlist is playable with it.
+- **`/music`.** Every release, newest first: cover, title, type, year, links (Spotify, Apple Music, and others where known), and credits, plus the track list. An album's or EP's YouTube playlist is a plain "YouTube" link beside its store links, not a grid of its videos (changed 2026-12-01, the artist's call).
   - Below the releases is a **"Singles" section**: the Singles playlist's videos.
   - That's the only place Sign Here appears. It's on YouTube but not on Spotify or the other services, so it isn't a release entry. The *Exit Conditions* credits move here from today's home page: Brin Porter, Kevin Brown, Martha Goddard and Ian Crowe, with the line about recording at home in Vancouver.
 - **`/videos`.** One section per playlist, in this order:
@@ -125,7 +125,7 @@ The artist will take "Test Stream" out of Live.
 
   The newest release with a date is the home page's latest release. An entry without a date is a draft and never shows. *Muffin Music* sits there as a draft until kickoff day, when the artist (with Claude) fills in its date and HyperFollow link and pushes.
 
-  **Aptitude** (ft. Sandy Beach, 2023) is the newest release that's already out, so it leads the "More music" row and comes after *Muffin Music* on `/music`.
+  **Aptitude** (ft. Sandy Beach, 2023) is the newest release that's already out, so it leads the "Singles" shelf and comes after *Muffin Music* on `/music`. The singles came out on The Animal Farm, a London label that has since closed; DistroKid re-added them on 2026-10-01, but each keeps its original release date. Every release that's out has its own HyperFollow link.
 
   *Claude's calls:*
   - **Every release has one main link.** That's its DistroKid HyperFollow page where there is one, and Spotify otherwise. The button and the "Spotify, Apple Music… and more" line use it.

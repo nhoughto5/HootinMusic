@@ -28,5 +28,19 @@ test('more music, videos and press', () => {
   const h = page('launch', '');
   expect(h).toContain('href="/music#aptitude"');
   expect((h.match(/class="video"/g) ?? []).length).toBe(2);
-  expect((h.match(/class="press-link"/g) ?? []).length).toBe(7);
+  // Evolution 1079, Volatile Weekly and The Musical Hype no longer lead to anything
+  expect((h.match(/class="press-link"/g) ?? []).length).toBe(4);
+  expect(h).not.toMatch(/Evolution 1079|Volatile Weekly|Musical Hype/);
+});
+
+test('more music keeps albums and singles apart', () => {
+  const h = page('launch', '');
+  const albums = h.slice(h.indexOf('>Albums<'), h.indexOf('>Singles<'));
+  const singles = h.slice(h.indexOf('>Singles<'), h.indexOf('All the music'));
+  expect(albums).toContain('href="/music#exit-conditions"');
+  expect(albums).toContain('href="/music#the-sinclair-session"');
+  expect(albums).not.toContain('href="/music#aptitude"');
+  expect(singles).toContain('href="/music#aptitude"');
+  expect(singles).not.toContain('href="/music#exit-conditions"');
+  expect(albums).toContain('2021'); // each cover's caption has its year
 });

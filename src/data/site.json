@@ -1,17 +1,38 @@
 {
   "socials": [
-    { "name": "Instagram", "url": "https://www.instagram.com/hootinmusic/" },
-    { "name": "Facebook", "url": "https://www.facebook.com/hootinMusic" },
-    { "name": "TikTok", "url": "https://www.tiktok.com/@nhoughton" },
-    { "name": "YouTube", "url": "https://www.youtube.com/@hootinmusic" }
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/hootinmusic/"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/hootinMusic"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@nhoughton"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@hootinmusic"
+    }
   ],
   "press": [
-    { "name": "Evolution 1079", "url": "https://commons.bcit.ca/evolution1079/2021/04/29/get-ready-to-hoot-and-holler-may-7th/" },
-    { "name": "Drop The Spotlight", "url": "https://dropthespotlight.com/interview-with-hootin/" },
-    { "name": "Volatile Weekly", "url": "https://www.volatileweekly.com/p/interview-hootin?s=w" },
-    { "name": "Nataliez World", "url": "https://www.nataliezworld.com/2022/05/hootin-discusses-much-on-himself-and.html" },
-    { "name": "The Musical Hype", "url": "https://themusicalhype.com/getting-to-know-hootin-interview/" },
-    { "name": "On Magazine", "url": "https://www.on-magazine.co.uk/arts/music/bands-artists/hootin-interview/" },
-    { "name": "The Phoenix Remix", "url": "https://thephoenixremix.com/2022/09/09/playing-the-favourite-interview-hootin" }
+    {
+      "name": "Drop The Spotlight",
+      "url": "https://dropthespotlight.com/interview-with-hootin/"
+    },
+    {
+      "name": "Nataliez World",
+      "url": "https://www.nataliezworld.com/2022/05/hootin-discusses-much-on-himself-and.html"
+    },
+    {
+      "name": "On Magazine",
+      "url": "https://www.on-magazine.co.uk/arts/music/bands-artists/hootin-interview/"
+    },
+    {
+      "name": "The Phoenix Remix",
+      "url": "https://thephoenixremix.com/2022/09/09/playing-the-favourite-interview-hootin"
+    }
   ]
 }

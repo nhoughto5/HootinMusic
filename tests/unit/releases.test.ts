@@ -12,6 +12,8 @@ test('the real releases.json is valid, and Muffin Music stays a draft until kick
     'aptitude 2023-09-22', 'good-catastrophe 2023-03-24', 'small 2022-12-09', 'the-new-queen 2022-05-06',
     'wake-up-call 2022-01-14', 'exit-conditions 2021-05-07', 'the-sinclair-session 2016-01-10',
   ]);
+  // Every release that's out has its own HyperFollow page, which lists every streaming service
+  for (const r of visibleReleases(releases)) expect(r.mainLink).toMatch(/^https:\/\/distrokid\.com\/hyperfollow\/hootin\/[a-z-]+$/);
 });
 
 const COVERS = ['muffin-music.jpg', 'muffin-music-placeholder.jpg', 'aptitude.jpg', 'exit-conditions.jpg', 'the-sinclair-session.jpg'];
@@ -59,8 +61,24 @@ test('heroText before, on, and long after release day', () => {
   expect(heroText({ ...APTITUDE, date: '2023-09-01' }, new Date('2026-12-01T20:00:00Z'))).toEqual({ label: 'Latest release', meta: 'Single · September 2023', stamp: null, button: 'Listen' });
 });
 
-test('moreMusic skips the latest; trackLine credits features', () => {
-  const visible = visibleReleases([MUFFIN, APTITUDE, EXIT, SINCLAIR]);
-  expect(moreMusic(visible, visible[0]).map(r => r.slug)).toEqual(['aptitude', 'exit-conditions', 'the-sinclair-session']);
+const single = (slug: string, date: string): Release => ({ ...APTITUDE, slug, title: slug, date });
+const SINGLES = [single('good-catastrophe', '2023-03-24'), single('small', '2022-12-09'), single('the-new-queen', '2022-05-06'), single('wake-up-call', '2022-01-14')];
+const slugs = (g: { albums: Release[]; singles: Release[] }) => ({ albums: g.albums.map(r => r.slug), singles: g.singles.map(r => r.slug) });
+
+test('moreMusic shows every album and the four newest singles, never the latest release', () => {
+  const visible = visibleReleases([MUFFIN, APTITUDE, EXIT, SINCLAIR, ...SINGLES]);
+  expect(slugs(moreMusic(visible, visible[0]))).toEqual({
+    albums: ['exit-conditions', 'the-sinclair-session'],
+    singles: ['aptitude', 'good-catastrophe', 'small', 'the-new-queen'],
+  });
+  // Before kickoff the latest release is a single, and it isn't repeated below
+  const beforeKickoff = visibleReleases([{ ...MUFFIN, date: null }, APTITUDE, EXIT, SINCLAIR, ...SINGLES]);
+  expect(slugs(moreMusic(beforeKickoff, beforeKickoff[0]))).toEqual({
+    albums: ['exit-conditions', 'the-sinclair-session'],
+    singles: ['good-catastrophe', 'small', 'the-new-queen', 'wake-up-call'],
+  });
+});
+
+test('trackLine credits features', () => {
   expect(trackLine({ title: 'Seasons', featuring: 'Nicole Smith' })).toBe('Seasons (ft. Nicole Smith)');
 });

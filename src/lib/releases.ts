@@ -88,9 +88,16 @@ export function latestRelease(visible: Release[]): Release {
   return visible[0];
 }
 
-/** The releases after the latest one, for the home page's "More music" row. */
-export function moreMusic(visible: Release[], latest: Release, n = 4): Release[] {
-  return visible.filter(r => r.slug !== latest.slug).slice(0, n);
+/**
+ * The home page's "More music": every album (and EP), and the newest singles, each newest first.
+ * The latest release is already at the top of the page, so it's left out of both.
+ */
+export function moreMusic(visible: Release[], latest: Release, singlesShown = 4): { albums: Release[]; singles: Release[] } {
+  const rest = visible.filter(r => r.slug !== latest.slug);
+  return {
+    albums: rest.filter(r => r.type !== 'single'),
+    singles: rest.filter(r => r.type === 'single').slice(0, singlesShown),
+  };
 }
 
 /** The words around a release: its label, its meta line, the stamp on its cover, and its button. */
