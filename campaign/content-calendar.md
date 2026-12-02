@@ -20,7 +20,7 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 
 **Scheduled:** Mon *The story* · Wed *Teaser* · Fri *Pre-save*
 **DM #1, sent by hand on Monday or Tuesday after the story post is up.** The wording is in the DMs section below.
-**Website:** nothing to do. The release page and news post went live on kickoff day, because the site can't schedule posts.
+**Website:** nothing to do. *Muffin Music* went on the home page on kickoff day.
 **Optional Story:** a pre-save link sticker with "Four new songs, [DATE]."
 
 ---
@@ -59,6 +59,10 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 **Scheduled:** Mon *This Friday* · Thu *Tomorrow* · Fri *Out now* (9 am)
 **Fri on YouTube (set up in YouTube Studio on kickoff day):** the *Faster Than Slow* Premiere, plus the other three videos published at the same moment in a "Muffin Music" playlist. Descriptions are in the YouTube section below.
 **DM #2, sent by hand on Friday.**
+**Website, by hand on Friday (optional, about 5 min):**
+- Add the Muffin Music playlist's ID to `src/data/releases.json` (`muffin-music.playlist`) and push, so the Music page links it. The site does everything else by itself.
+- In Facebook's Sharing Debugger (developers.facebook.com/tools/debug), click **Scrape Again** for `https://www.hootinmusic.com/`, so shared links show "Out now".
+
 **Optional Story:** "Out now" with a link sticker.
 **By hand, Saturday or Sunday (about 5 min):** boost whichever lead-up clip did best.
 
@@ -99,7 +103,9 @@ Send these one by one, by hand, from Messenger, Instagram or TikTok, depending o
 
 ## Website
 
-**Release page.** Put this up on kickoff day and keep it live.
+**The home page is the release page.** From kickoff day it leads with *Muffin Music*: the cover, stamped "Coming [date]", the story, the HyperFollow button and the songs. It switches to "Out now" and "Listen" on release day by itself. The words come from `src/data/releases.json`, so change them there. There's no separate news post, because the home page's release block is the announcement.
+
+The copy it was written from:
 > **Muffin Music**: four new songs from Hootin, out [DATE].
 >
 > Before my daughter was born, I was finishing four songs. The plan was to put them out when she arrived. She showed up six weeks early, and the songs waited. They're finally done.
@@ -111,9 +117,9 @@ Send these one by one, by hand, from Messenger, Instagram or TikTok, depending o
 > - **Stay Deranged:** starts quiet, ends loud.
 > - **Seasons (ft. Nicole Smith):** moving on, and the guilt that comes with it.
 
-**News post (kickoff day, deployed with the release page).** Use the same text as the R−5 *The story* post in `posts.toml`, plus the button.
+(The one-liner for each song isn't on the site yet. It shows the plain track list.)
 
-**On release day (optional, about 5 minutes):** add the four YouTube videos to the release page and redeploy.
+**The four videos:** once they're uploaded, put them in a public "Muffin Music" YouTube playlist, and send Claude its ID. Each video appears on the site within an hour of going public; a Premiere stays hidden until it has played. Nothing to do on release day itself.
 
 ---
 

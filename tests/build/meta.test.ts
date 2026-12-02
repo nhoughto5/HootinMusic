@@ -14,6 +14,14 @@ test('the preview image changes on release day', () => {
   expect(readFileSync('dist-test/launch/og.png').equals(readFileSync('dist-test/release/og.png'))).toBe(false);
 });
 
+test('the preview image address changes with it, because Facebook caches images by address', () => {
+  const image = (state: 'launch' | 'release', name: string) =>
+    new RegExp(`<meta (?:property|name)="${name}" content="([^"]+)"`).exec(page(state, ''))?.[1];
+  expect(image('launch', 'og:image')).toBe('https://www.hootinmusic.com/og.png?v=muffin-music-out-friday-january-15');
+  expect(image('release', 'og:image')).toBe('https://www.hootinmusic.com/og.png?v=muffin-music-out-now');
+  expect(image('release', 'twitter:image')).toBe(image('release', 'og:image'));
+});
+
 test('sitemap, robots, favicon', () => {
   expect(existsSync('dist-test/launch/sitemap-index.xml')).toBe(true);
   expect(readFileSync('dist-test/launch/robots.txt', 'utf8')).toContain('sitemap-index.xml');

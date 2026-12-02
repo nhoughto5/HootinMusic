@@ -16,7 +16,7 @@ describe('nav and footer on every page', () => {
 
 test('link preview tags', () => {
   const h = page('launch', '');
-  expect(h).toContain('<meta property="og:image" content="https://www.hootinmusic.com/og.png"');
+  expect(h).toContain('<meta property="og:image" content="https://www.hootinmusic.com/og.png?v=');
   expect(h).toContain('name="twitter:card" content="summary_large_image"');
 });
 

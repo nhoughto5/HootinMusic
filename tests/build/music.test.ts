@@ -1,6 +1,11 @@
 import { expect, test } from 'vitest';
 import { page } from './helpers';
 
+test('the build tests read their own release data, so editing the real releases.json never breaks them', () => {
+  // "Fixture Single" exists only in tests/fixtures/releases.json
+  expect(page('launch', 'music')).toContain('id="fixture-single"');
+});
+
 test('releases newest first, with credits', () => {
   const h = page('launch', 'music');
   const order = ['id="muffin-music"', 'id="aptitude"', 'id="exit-conditions"'].map(s => h.indexOf(s));

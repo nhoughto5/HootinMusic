@@ -1,19 +1,22 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { featuringLine, heroText, moreMusic, trackLine, trackListFor, validateReleases, visibleReleases, type Release } from '../../src/lib/releases';
+import { featuringLine, heroText, moreMusic, ogLine, ogVersion, trackLine, trackListFor, validateReleases, visibleReleases, type Release } from '../../src/lib/releases';
 
-test('the real releases.json is valid, and Muffin Music stays a draft until kickoff', () => {
+// The real releases.json changes by hand (on kickoff day, and with every future release), so this
+// checks only what must always hold, never what it happens to say today
+test('the real releases.json is valid, and every release that is out has its own HyperFollow page', () => {
   const data = JSON.parse(readFileSync('src/data/releases.json', 'utf8'));
   const releases = validateReleases(data, readdirSync('src/assets/covers'));
-  expect(releases.find(r => r.slug === 'muffin-music')?.tracks.map(trackLine)).toEqual(['Faster Than Slow', 'Old Glitch', 'Stay Deranged', 'Seasons (ft. Nicole Smith)']);
-  // The singles came out on The Animal Farm and were re-added through DistroKid on 2026-10-01;
-  // each keeps its original release date
-  expect(visibleReleases(releases).map(r => `${r.slug} ${r.date}`)).toEqual([
-    'aptitude 2023-09-22', 'good-catastrophe 2023-03-24', 'small 2022-12-09', 'the-new-queen 2022-05-06',
-    'wake-up-call 2022-01-14', 'exit-conditions 2021-05-07', 'the-sinclair-session 2016-01-10',
-  ]);
-  // Every release that's out has its own HyperFollow page, which lists every streaming service
-  for (const r of visibleReleases(releases)) expect(r.mainLink).toMatch(/^https:\/\/distrokid\.com\/hyperfollow\/hootin\/[a-z-]+$/);
+  expect(visibleReleases(releases).length).toBeGreaterThan(0);
+  for (const r of visibleReleases(releases)) expect(r.mainLink).toMatch(/^https:\/\/distrokid\.com\/hyperfollow\/hootin\/[a-z0-9-]+$/);
+});
+
+test('the build tests\' copy of the release data is valid and keeps Muffin Music as a draft', () => {
+  const data = JSON.parse(readFileSync('tests/fixtures/releases.json', 'utf8'));
+  const releases = validateReleases(data, readdirSync('src/assets/covers'));
+  const muffin = releases.find(r => r.slug === 'muffin-music');
+  expect(muffin?.date).toBeNull();
+  expect(muffin?.tracks.map(trackLine)).toEqual(['Faster Than Slow', 'Old Glitch', 'Stay Deranged', 'Seasons (ft. Nicole Smith)']);
 });
 
 const COVERS = ['muffin-music.jpg', 'muffin-music-placeholder.jpg', 'aptitude.jpg', 'exit-conditions.jpg', 'the-sinclair-session.jpg'];
@@ -77,6 +80,16 @@ test('moreMusic shows every album and the four newest singles, never the latest 
     albums: ['exit-conditions', 'the-sinclair-session'],
     singles: ['good-catastrophe', 'small', 'the-new-queen', 'wake-up-call'],
   });
+});
+
+test('the preview image line, and an address version that changes whenever the line does', () => {
+  const before = new Date('2027-01-10T20:00:00Z');
+  const releaseDay = new Date('2027-01-15T09:00:00Z');
+  expect(ogLine(MUFFIN, before)).toBe('Out Friday, January 15');
+  expect(ogLine(MUFFIN, releaseDay)).toBe('Out now');
+  expect(ogVersion(MUFFIN, before)).toBe('muffin-music-out-friday-january-15');
+  expect(ogVersion(MUFFIN, releaseDay)).toBe('muffin-music-out-now');
+  expect(ogVersion({ ...APTITUDE, date: '2023-09-01' }, new Date('2026-12-01T20:00:00Z'))).toBe('aptitude-september-2023');
 });
 
 test('trackLine credits features', () => {

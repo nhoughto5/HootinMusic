@@ -4,7 +4,7 @@ _Written 2026-10-18. Release date not chosen yet (see "Picking the date")._
 
 ## What this is and why
 
-Hootin is the stage name of an amateur musician who has recorded and released music in their spare time for years. There are two albums and four singles on all major platforms (Spotify, YouTube Music, etc.). Hootin has a website, a Facebook page, and Instagram, TikTok and YouTube accounts. Almost all listeners are personal connections: friends, family and existing followers.
+Hootin is the stage name of an amateur musician who has recorded and released music in their spare time for years. There are two albums and five singles on all major platforms (Spotify, YouTube Music, etc.). The singles first came out through a London label, The Animal Farm, which has since closed, and DistroKid re-added everything on 2026-10-01. Hootin has a website, a Facebook page, and Instagram, TikTok and YouTube accounts. Almost all listeners are personal connections: friends, family and existing followers.
 
 Four new songs are recorded, mixed and mastered. Each has a finished music video, rendered at **16:9** (YouTube) and **9:16** (Reels, TikTok, Shorts).
 
@@ -81,7 +81,7 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
 | **Facebook Messenger, Instagram DMs, TikTok DMs** | Personal messages to friends and family, written ahead and sent by hand | None of these can be scheduled, and automating DMs is off-limits (see anti-goals). On Facebook, the messages come from the artist's personal Messenger, because a Page can't start a conversation. Send them one by one, not as group messages. |
 | **Meta Ads Manager** (or the "Boost" button) | Boosting clips on release week | Done by hand, so it can boost whichever clip actually did best. |
 | **Instagram app** | Optional Stories by hand: link stickers, countdown sticker, reshared reactions | Schedulers can't add Story stickers. |
-| **Hootin website** | A release page with the HyperFollow link, plus an announcement post | A Gatsby site on GitHub Pages, and its repo is this folder. It can't schedule anything: changes go live when deployed (`npm run deploy`). So the release page and the news post both go up on kickoff day (my call). |
+| **Hootin website** | From kickoff day, the home page leads with *Muffin Music*: the cover with a "Coming [date]" stamp, the story, the songs and the HyperFollow button. That's the release page and the announcement in one. | Rebuilt in Astro and launched early, on 2026-12-02, so kickoff only adds *Muffin Music* to it. GitHub rebuilds it every hour, so "Pre-save" switches to "Listen" on release day, and the four videos show up once they're public in a "Muffin Music" playlist, all without the computer on. See `CLAUDE.md`. |
 
 **Budget split (my call):** up to about $50 for Metricool if the free plan isn't enough, and the remaining about $150 for release-week boosts aimed at current followers and their friends.
 
@@ -101,6 +101,7 @@ Everything here gets finished before a date is picked:
 - [ ] Write **every post caption** for the whole campaign, with `[DATE]` and `[LINK]` placeholders. Done: they're in `metricool/posts.toml`.
 - [ ] Write the three **personal messages**: heads-up with pre-save, "it's out", and asking for feedback. Keep them short enough to paste and add a name to.
 - [ ] Make the **list** of friends and family to message, noting which app reaches each person (Messenger, Instagram or TikTok).
+- [ ] **The new website.** (Done: rebuilt in Astro. It launches early, before kickoff, at the artist's call, with Aptitude at the top until *Muffin Music* goes on at kickoff.)
 - [ ] **Cover art:** being made by a human (non-AI) collage artist on Fiverr (commissioned 2026-11-29). It should be square, 3000 × 3000 px JPG. The only text allowed is "Hootin" and "Muffin Music", and a version with no text, for posts and the website, is asked for if possible. No babies, ultrasounds or anything that could read as the daughter. The EP title is done: *Muffin Music*.
 - [ ] Connect Instagram, Facebook, TikTok and YouTube to Metricool. Check first that the Hootin Instagram is a **Professional** (Creator or Business) account, which Metricool needs before it can publish. Also check that Metricool can publish to the personal TikTok account. If it can't, post the TikTok clips by hand, or use TikTok's own scheduler, which only works about 10 days ahead.
 
@@ -114,7 +115,14 @@ Everything here gets finished before a date is picked:
   3. Run `python campaign/metricool/build_csv.py` and import `metricool-import.csv`, which has all 20 posts as 40 rows. Each post has one row for Instagram, TikTok and YouTube, and a separate row for Facebook because its caption carries the link.
 - Upload the YouTube videos as scheduled for release day, and set up the Premiere.
 - Put the HyperFollow link in every bio.
-- Add the website release page and news post, then deploy the site.
+- **Put *Muffin Music* on the website.**
+  1. Add the real cover to `src/assets/covers/`.
+  2. In `src/data/releases.json`, set `muffin-music`'s `cover`, its `date`, and its HyperFollow link as `mainLink`.
+  3. Run `npm test` and `npm run test:build`, then commit and push to `master`. GitHub deploys it within a few minutes.
+  4. Check www.hootinmusic.com on a phone. It should say "Coming [date]" and "Pre-save".
+  5. In Facebook's Sharing Debugger (developers.facebook.com/tools/debug), enter `https://www.hootinmusic.com/` and click **Scrape Again**. Facebook and Messenger keep their own copy of a page's preview, and this refreshes it so shared links show the *Muffin Music* card.
+- **Later, once the videos are uploaded:** make a public "Muffin Music" YouTube playlist with the four videos, and put its ID in `src/data/playlists.json`, in the Videos section. Scheduled Premieres stay hidden there until they've played.
+  - Add the same ID to `src/data/releases.json` (`muffin-music.playlist`) only on release day. The Music page links the playlist as soon as it's there, scheduled videos or not.
 
 ### Phase 2: Lead-up (5 weeks)
 
@@ -170,7 +178,6 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 - The exact captions, hashtags, post times and Story ideas.
 - Whether the Old Glitch character posts use clips, stills or text.
 - The wording of the three personal messages.
-- The website release page's content.
 - How assets are organized in this folder.
 - Whether any scripting would speed up the prep work, such as batch-cutting clips with ffmpeg or drafting caption variations. It can run locally because prep doesn't need the computer to stay on. Nothing in the campaign itself may depend on a local machine.
 

@@ -120,6 +120,19 @@ export function heroText(release: Release, now: Date): HeroText {
   };
 }
 
+/** The line on the link preview image: "Out Friday, January 15", "Out now", or "September 2023". */
+export function ogLine(release: Release, now: Date): string {
+  return heroText(release, now).meta.split(' · ').pop() as string;
+}
+
+/**
+ * A version for the preview image's address, made from its words, so the address changes whenever the
+ * image does. Facebook caches images by address and would otherwise keep showing the first one it saw.
+ */
+export function ogVersion(release: Release, now: Date): string {
+  return `${release.slug}-${ogLine(release, now)}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 /** A single's one song is its title, so it gets no track list. */
 export function trackListFor(release: Release): Track[] {
   return release.type === 'single' ? [] : release.tracks;

@@ -21,6 +21,7 @@ const PAGES: Record<string, { status?: number; body: unknown }> = {
   'PLupcoming:': { body: { items: [item('u1', 'Soon', 'public', '2027-01-15T00:00:00Z')] } },
   'PLone:': { body: { items: [item('v1', 'Hootin - Wisdom (feat. Martha Goddard)', 'public', '2021-05-07T00:00:00Z')] } },
   'PL404:': apiError(404, 'playlistNotFound'),
+  'PLprivate:': apiError(403, 'playlistItemsNotAccessible'),
   'PLquota:': apiError(403, 'quotaExceeded'),
   'PLbadkey:': apiError(400, 'keyInvalid'),
 };
@@ -79,6 +80,9 @@ test('missing or private playlist is empty, other failures throw', async () => {
   const warn = vi.fn();
   expect(await fetchPlaylist('PL404', { apiKey: 'k', fetch: fake, warn })).toEqual([]);
   expect(warn).toHaveBeenCalledWith(expect.stringContaining('PL404'));
+  // A private playlist may come back as "not accessible" rather than "not found": still empty, not a failed build
+  expect(await fetchPlaylist('PLprivate', { apiKey: 'k', fetch: fake, warn })).toEqual([]);
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining('PLprivate'));
   await expect(fetchPlaylist('PLquota', { apiKey: 'k', fetch: fake })).rejects.toThrow(/quotaExceeded/);
   await expect(fetchPlaylist('PLbadkey', { apiKey: 'k', fetch: fake })).rejects.toThrow(/keyInvalid/);
   await expect(fetchPlaylist('PLx', { apiKey: 'k', fetch: () => Promise.reject(new Error('offline')) })).rejects.toBeInstanceOf(YouTubeError);

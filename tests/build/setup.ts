@@ -19,6 +19,7 @@ export default function setup() {
         ASTRO_OUT_DIR: `dist-test/${state}`,
         SITE_NOW: now,
         PREVIEW_DRAFTS: '2027-01-15',
+        RELEASES_FILE: 'tests/fixtures/releases.json',
         YOUTUBE_FIXTURES: 'tests/fixtures/youtube',
         YOUTUBE_API_KEY: '',
       },

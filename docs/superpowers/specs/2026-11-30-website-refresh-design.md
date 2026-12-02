@@ -178,6 +178,8 @@ The artist wants the home page to show *Muffin Music* as coming soon. The approa
 
 ### Launch (the artist's call: kickoff day)
 
+**Changed 2026-12-02:** the artist chose to launch as soon as the site was finished. Until kickoff it leads with Aptitude, and *Muffin Music* stays a draft. Kickoff then only adds *Muffin Music* (its cover, date and HyperFollow link), as a normal push to `master`. The original plan, below, is kept for the record.
+
 The new site goes live on the day the campaign starts, with *Muffin Music* on top from its first minute.
 
 - **Before kickoff:**

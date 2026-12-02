@@ -13,8 +13,12 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
+# One run at a time per branch, in order: an hourly run that started before a push can't finish
+# after it and redeploy older content
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -40,9 +44,10 @@ jobs:
     if: github.ref == 'refs/heads/master'
     needs: build
     runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-      cancel-in-progress: false
+    # Only this job can publish to Pages; the build job (which runs npm ci on every branch) can't
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

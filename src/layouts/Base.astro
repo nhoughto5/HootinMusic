@@ -7,6 +7,8 @@ import '@fontsource/courier-prime/400.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { ogVersion } from '../lib/releases';
+import { latest, now } from '../lib/site-data';
 
 interface Props {
   /** The page's name; the home page has none. */
@@ -20,7 +22,8 @@ const { title, description, path } = Astro.props;
 const fullTitle = title ? `${title} | Hootin` : 'Hootin';
 const site = Astro.site ?? new URL('https://www.hootinmusic.com');
 const url = new URL(path, site).href;
-const image = new URL('/og.png', site).href;
+// The address changes whenever the image does, so Facebook and Messenger fetch the new one
+const image = new URL(`/og.png?v=${ogVersion(latest, now)}`, site).href;
 ---
 
 <!doctype html>

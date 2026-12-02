@@ -90,7 +90,8 @@ async function fromApi(playlistId: string, key: string, opts: FetchOptions): Pro
     const response = await request(url, opts);
     if (!response.ok) {
       const reason = await reasonOf(response);
-      if (response.status === 404 || reason === 'playlistNotFound') {
+      // A private playlist can come back as "not found" or as "not accessible"; either way, nothing to show
+      if (response.status === 404 || reason === 'playlistNotFound' || reason === 'playlistItemsNotAccessible') {
         (opts.warn ?? console.warn)(`${playlistId}: playlist not found or private`);
         return [];
       }
