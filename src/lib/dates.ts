@@ -43,7 +43,7 @@ export function daysBetween(from: string, to: string): number {
   return Math.round((utc(to).getTime() - utc(from).getTime()) / DAY_MS);
 }
 
-/** A moment that is on the given date in Vancouver, standard or daylight time (20:00 UTC is midday there). */
+/** A moment that is on the given date in Vancouver, whatever its offset (20:00 UTC is early afternoon there). */
 export function releaseDayNoon(date: string): Date {
   return new Date(utc(date).getTime() + 20 * 3_600_000);
 }
