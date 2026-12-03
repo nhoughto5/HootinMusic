@@ -176,9 +176,19 @@ main > section ~ section { border-top: 3px double var(--ink); }
 .press-link:hover { color: var(--rust); text-decoration: underline; }
 
 /* ----- Music page entries ----- */
-.release { display: grid; gap: 18px; padding: 26px var(--gutter); border-top: 3px double var(--ink); }
+/* Phones: the cover on top and everything centered; the description stays left-aligned, as on the home page */
+.release { display: grid; gap: 18px; text-align: center; padding: 26px var(--gutter); border-top: 3px double var(--ink); }
+.release .print { margin: 0 auto; }
+.release .words { text-align: left; }
+.release .links { justify-content: center; }
 .singles { border-top: 3px double var(--ink); }
-@media (min-width: 560px) { .release { grid-template-columns: 176px 1fr; align-items: start; } .release .videos { grid-column: 1 / -1; } }
+/* Wider screens: the cover beside the text, and the pair centered on the page. The text column has a
+   fixed width, so every entry's cover lines up with the others. */
+@media (min-width: 560px) {
+  .release { grid-template-columns: 176px minmax(0, 400px); justify-content: center; align-items: start; text-align: left; }
+  .release .links { justify-content: flex-start; }
+  .release .videos { grid-column: 1 / -1; }
+}
 .release h2 { font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.1; margin: 0; }
 .release .meta { margin: 6px 0 10px; }
 .release .btn { margin: 4px 0 10px; }

@@ -36,7 +36,7 @@ const featuring = featuringLine(release);
     <h2>{release.title}</h2>
     {featuring && <p class="featuring">{featuring}</p>}
     <p class="meta">{TYPES[release.type]} · {when}</p>
-    {words && <p>{words}</p>}
+    {words && <p class="words">{words}</p>}
     <a class="btn" href={release.mainLink || '#'}>{text.button}</a>
     {links.length > 0 && (
       <ul class="links">
