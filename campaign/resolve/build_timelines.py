@@ -144,14 +144,19 @@ def add_title(timeline, start, entry, styles):
         return f"Resolve wouldn't insert {entry['words']!r}"
     if not title.SetPosition({"trackIndex": TRACKS[entry["style"]], "startFrame": first}):
         return f"{entry['words']!r} overlaps another {entry['style']}"
+    style_title(title, entry["words"], styles[entry["style"]], entry.get("scale", 1), None,
+                round(entry.get("fade_in", TITLE_FADE / FPS) * FPS), round(entry.get("fade_out", TITLE_FADE / FPS) * FPS))
+    return None
 
-    style = styles[entry["style"]]
+
+def style_title(title, words, style, scale=1.0, y=None, fade_in=TITLE_FADE, fade_out=TITLE_FADE):
+    """Style F on a Text+ title: its words, font, size and color, at height y (the style's own if None), and its fades."""
     tool = title.GetFusionCompByIndex(1).FindTool("Template")
-    tool.SetInput("StyledText", entry["words"])
+    tool.SetInput("StyledText", words)
     tool.SetInput("Font", style["font"])
     tool.SetInput("Style", style["style"])
-    tool.SetInput("Size", style["size"] * entry.get("scale", 1))
-    tool.SetInput("Center", {1: 0.5, 2: style["y"], 3: 0.0})
+    tool.SetInput("Size", style["size"] * scale)
+    tool.SetInput("Center", {1: 0.5, 2: style["y"] if y is None else y, 3: 0.0})
     for key, value in zip(("Red1", "Green1", "Blue1"), rgb(style["color"])):
         tool.SetInput(key, value)
     tool.SetInput("Enabled2", 1.0)  # element 2: the black outline
@@ -163,9 +168,7 @@ def add_title(timeline, start, entry, styles):
     tool.SetInput("Offset3", {1: 0.0, 2: -0.004, 3: 0.0})
     tool.SetInput("SoftnessX3", 6.0)
     tool.SetInput("SoftnessY3", 6.0)
-    title.SetFades({"FadeIn": round(entry.get("fade_in", TITLE_FADE / FPS) * FPS),
-                    "FadeOut": round(entry.get("fade_out", TITLE_FADE / FPS) * FPS)})
-    return None
+    title.SetFades({"FadeIn": fade_in, "FadeOut": fade_out})
 
 
 def add_parts(media_pool, timeline, start, parts, data):

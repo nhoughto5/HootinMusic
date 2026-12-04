@@ -63,6 +63,8 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
   - **No voice-overs** (changed 2026-11-22). Four clips were going to open with a short voice-over: Pre-save (R−5 Fri), Little hands over sound (R−4 Wed), Lena (R−3 Wed) and Old Jack (R−3 Fri). The artist tried them and they weren't working, so what each one said now lives in that post's caption instead.
 - **No asking for favors** (decided 2026-11-08). The songs and the story do the persuading. Posts can say plainly where to pre-save or listen, but they don't plead: no "help a small artist", no "it genuinely helps".
 - **Say where to listen** (decided 2026-11-29). On Instagram, TikTok and YouTube the link only reads "link in bio", so a few posts name the services outright: Spotify, Apple Music, YouTube Music, Amazon Music "and everywhere else", all of which DistroKid delivers to. They are the pre-save how-to (R−5 Fri), R Mon, release day, and both wrap-up posts. Every post from R Mon on carries the link, except R Thu's thank-you.
+- **The website in the campaign** (decided 2026-12-03). The feed posts keep one link, HyperFollow: a second address splits the ask, can't be tapped on Instagram, TikTok or Shorts, and would repeat under every post. The website goes where it costs nothing instead: the profiles (see kickoff day), a "More from Hootin" line in the four YouTube descriptions, the end of every clip (next point), and the last post, R+1 Fri, which points new listeners to everything else. When the campaign ends, it becomes the first bio link everywhere.
+- **The date and website on screen** (decided 2026-12-03). Every clip ends with a date line and hootinmusic.com, under any card already there, so they travel with the clip when it's reshared without its caption. `resolve/end_cards.py add` put them into the artist's edited timelines, reading "Coming soon" ("Out now" from release day on). In the buffer week, `end_cards.py date` turns every "Coming soon" in the clips, the earlier ones included, into the date, like "Coming March 14th". This replaces the old rule of no dates or links on screen.
 - **EP title: *Muffin Music*** (decided 2026-11-22). It's in `[release]` in `posts.toml`, and fine on screen in clips.
 - **Seasons features Nicole Smith** (decided 2026-11-29). The song is "Seasons (ft. Nicole Smith)": she's credited on its title card and caption in R−1 Mon, on the website release page, in its YouTube title and description, and as the featured artist on the track in DistroKid. Only the credit goes out, nothing else about her.
 - **Text style "F"** (decided 2026-11-23). Captions are white Bahnschrift SemiBold with a thin dark outline and a soft shadow. Cards have an orange (#ffa347) Georgia Bold Italic headline, the Faster Than Slow sunrise colour, with any second line in the caption style. The settings are in `resolve/text-styles.toml`, and the "Text style F" timeline in Resolve shows them.
@@ -87,7 +89,7 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
 
 ## The roadmap
 
-Weeks count back from release day, **R**. The campaign runs **about 7 weeks** from kickoff day to the end of the wrap-up week.
+Weeks count back from release day, **R**. The campaign runs **about 8 weeks** from kickoff day to the end of the wrap-up week, counting the buffer week.
 
 ### Phase 1: Get ready (no deadline)
 
@@ -97,7 +99,8 @@ Everything here gets finished before a date is picked:
 - [ ] Cut **one teaser** that mixes all four songs.
 - [ ] Record the **personal pieces**, in about an evening: two short videos to camera and Stay Deranged's ending played live. Also get the original file of the 2022 Instagram video of Stay Deranged. (Done 2026-11-22: all four are in.) What to record and say is in `metricool/posts.toml`, and the preview marks those posts with ●. How to set up and record them is in [recording-guide.md](recording-guide.md). Put the files in `videos/SelfRecorded/`.
 - [ ] Cut short looping **Spotify Canvas** clips (3–8s, vertical) from each video.
-- [ ] Upload every clip to **Google Drive**. Share each file as "Anyone with the link" with Editor access, which Metricool requires. Paste each share link into its post's `clip_url` in `metricool/posts.toml`. Keep the files there, shared, until the campaign ends.
+- [ ] **The date and website on every clip.** (Done 2026-12-03: `python campaign/resolve/end_cards.py add` put "Coming soon" and hootinmusic.com at the end of all 20 timelines, backing each up first to "Campaign timelines/Backups". The artist adjusts how they look.)
+- Rendering the clips and uploading them to **Google Drive** waits for the buffer week (R−6), once the date is on them.
 - [ ] Write **every post caption** for the whole campaign, with `[DATE]` and `[LINK]` placeholders. Done: they're in `metricool/posts.toml`.
 - [ ] Write the three **personal messages**: heads-up with pre-save, "it's out", and asking for feedback. Keep them short enough to paste and add a name to.
 - [ ] Make the **list** of friends and family to message, noting which app reaches each person (Messenger, Instagram or TikTok).
@@ -105,16 +108,17 @@ Everything here gets finished before a date is picked:
 - [ ] **Cover art:** being made by a human (non-AI) collage artist on Fiverr (commissioned 2026-11-29). It should be square, 3000 × 3000 px JPG. The only text allowed is "Hootin" and "Muffin Music", and a version with no text, for posts and the website, is asked for if possible. No babies, ultrasounds or anything that could read as the daughter. The EP title is done: *Muffin Music*.
 - [ ] Connect Instagram, Facebook, TikTok and YouTube to Metricool. Check first that the Hootin Instagram is a **Professional** (Creator or Business) account, which Metricool needs before it can publish. Also check that Metricool can publish to the personal TikTok account. If it can't, post the TikTok clips by hand, or use TikTok's own scheduler, which only works about 10 days ahead.
 
-### Kickoff day (R−6, one sitting, about 2–3 hours)
+### Kickoff day (R−7, one sitting, about 2 hours)
 
-- Pick a **Friday about 6 weeks out**. Friday is the industry release day and when Release Radar updates. Avoid holiday weeks.
+- Pick a **Friday about 7 weeks out**: the campaign's 6 weeks plus a buffer week (R−6) to put the date on the clips, render them and load Metricool. Friday is the industry release day and when Release Radar updates. Avoid holiday weeks.
 - Upload to DistroKid with that date, and get the HyperFollow link. On Seasons, add **Nicole Smith as a featured artist**, so streaming services show "Seasons (feat. Nicole Smith)".
-- Load **every** feed post through the wrap-up week into Metricool:
-  1. Fill in `[release]` at the top of `metricool/posts.toml`: the date and the HyperFollow link. The EP title is already there.
-  2. Run `python campaign/metricool/build_csv.py --test`. Import `metricool-test.csv` into Metricool. It holds one post, as drafts. Check that it shows up at the right time in your time zone and that the video plays. Then delete it.
-  3. Run `python campaign/metricool/build_csv.py` and import `metricool-import.csv`, which has all 20 posts as 40 rows. Each post has one row for Instagram, TikTok and YouTube, and a separate row for Facebook because its caption carries the link.
+- Fill in `[release]` at the top of `metricool/posts.toml`: the date and the HyperFollow link. The EP title is already there.
 - Upload the YouTube videos as scheduled for release day, and set up the Premiere.
-- Put the HyperFollow link in every bio.
+- Put the HyperFollow link in every bio, as the first link. Add the website where there's room for a second:
+  - **Instagram:** hootinmusic.com as a second bio link. Instagram allows five, and the first one shows.
+  - **Facebook:** the Page's website field.
+  - **YouTube:** the channel's links.
+  - **TikTok** has one bio link, so it stays HyperFollow. A personal account needs about 1,000 followers before TikTok shows a website field at all. If yours doesn't have one, write hootinmusic.com in the bio text instead. It can't be tapped there, but it's short enough to type, and the site's button leads to HyperFollow. Otherwise "link in bio" on TikTok points nowhere.
 - **Put *Muffin Music* on the website.**
   1. Add the real cover to `src/assets/covers/`.
   2. In `src/data/releases.json`, set `muffin-music`'s `cover`, its `date`, and its HyperFollow link as `mainLink`.
@@ -123,6 +127,17 @@ Everything here gets finished before a date is picked:
   5. In Facebook's Sharing Debugger (developers.facebook.com/tools/debug), enter `https://www.hootinmusic.com/` and click **Scrape Again**. Facebook and Messenger keep their own copy of a page's preview, and this refreshes it so shared links show the *Muffin Music* card.
 - **Later, once the videos are uploaded:** make a public "Muffin Music" YouTube playlist with the four videos, and put its ID in `src/data/playlists.json`, in the Videos section. Scheduled Premieres stay hidden there until they've played.
   - Add the same ID to `src/data/releases.json` (`muffin-music.playlist`) only on release day. The Music page links the playlist as soon as it's there, scheduled videos or not.
+
+### Buffer week (R−6, about 2 hours)
+
+Nothing posts this week. It's for putting the date on the clips and getting them out of Resolve and into Metricool:
+
+1. With Resolve open on "Hootin EP clips", run `python campaign/resolve/end_cards.py date --only "R-5 Mon"` and check that clip in Resolve. Then run `python campaign/resolve/end_cards.py date` for the rest. Every "Coming soon" in the clips becomes the date ("Coming March 14th"), and the end cards' "Out now" becomes "Out March 14th". It backs up each timeline first, checks that each change took, then lists every line it changed, longest first. A date is longer than "soon", so check the longest ones in Resolve. To see the list without changing anything, add `--dry-run`.
+2. Render all 20 clips: 1080×1920 MP4 (H.264). Claude then re-encodes just the audio to AAC at 128 kbps, Instagram's limit, and leaves the picture untouched.
+3. Put the clips in `GoogleDriveSync/`. Share each file as "Anyone with the link" with Editor access, which Metricool requires, and paste each share link into its post's `clip_url` in `metricool/posts.toml`. Keep the files there, shared, until the campaign ends.
+4. Load **every** feed post through the wrap-up week into Metricool:
+   1. Run `python campaign/metricool/build_csv.py --test`. Import `metricool-test.csv` into Metricool. It holds one post, as drafts. Check that it shows up at the right time in your time zone and that the video plays. Then delete it.
+   2. Run `python campaign/metricool/build_csv.py` and import `metricool-import.csv`, which has all 20 posts as 40 rows. Each post has one row for Instagram, TikTok and YouTube, and a separate row for Facebook because its caption carries the link.
 
 ### Phase 2: Lead-up (5 weeks)
 
@@ -149,13 +164,15 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 - **Scheduled:** a thank-you video (the artist, to camera).
 - **By hand:** **personal message #3**, asking people what they thought.
 - **Optional:** reshare friends' reactions to Stories, and reply to comments.
+- **By hand, after the last post:** make hootinmusic.com the first bio link everywhere, in place of HyperFollow.
 
 ## How much work, and when
 
 | When | Work |
 |---|---|
 | Phase 1 | All the creative work, at the artist's own pace |
-| Kickoff day | About 2–3 hours in one sitting |
+| Kickoff day | About 2 hours in one sitting |
+| Buffer week (R−6) | About 2 hours: the date on the clips, rendering, uploading, and loading Metricool |
 | During the campaign | **Required, by hand:** the Spotify pitch + Canvas (about 20 min, once), three rounds of personal messages (R−5, R and R+1; about 15–30 min each, depending on the list size), and about 5 min boosting on release week |
 | Optional, weekly | About 15 min: Stories, replying to comments, checking Metricool for failed posts (it emails you if one fails). Also sharing the week's main post from the artist's personal Facebook, but only if many friends and family don't follow the Hootin page. |
 

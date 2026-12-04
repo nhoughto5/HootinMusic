@@ -16,6 +16,12 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 
 ---
 
+## R−6 · Buffer week
+
+**Nothing posts this week.** It's for putting the date on the clips, rendering them, uploading them to Drive and loading Metricool. The steps are in the plan's [buffer week](marketing-plan.md#buffer-week-r6-about-2-hours).
+
+---
+
 ## R−5 · The story
 
 **Scheduled:** Mon *The story* · Wed *Teaser* · Fri *Pre-save*
@@ -73,6 +79,7 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 **Scheduled:** Tue *Your favorite* · Fri *Thank you* (you, to camera)
 **DM #3, sent by hand mid-week.**
 **Optional Stories:** reshare friends' posts and messages about the songs (with their OK).
+**After Friday's post, by hand (about 5 min):** make hootinmusic.com the first link in every bio, in place of HyperFollow. The HyperFollow page is only about *Muffin Music*, while the website keeps up with everything you release.
 
 ---
 
@@ -131,6 +138,7 @@ Use this for all four videos, and adjust the one-line description for each song:
 > [One line about the song, taken from its week's posts.]
 >
 > Listen everywhere: [LINK]
+> More from Hootin: https://www.hootinmusic.com
 >
 > Lyrics:
 > [paste from the `lyrics/` folder]

@@ -31,7 +31,9 @@
 #                       ../resolve/text-styles.toml). words is the text, with \n for
 #                       a line break. scale shrinks a headline that's too wide.
 #                       fade_in and fade_out, if given, are how long it takes to
-#                       fade in and out (s).
+#                       fade in and out (s). The artist has since edited the
+#                       timelines in Resolve, so they, not text, hold each clip's
+#                       final on-screen text, end cards included.
 #               fade    false for a clip that has to end abruptly (default true)
 #               record  what it needs from you: a phone video, or old
 #                       footage of yours
@@ -99,7 +101,7 @@ every = [
   "Keep text out of the bottom fifth of the frame and off the right edge, where Instagram and TikTok put the caption and buttons.",
   "Lyric captions mean the sung words on screen as they're sung. Most people scroll with the sound off.",
   "Text style F: captions in white Bahnschrift SemiBold with a thin dark outline; card headlines in orange Georgia Bold Italic, with any second line in the caption style. Settings in campaign/resolve/text-styles.toml.",
-  "No dates or links on screen: the captions carry those. The EP title, Muffin Music, is fine on screen.",
+  "The date and hootinmusic.com close every clip: campaign/resolve/end_cards.py adds them, and once the date is picked it turns every “Coming soon” into the date. No other dates or links on screen. The EP title, Muffin Music, is fine on screen.",
   "Name each file after its post, like “R-4 Wed.mp4”, so it's easy to match up.",
 ]
 # Goes for the posts with a `record`: the phone videos.
@@ -784,6 +786,8 @@ Thank you, seriously. For listening, sharing, pre-saving, and all the messages.
 These songs waited a long time to get out into the world, and you made it worth it.
 
 [EP TITLE] is on Spotify, Apple Music, YouTube Music and everywhere else you listen: [LINK]
+
+Everything else I've made is at hootinmusic.com: two albums, five singles and the jam sessions.
 """
 
 [week.post.clip]
