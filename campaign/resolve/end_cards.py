@@ -2,6 +2,7 @@
 
     python campaign/resolve/end_cards.py add [--dry-run] [--only "R-4 Fri"]    now: "Coming soon" and hootinmusic.com
     python campaign/resolve/end_cards.py date [--dry-run] [--date 2027-03-12]  buffer week: "Coming soon" becomes the date
+    python campaign/resolve/end_cards.py cover [--dry-run] [--only "R-4 Fri"]  the cover art under the end card
 
 Resolve has to be running with the "Hootin EP clips" project open. Only the 20 post timelines named
 from posts.toml are touched, and each one is copied into "Campaign timelines/Backups" first.
@@ -18,6 +19,15 @@ date reads [release] date from posts.toml. Every "Coming soon" in a clip, the ar
 becomes "Coming March 14th"; on the "end date" track, "Out now" becomes "Out March 14th". Running it
 again with a new date updates them again. It lists every line it changed, longest first: a date is
 longer than "soon", so check those in Resolve before rendering.
+
+cover puts the cover art under the end card's words for the same last 2 seconds: the blurred cover on a
+"cover background" track and the cover itself on a "cover" track, both right above the highest track with
+footage then. To make room, every item from that track up moves two tracks higher, with its track's name,
+lock and enabled state; nothing changes time. The cover is the same size and in the same place in every
+clip (COVER_ZOOM and COVER_TILT, in the Inspector). A timeline that already ends on the cover is skipped. A
+timeline with a "cover" track but not the cover, or one that no longer matches its "(before cover)" backup (a
+run that stopped part way, or a clip rebuilt since), stops the run with how to restore it.
+Run cover_media.py first; it makes the two clips in campaign/images/.
 """
 
 import argparse
@@ -29,6 +39,7 @@ from datetime import date
 
 from build_timelines import (POSTS, PROJECT, STYLES, TOP, connect, find_clip, find_timeline, style_title, subfolder, timecode,
                              week_label)
+from cover_media import BACKGROUND_CLIP, COVER_CLIP, IMAGES
 
 BACKUPS = "Backups"
 
@@ -40,6 +51,17 @@ GAP = 0.007  # space between stacked lines, as a share of the frame's height
 CARD_MIN_Y = 0.5  # titles centered at or above this are card text; lyric captions sit lower
 TRACK_NAMES = ("end headline", "end date", "end website")
 HEADLINE_TRACK, DATE_TRACK, WEBSITE_TRACK = TRACK_NAMES
+COVER_TRACKS = ("cover background", "cover")  # right above the footage, under every word
+BACKGROUND_TRACK, COVER_TRACK = COVER_TRACKS
+# The cover, 1080 px square, zoomed to 864 px and moved 240 px down: it spans 0.15-0.60 of the frame's height
+# from the bottom, under the lowest end-card line in any clip (R-4 Fri's, at 0.619), and the same in every clip.
+# On this 1080x1920 timeline Resolve moves an item by Tilt x 1080/1920 px (measured: -240 moved it 135 px).
+COVER_ZOOM = 0.8
+COVER_TILT = -240.0 * 1920 / 1080
+IMAGES_BIN = "images"
+COVER_NOTE = "before cover"
+RESTORE = (f'To restore it from its backup in Resolve: delete the timeline, rename its "({COVER_NOTE})" backup in '
+           f"{TOP}/{BACKUPS} to the timeline's name, move that back to its week folder, and run cover again.")
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December")
@@ -306,6 +328,147 @@ def put_in_date(project, data, day, only, dry_run):
           "Check the longest lines in Resolve before rendering.")
 
 
+def cover_slot(timeline, first, last):
+    """The track the cover background goes on: one above the highest video track with footage in [first, last)."""
+    found = [n for n in range(1, timeline.GetTrackCount("video") + 1)
+             if any(item.GetMediaPoolItem() and item.GetStart() < last and item.GetEnd() > first
+                    for item in timeline.GetItemListInTrack("video", n) or [])]
+    if not found:
+        sys.exit(f"{timeline.GetName()}: there's no footage in the last 2 seconds to put the cover over. Nothing was changed.")
+    return max(found) + 1
+
+
+def open_tracks(timeline, slot):
+    """Free tracks slot and slot+1 for the cover: every item from track slot up moves two tracks up, top track
+    first, and each track's name, lock and enabled state go with it. The timeline must be current: Resolve reports
+    every track of any other timeline as off."""
+    top, shift = timeline.GetTrackCount("video"), len(COVER_TRACKS)
+    states = {n: (timeline.GetTrackName("video", n), timeline.GetIsTrackLocked("video", n),
+                  timeline.GetIsTrackEnabled("video", n)) for n in range(1, top + 1)}
+    if not any(enabled for _, _, enabled in states.values()):
+        sys.exit(f"{timeline.GetName()}: Resolve reported every track as off, so nothing was changed. "
+                 "Is it the current timeline?")
+    for _ in range(shift):
+        timeline.AddTrack("video")
+    for n in range(1, top + shift + 1):
+        timeline.SetTrackLock("video", n, False)
+    for n in range(top, slot - 1, -1):
+        # A track's items move together, transitions included: moved one by one, Resolve drops a dissolve that
+        # joins two of them (R-1 Wed), and it won't move a transition on its own (R-4 Mon).
+        items = timeline.GetItemListInTrack("video", n) or []
+        if items and not timeline.MoveItems(items, {"trackIndex": n + shift,
+                                                    "startFrame": min(i.GetStart() for i in items)}, False):
+            sys.exit(f"{timeline.GetName()}: Resolve wouldn't move V{n}'s items to V{n + shift}. "
+                     f"Its backup is in {TOP}/{BACKUPS}.")
+        if timeline.GetItemListInTrack("video", n):
+            sys.exit(f"{timeline.GetName()}: Resolve left items behind on V{n}. Its backup is in {TOP}/{BACKUPS}.")
+        name, locked, enabled = states[n]
+        timeline.SetTrackName("video", n + shift, name)
+        timeline.SetTrackEnable("video", n + shift, enabled)
+        timeline.SetTrackLock("video", n + shift, locked)
+    for n, name in enumerate(COVER_TRACKS, slot):
+        timeline.SetTrackName("video", n, name)
+        timeline.SetTrackEnable("video", n, True)
+    for n in range(1, slot):
+        timeline.SetTrackLock("video", n, states[n][1])
+
+
+def moved_as_expected(before, after, slot):
+    """True if after (a snapshot) is before with every video item from track slot up two tracks higher, plus
+    whatever is on the two cover tracks."""
+    shift = len(COVER_TRACKS)
+    want = sorted((kind, track + shift if kind == "video" and track >= slot else track, start, end, name)
+                  for kind, track, start, end, name in before)
+    got = sorted(row for row in after if not (row[0] == "video" and slot <= row[1] < slot + shift))
+    return got == want
+
+
+def cover_clips(media_pool, dry_run=False):
+    """(background, cover) media pool clips, imported from campaign/images into an "images" bin if they aren't in
+    the pool yet. A missing file stops everything first. A dry run only checks; it imports nothing."""
+    root = media_pool.GetRootFolder()
+    names = (BACKGROUND_CLIP, COVER_CLIP)
+    found = {name: find_clip(root, name) for name in names}
+    missing = [name for name in names if not found[name] and not (IMAGES / name).exists()]
+    if missing:
+        sys.exit(f"{', '.join(missing)} isn't in {IMAGES}, so nothing was changed. "
+                 "Run python campaign/resolve/cover_media.py first.")
+    if dry_run:
+        return found[BACKGROUND_CLIP], found[COVER_CLIP]
+    for name in names:
+        if not found[name]:
+            media_pool.SetCurrentFolder(subfolder(media_pool, root, IMAGES_BIN))
+            imported = media_pool.ImportMedia([str(IMAGES / name)])
+            if not imported:
+                sys.exit(f"Resolve couldn't import {name}, so nothing was changed.")
+            found[name] = imported[0]
+    return found[BACKGROUND_CLIP], found[COVER_CLIP]
+
+
+def place_cover(media_pool, timeline, clips, slot, first, last):
+    """The background on track slot and the cover on slot+1, over [first, last), video only; then the cover is
+    sized and placed. The timeline must be current: Resolve appends to the current timeline."""
+    for clip, track, track_name in zip(clips, (slot, slot + 1), COVER_TRACKS):
+        got = media_pool.AppendToTimeline([{"mediaPoolItem": clip, "startFrame": 0, "endFrame": last - first,
+                                            "mediaType": 1, "trackIndex": track, "recordFrame": first}])
+        item = got[0] if got else None
+        if not item or item.GetTrackTypeAndIndex()[1] != track or (item.GetStart(), item.GetEnd()) != (first, last):
+            sys.exit(f"{timeline.GetName()}: Resolve didn't put the {track_name} clip on V{track} over the last "
+                     f"2 seconds. Its backup is in {TOP}/{BACKUPS}.")
+    for key, value in (("ZoomX", COVER_ZOOM), ("ZoomY", COVER_ZOOM), ("Tilt", COVER_TILT)):
+        item.SetProperty(key, value)
+
+
+def cover_done(timeline, first, last):
+    """True if the timeline already ends on the cover, False if it has no "cover" track. A "cover" track without
+    both cover clips over [first, last) means an earlier run stopped part way, and that stops the run."""
+    tracks = {timeline.GetTrackName("video", n): n for n in range(1, timeline.GetTrackCount("video") + 1)}
+    if COVER_TRACK not in tracks:
+        return False
+    for track_name, clip in zip(COVER_TRACKS, (BACKGROUND_CLIP, COVER_CLIP)):
+        items = timeline.GetItemListInTrack("video", tracks[track_name]) or [] if track_name in tracks else []
+        if not any(i.GetName() == clip and (i.GetStart(), i.GetEnd()) == (first, last) for i in items):
+            sys.exit(f"{timeline.GetName()} has a {COVER_TRACK!r} track but not the cover over its last 2 seconds: "
+                     f"an earlier run stopped part way, so it was left as it is. {RESTORE}")
+    return True
+
+
+def add_covers(project, data, only, dry_run):
+    """The cover under the end card of every post's clip. Returns (changed, skipped) labels."""
+    posts = find_post_timelines(project, pick_posts(data, only))
+    media_pool = project.GetMediaPool()
+    clips = cover_clips(media_pool, dry_run)
+    changed, skipped = [], []
+    for label, name, _, timeline in posts:
+        top = timeline.GetTrackCount("video")
+        last = timeline.GetEndFrame()
+        first = last - WINDOW
+        if cover_done(timeline, first, last):
+            skipped.append(label)
+            print(f"{label}: already has the cover, left as it is")
+            continue
+        old = find_timeline(project, f"{name} ({COVER_NOTE})")
+        if old and snapshot(old) != snapshot(timeline):
+            sys.exit(f'{label}: {name!r} doesn\'t match its "({COVER_NOTE})" backup, so it was left as it is. '
+                     f"If an earlier run stopped part way through it: {RESTORE} If you rebuilt the clip since, delete "
+                     "or rename that old backup, then run cover again.")
+        slot = cover_slot(timeline, first, last)
+        moving = f"V{slot}-V{top} move up {len(COVER_TRACKS)}" if slot <= top else "nothing moves"
+        print(f"{label}: the cover goes on V{slot}; {moving}")
+        if dry_run:
+            continue
+
+        backup(project, timeline, COVER_NOTE)
+        refocus(project, timeline)
+        before = snapshot(timeline)
+        open_tracks(timeline, slot)
+        place_cover(media_pool, timeline, clips, slot, first, last)
+        if not moved_as_expected(before, snapshot(timeline), slot) or timeline.GetEndFrame() != last:
+            sys.exit(f"{label}: something already in {name!r} moved. Its backup is in {TOP}/{BACKUPS}.")
+        changed.append(label)
+    return changed, skipped
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -316,6 +479,9 @@ def main():
     when.add_argument("--dry-run", action="store_true", help="list what would change, and change nothing")
     when.add_argument("--date", metavar="YYYY-MM-DD", help="try another date (only with --dry-run)")
     when.add_argument("--only", action="append", default=[], metavar="LABEL", help='just this post, like "R-5 Mon" (repeatable)')
+    cover = commands.add_parser("cover", help="put the cover under the end card in the last 2 seconds of every clip")
+    cover.add_argument("--dry-run", action="store_true", help="say where each clip's cover would go, and change nothing")
+    cover.add_argument("--only", action="append", default=[], metavar="LABEL", help='just this post, like "R-5 Mon" (repeatable)')
     args = parser.parse_args()
 
     with POSTS.open("rb") as f:
@@ -331,13 +497,15 @@ def main():
 
     if args.command == "date":
         put_in_date(project, data, day, args.only, args.dry_run)
+    elif args.command == "cover":
+        changed, skipped = add_covers(project, data, args.only, args.dry_run)
     else:
         changed, skipped = add_end_cards(project, data, styles, args.only, args.dry_run)
     if args.dry_run:
         print("\nDry run: nothing was changed.")
         return
     resolve.GetProjectManager().SaveProject()
-    if args.command == "add":
+    if args.command in ("add", "cover"):
         print(f"\n{len(changed)} changed, {len(skipped)} left as they were. Backups are in {TOP}/{BACKUPS}.")
 
 
