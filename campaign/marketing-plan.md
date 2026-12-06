@@ -79,6 +79,10 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
 - **Clip finishing** (confirmed 2026-11-23). Every clip gets a short audio fade in and out. The picture fades out at the end but not in, because the first frame has to stop the scroll. (R−2 Mon was going to cut off mid-noise with no fade. On 2026-11-29 the artist dropped its hard cut to the loud ending, so it now stays quiet and fades out like the rest. Monday then ran through all of R−2 Wed's old clip, so Wednesday moved to the second verse.) The phone recordings came in far quieter than the songs, so they're levelled before the build: speech to −16 LUFS across the whole recording (about −13 over the parts the clips use), and the 2022 song to −14. Resolve renders audio at 320 kbps, so after each render Claude re-encodes just the audio to AAC at 128 kbps, Instagram's limit, and leaves the picture untouched.
 - **Accounts:** Instagram, Facebook and YouTube are Hootin accounts. TikTok is the artist's personal account.
 - **Personal messages go by DM only:** Facebook Messenger, Instagram or TikTok. No texts or emails. None of these apps can schedule messages, so the messages are written ahead and sent by hand.
+- **A boost for the story, and shares from the personal accounts** (decided 2026-12-06). The Hootin accounts have been quiet for a long time, and many friends and family may follow only the artist's personal profiles, so three things reach them more directly:
+  - **The story post gets a small boost:** about $40, by hand, on R−5 Mon, the first post that asks for anything and the one followers most need to see. It goes only to people who follow or have engaged with the Hootin Instagram and Facebook, because the post is about the artist's daughter. Instagram's "Automatic" audience and Meta's Advantage+ audience both reach strangers too, so build a custom audience in Meta Ads Manager and leave audience expansion off. If Meta says the audience is too small, skip it and keep the money for release week.
+  - **Three posts get shared from the artist's personal Facebook and Instagram, by hand:** the story (R−5 Mon), "One week" (R−1 Fri) and "Out now" (R Fri). On Facebook, share the Page's post to your profile. On Instagram, Repost it, which can show it in your followers' feeds and keeps it on your profile, or share it to your Story. About a minute each. Metricool can't do it: it connects only Facebook Pages and professional Instagram accounts, and its free plan holds one account per network. TikTok needs nothing, because it already is the personal account.
+  - **Turned down:** Reddit, whose music communities are strangers, mostly restrict posting your own music and can't be scheduled; and Spotify's Countdown Pages, which need about 5,000 monthly listeners.
 
 ## Tools
 
@@ -89,11 +93,11 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
 | **YouTube Studio** | Scheduling the release-day video(s) and the Premiere | Premieres give a countdown page with a "notify me" button. |
 | **Spotify for Artists** | Pitching one song (gets it into followers' Release Radar) and uploading Canvas loops | The pitch must be in at least 7 days before release. It only works once the release appears in Spotify for Artists, a few days after the DistroKid upload. |
 | **Facebook Messenger, Instagram DMs, TikTok DMs** | Personal messages to friends and family, written ahead and sent by hand | None of these can be scheduled, and automating DMs is off-limits (see anti-goals). On Facebook, the messages come from the artist's personal Messenger, because a Page can't start a conversation. Send them one by one, not as group messages. |
-| **Meta Ads Manager** (or the "Boost" button) | Boosting clips on release week | Done by hand, so it can boost whichever clip actually did best. |
+| **Meta Ads Manager** (or the "Boost" button) | Boosting the story post on R−5, and a clip on release week | Done by hand. The story post goes to followers only, through a custom audience with audience expansion off. On release week it boosts whichever clip actually did best. |
 | **Instagram app** | Optional Stories by hand: link stickers, countdown sticker, reshared reactions | Schedulers can't add Story stickers. |
 | **Hootin website** | From kickoff day, the home page leads with *Muffin Music*: the cover with a "Coming [date]" stamp, the story, the songs and the HyperFollow button. That's the release page and the announcement in one. | Rebuilt in Astro and launched early, on 2026-12-02, so kickoff only adds *Muffin Music* to it. GitHub rebuilds it every hour, so "Pre-save" switches to "Listen" on release day, and the four videos show up once they're public in a "Muffin Music" playlist, all without the computer on. See `CLAUDE.md`. |
 
-**Budget split (my call):** up to about $50 for Metricool if the free plan isn't enough, and the remaining about $150 for release-week boosts aimed at current followers and their friends.
+**Budget split (my call):** up to about $50 for Metricool if the free plan isn't enough, about $40 to boost the story post on R−5 Mon to followers, and the remaining about $110 for release-week boosts aimed at current followers and their friends.
 
 ## The roadmap
 
@@ -160,16 +164,16 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 
 | Week | Focus | Scheduled | By hand |
 |---|---|---|---|
-| **R−5** | **The story.** "These songs were meant to arrive with my daughter. She came six weeks early." Announce the date. | Story video (the artist, to camera), four-song teaser, website post | **Personal message #1** (heads-up + pre-save link). Optional: Story with a pre-save link sticker |
+| **R−5** | **The story.** "These songs were meant to arrive with my daughter. She came six weeks early." Announce the date. | Story video (the artist, to camera), four-song teaser, website post | **Personal message #1** (heads-up + pre-save link). Once the story post is up: **boost it** (about $40, followers only) and **share it** from your personal Facebook and Instagram. Optional: Story with a pre-save link sticker |
 | **R−4** | **Faster Than Slow.** The pregnancy, becoming a dad, and not running from it. It follows straight on from the story. | Clip, a note on what the song is about, second clip | **Required (about 20 min):** once the release shows in Spotify for Artists, pitch a song and upload the Canvas loops. Optional: Stories. |
 | **R−3** | **Old Glitch.** Electric alt-disco, set in a space station bar with two characters, Lena and old Jack, each dealing with tragedy alongside the other without either knowing. One post per character, opening on the "Come on in" hook. | Clip, character posts, second clip | Optional: Stories |
 | **R−2** | **Stay Deranged.** Lead with the hook: _"Honestly, I might change if this world weren't so strange, maybe I should stay deranged."_ It opens as an acoustic song and builds into a rock anthem. | Clip, a note on the song, the ending played live into the big finish | Optional: Stories |
-| **R−1** | **Seasons.** The guilt of moving on from trauma into something more hopeful. It pairs with a reflective "finally finishing these" post. Countdown starts. | Clip, reflective post (Stay Deranged in 2022 against the finished song), countdown post | Optional: Story with a countdown sticker |
+| **R−1** | **Seasons.** The guilt of moving on from trauma into something more hopeful. It pairs with a reflective "finally finishing these" post. Countdown starts. | Clip, reflective post (Stay Deranged in 2022 against the finished song), countdown post | **Share Friday's "One week" post** from your personal Facebook and Instagram. Optional: Story with a countdown sticker |
 
 ### Release week (R, Friday)
 
 - **Scheduled:** the songs go live via DistroKid, along with "out now" posts on every platform.
-- **By hand:** **personal message #2** ("it's out, here's the link").
+- **By hand:** **personal message #2** ("it's out, here's the link"), and **share the "Out now" post** from your personal Facebook and Instagram.
 - **Scheduled, YouTube:** all four videos go up on release day. My call is to make the **focus track** a Premiere and publish the other three at the same moment in an EP playlist. Four simultaneous Premieres would split the audience.
 - **By hand (about 5 min):** boost the clip that did best during the lead-up.
 - **Optional:** an "out now" Story with a listen link.
@@ -188,8 +192,8 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 | Phase 1 | All the creative work, at the artist's own pace |
 | Kickoff day | About 2 hours in one sitting, plus about 10 minutes loading the warm-up posts |
 | Buffer week (R−6) | About 2 hours: the date on the clips, rendering, uploading, and loading Metricool |
-| During the campaign | **Required, by hand:** the Spotify pitch + Canvas (about 20 min, once), three rounds of personal messages (R−5, R and R+1; about 15–30 min each, depending on the list size), and about 5 min boosting on release week |
-| Optional, weekly | About 15 min: Stories, replying to comments, checking Metricool for failed posts (it emails you if one fails). Also sharing the week's main post from the artist's personal Facebook, but only if many friends and family don't follow the Hootin page. |
+| During the campaign | **Required, by hand:** the Spotify pitch + Canvas (about 20 min, once), three rounds of personal messages (R−5, R and R+1; about 15–30 min each, depending on the list size), about 5 min boosting on R−5 and again on release week, and three shares from the personal Facebook and Instagram (R−5 Mon, R−1 Fri, R Fri; about a minute each) |
+| Optional, weekly | About 15 min: Stories, replying to comments, checking Metricool for failed posts (it emails you if one fails). Also sharing other weeks' main posts from the personal accounts, but only if many friends and family don't follow the Hootin accounts. |
 
 ## My calls (the artist can override any of these)
 
@@ -201,7 +205,7 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 - **How posts go out:** Reels on Instagram and Facebook, also shown on the Instagram feed. Shorts on YouTube in the Music category. Public on TikTok. Hashtags go everywhere except Facebook.
 - **Three waves of personal messages:** heads-up, out now, feedback.
 - **How much of the story to tell.** The artist hasn't set the limits, so this plan stays conservative. The story is "these were meant to arrive with my daughter; she came six weeks early; the songs sat unfinished until now." The artist's wife isn't named, tagged or shown, and the hospital stay isn't described. Loosen this if the artist wants. Before kickoff, check that none of the four videos shows the daughter.
-- **Spending:** Metricool free plan first. Boosts on release week, picked by hand.
+- **Spending:** Metricool free plan first. A small boost for the story post on R−5, to followers only, then boosts on release week, picked by hand.
 - **"Never her image"** means no photo of her at all, including partial shots (a hand, a foot), silhouettes and ultrasounds.
 - **Assets:** most posts are built from the existing videos plus text overlays and lyric captions. Four use something the artist records (see "Personal posts" above). The story video to camera is the strongest single piece for a friends-and-family audience.
 
@@ -224,4 +228,4 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 - Whether the artist already has Spotify for Artists access for Hootin.
 - How active the Facebook and TikTok audiences are compared with Instagram.
 - How many people are on the message list.
-- Whether most friends and family follow the Hootin Facebook page, or only the artist's personal profile.
+- Whether most friends and family follow the Hootin Facebook page, or only the artist's personal profile. The three key posts get shared from the personal accounts either way; this decides whether other weeks' posts are worth sharing too.

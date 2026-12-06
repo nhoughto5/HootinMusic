@@ -29,6 +29,8 @@ Otherwise the week is for putting the date on the clips, rendering them, uploadi
 
 **Scheduled:** Mon *The story* · Wed *Teaser* · Fri *Pre-save*
 **DM #1, sent by hand on Monday or Tuesday after the story post is up.** The wording is in the DMs section below.
+**Boost the story post, by hand, Monday evening once it's up or Tuesday morning (about 5 min):** about $40 over 3 days, in Meta Ads Manager. Audience: a custom audience of people who follow or have engaged with the Hootin Instagram and Facebook, with audience expansion off. Not Instagram's "Automatic" audience, which reaches strangers too, and this post is about your daughter. If Meta says the audience is too small, skip it and keep the money for release week.
+**Share the story post from your personal accounts, by hand (about 2 min):** on Facebook, share the Page's post to your profile; on Instagram, Repost it or share it to your Story.
 **Website:** nothing to do. *Muffin Music* went on the home page on kickoff day.
 **Optional Story:** a pre-save link sticker with "Four new songs, [DATE]."
 
@@ -59,6 +61,7 @@ Otherwise the week is for putting the date on the clips, rendering them, uploadi
 ## R−1 · Seasons
 
 **Scheduled:** Mon *Seasons* · Wed *Finally finishing these* · Fri *One week*
+**Share Friday's post from your personal accounts, by hand (about 2 min):** on Facebook, share the Page's post to your profile; on Instagram, Repost it or share it to your Story.
 **Optional Story:** a countdown sticker set to release day. People can tap it to get a reminder.
 
 ---
@@ -68,6 +71,7 @@ Otherwise the week is for putting the date on the clips, rendering them, uploadi
 **Scheduled:** Mon *This Friday* · Thu *Tomorrow* · Fri *Out now* (9 am)
 **Fri on YouTube (set up in YouTube Studio on kickoff day):** the *Faster Than Slow* Premiere, plus the other three videos published at the same moment in a "Muffin Music" playlist. Descriptions are in the YouTube section below.
 **DM #2, sent by hand on Friday.**
+**Share *Out now* from your personal accounts, by hand on Friday (about 2 min):** on Facebook, share the Page's post to your profile; on Instagram, Repost it or share it to your Story.
 **Website, by hand on Friday (optional, about 5 min):**
 - Add the Muffin Music playlist's ID to `src/data/releases.json` (`muffin-music.playlist`) and push, so the Music page links it. The site does everything else by itself.
 - In Facebook's Sharing Debugger (developers.facebook.com/tools/debug), click **Scrape Again** for `https://www.hootinmusic.com/`, so shared links show "Out now".

@@ -49,7 +49,7 @@ The repo is **public**, and the artist chose (2026-11-01) to commit the campaign
 - **DistroKid:** distribution, plus the HyperFollow link used everywhere.
 - **YouTube Studio:** the release-day Premiere.
 - **Spotify for Artists:** the song pitch and Canvas loops.
-- **Meta Ads Manager:** release-week boosts.
+- **Meta Ads Manager:** the R−5 story-post boost (followers only) and release-week boosts.
 - **DMs, sent by hand** on Messenger, Instagram and TikTok.
 - **Accounts:** Instagram, Facebook and YouTube are Hootin accounts. TikTok is the artist's personal account.
 
