@@ -76,7 +76,7 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 
 ## R+1 · Wrap-up
 
-**Scheduled:** Tue *Your favorite* · Fri *Thank you* (you, to camera)
+**Scheduled:** Tue *Your favorite* · Fri *Thank you* (you, to camera, then the website scrolling)
 **DM #3, sent by hand mid-week.**
 **Optional Stories:** reshare friends' posts and messages about the songs (with their OK).
 **After Friday's post, by hand (about 5 min):** make hootinmusic.com the first link in every bio, in place of HyperFollow. The HyperFollow page is only about *Muffin Music*, while the website keeps up with everything you release. Switch the Instagram, Facebook and YouTube profile pictures back from the cover, too.

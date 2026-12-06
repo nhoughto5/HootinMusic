@@ -59,6 +59,8 @@ youtube_tags = "Hootin,new music,indie music"
 # The phone's video of the studio session. Its sound comes from [sound] below.
 "Stay Deranged, studio" = "SelfRecorded/StayDerangedVideo.mp4"
 "Thank you, filmed" = "SelfRecorded/Thankyou.mp4"
+# The phone's screen recording of hootinmusic.com, made tall, sped up and silent by campaign/resolve/website_media.py.
+"Website, scrolled" = "website/Website_Vertical.mp4"
 
 # Sound used instead of a video's own: recorded apart from it, or its own sound levelled
 # by campaign/resolve/level_sound.py (speech to -16 LUFS, the 2022 song to -14). ahead is how
@@ -793,10 +795,14 @@ Everything else I've made is at hootinmusic.com: two albums, five singles and th
 
 [week.post.clip]
 record = "Phone video of you, talking to the camera"
-parts = [{ video = "Thank you, filmed", start = "0:06", end = "0:31" }]
+parts = [
+  { video = "Thank you, filmed", start = "0:06", end = "0:31" },
+  { video = "Website, scrolled", start = "0:00", end = "0:08" },
+]
 steps = [
   "Your take: from walking in and sitting down to just before you reach for the phone. Keep the bit with the dog at the end.",
   "Captions on screen of what you say.",
+  "Then cut to the website scrolling, with “Everything else” over it. The ending comes in over its last 2 seconds, and the music under the talking carries on under it.",
 ]
 text = [
   { from = "0:03.5", to = "0:06.3", style = "caption", words = "Hey, I just wanted\nto say thanks" },
@@ -807,4 +813,6 @@ text = [
   { from = "0:15.2", to = "0:18.7", style = "caption", words = "for checking it out and I\nhope you guys enjoyed it" },
   { from = "0:18.7", to = "0:21.3", style = "caption", words = "Did you enjoy it, Max?" },
   { from = "0:21.3", to = "0:24.0", style = "caption", words = "Yeah, I think you do" },
+  { from = "0:25.0", to = "0:31.0", style = "headline", words = "Everything else", scale = 0.85 },
+  { from = "0:25.0", to = "0:31.0", style = "line", words = "Albums, singles, jam sessions" },
 ]
