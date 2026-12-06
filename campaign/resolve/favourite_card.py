@@ -20,7 +20,8 @@ and it's copied to "Campaign timelines/Backups" as "(before card)" first. The ar
 timeline, so instead of a rebuild this:
   moves every item on every track 60 frames later, untouched;
   puts the card on V1 at the start, with its sound on A1, linked;
-  moves the short audio fade-in from the first section's sound to the card's;
+  gives the card's sound the first section's volume, EQ and plugins, so the music doesn't step at the join;
+  moves any fade-in, sound or picture, from the first section to the card;
   puts the question, the card's text from posts.toml, on its style's track, in style F, at its height.
 Locked tracks are unlocked meanwhile and locked again after. Then it checks that nothing else moved, and puts
 back the timeline that was open before.
@@ -288,7 +289,7 @@ def add_card(project, data: dict, styles: dict, dry_run: bool) -> bool:
         for key in locks:
             timeline.SetTrackLock(*key, False)
         before = snapshot(timeline)
-        fades = sound.GetFades() or {}
+        fades, picture_fades = sound.GetFades() or {}, footage.GetFades() or {}
         picture_clip, sound_clip = media(media_pool, card.clip), media(media_pool, card.sound)
 
         for kind, n in reversed(keys):
@@ -307,8 +308,14 @@ def add_card(project, data: dict, styles: dict, dry_run: bool) -> bool:
                 sys.exit(f"{LABEL}: Resolve didn't put the card's {kind} on track 1 at the start. {kept}")
             placed.append(item)
         timeline.SetClipsLinked(placed, True)
+        # The card's sound is the same music, so it takes the first section's volume, EQ and plugins: no step at the join
+        if not sound.CopyAttributes([placed[1]], {"allAudioAttributes": True}):
+            sys.exit(f"{LABEL}: Resolve wouldn't give the card's sound the first section's volume, EQ and plugins. {kept}")
+        # Fade-ins move to the card, the clip's new start: none is left to dip at the join
         placed[1].SetFades({"FadeIn": fades.get("FadeIn", 0), "FadeOut": 0})
         sound.SetFades({"FadeIn": 0, "FadeOut": fades.get("FadeOut", 0)})
+        placed[0].SetFades({"FadeIn": picture_fades.get("FadeIn", 0), "FadeOut": 0})
+        footage.SetFades({"FadeIn": 0, "FadeOut": picture_fades.get("FadeOut", 0)})
 
         for line in card.lines:
             refocus(project, timeline)

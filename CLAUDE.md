@@ -127,6 +127,7 @@ The design and build plan are in `docs/superpowers/`: [the design](docs/superpow
       - it puts the card on V1, with Faster Than Slow's music from 1:13.5 linked on A1, so the music runs straight into the first section at 1:16;
       - the question is a Text+ headline at `y` 0.87, with no fade-in;
       - it skips a timeline that already has the card.
+      - The artist has since edited R+1 Tue: Faster Than Slow's sound is now one clip under the card and the first section, and the timeline runs 831 frames. So `add --dry-run` reports it as not the way the script left it. That's deliberate: never restore it from "(before card)".
     - After a `build_timelines.py --rebuild "R+1 Tue"` the card is already part of the build (it's R+1 Tue's first part in `posts.toml`, with its `[sound]`), so don't run `add` then.
   - `text-styles.toml` holds the on-screen text style. A `text` entry in `posts.toml` can set its own `y`.
 - `campaign/videos/`: the four finished music videos, in `Horizontal/` (16:9) and `Vertical/` (9:16). They're the same edits, with identical lengths, so clip times work on both. Clips are cut from `Vertical/`. The artist's own footage for the campaign goes in `SelfRecorded/`, and each file is named in `[videos]` in `posts.toml`. `website/` holds the phone's screen recording of the site, and the tall clip `website_media.py` makes from it for R+1 Fri. `cards/` holds R+1 Tue's opening card from `favourite_card.py make`.

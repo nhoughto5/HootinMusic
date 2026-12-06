@@ -203,6 +203,19 @@ class Timeline(WebsiteTimeline):
         return copy
 
 
+class SoundClip(Clip):
+    """A sound whose volume, EQ and plugins can be pasted onto other items, as Resolve's Paste Attributes does."""
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.attributes, self.pasted = {"AudioVolume": -3.0, "AudioEqualizer": "low cut"}, []
+
+    def CopyAttributes(self, targets, options):
+        self.pasted.append(([t.name for t in targets], options))
+        for target in targets:
+            target.attributes = dict(self.attributes)
+        return True
+
+
 def tue_timeline(name=TUE, first_left=1824, first_sound=FTS):
     """R+1 Tue as it stood on 2026-12-06, counted from frame 0: four sections to 738, the ending 690-738."""
     sections = [(0, 168, FTS), (168, 336, "Old_Glitch_Insta.mp4"), (336, 504, "StayDeranged_Insta.mp4"),
@@ -213,8 +226,8 @@ def tue_timeline(name=TUE, first_left=1824, first_sound=FTS):
                  title(504, 624, "4:  Seasons"), title(624, 738, "Which one's yours?")],
              6: [title(624, 738, "Comment the number.")], 7: [], 8: [title(690, 738, "Out now")],
              9: [title(690, 738, "www.hootinmusic.com")]}
-    audio = {1: [Clip(a, b, first_sound if a == 0 else n, left=first_left if a == 0 else 0,
-                      fade_out=12.0 if b == 738 else 0.0) for a, b, n in sections]}
+    audio = {1: [(SoundClip if a == 0 else Clip)(a, b, first_sound if a == 0 else n, left=first_left if a == 0 else 0,
+                                                fade_out=12.0 if b == 738 else 0.0) for a, b, n in sections]}
     audio[1][0].fades["FadeIn"] = 6
     return Timeline(video, audio, NAMES, name)
 
@@ -281,6 +294,21 @@ class AddingTheCard(unittest.TestCase):
         self.assertEqual(sounds[-1].fades, {"FadeIn": 0.0, "FadeOut": 12.0})
         picture = next(i for i in tl.GetItemListInTrack("video", 1) if i.start == 0)
         self.assertEqual(picture.fades, {"FadeIn": 0.0, "FadeOut": 0.0})
+
+    def test_the_cards_sound_takes_the_first_sections_volume_eq_and_plugins(self):
+        tl, _, project = tue_setup()
+        add_card(project, CARD_DATA, STYLES, dry_run=False)
+        sounds = sorted(tl.GetItemListInTrack("audio", 1), key=lambda i: i.start)
+        self.assertEqual(sounds[1].pasted, [([FTS], {"allAudioAttributes": True})])
+        self.assertEqual(sounds[0].attributes, {"AudioVolume": -3.0, "AudioEqualizer": "low cut"})
+
+    def test_a_picture_fade_in_on_the_first_section_moves_to_the_card(self):
+        timeline = tue_timeline()
+        timeline.tracks[("video", 1)][0].fades["FadeIn"] = 8
+        tl, _, project = tue_setup(timeline)
+        add_card(project, CARD_DATA, STYLES, dry_run=False)
+        pictures = sorted(tl.GetItemListInTrack("video", 1), key=lambda i: i.start)
+        self.assertEqual((pictures[0].fades["FadeIn"], pictures[1].fades["FadeIn"]), (8, 0))
 
     def test_the_question_is_a_headline_at_its_y_with_no_fade_in(self):
         tl, _, project = tue_setup()
