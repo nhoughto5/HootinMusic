@@ -1,7 +1,11 @@
 """Tests for preview.py's photo posts. Run from the repo root:  python -m unittest discover -s campaign/metricool -v"""
 
+import html
 import http.server
+import json
+import re
 import threading
+import tomllib
 import unittest
 import urllib.error
 import urllib.request
@@ -42,6 +46,20 @@ class PhotoPosts(unittest.TestCase):
         finally:
             server.shutdown()
             server.server_close()
+
+
+class Cues(unittest.TestCase):
+    def test_a_cue_carries_its_y(self):
+        with (preview.bc.HERE / "posts.toml").open("rb") as f:
+            file = tomllib.load(f)["videos"].get("Faster Than Slow")
+        if not file or not (preview.VIDEOS / file).is_file():
+            self.skipTest("the Faster Than Slow video isn't in campaign/videos/")
+        post = {"day": "Tue", "name": "Test", "clip_url": "", "clip": {
+            "parts": [{"video": "Faster Than Slow", "start": "1:16", "end": "1:23"}],
+            "text": [{"from": "0:00.0", "to": "0:02.5", "style": "headline", "words": "Q", "y": 0.87}]}}
+        _, page = preview.render_clip(post, {"Faster Than Slow": file})
+        cues = json.loads(html.unescape(re.search(r'data-cues="([^"]*)"', page).group(1)))
+        self.assertEqual([c.get("y") for c in cues], [0.87])
 
 
 if __name__ == "__main__":

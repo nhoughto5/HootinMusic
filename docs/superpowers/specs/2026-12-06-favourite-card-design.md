@@ -1,6 +1,6 @@
 # R+1 Tue: the "favourite" card (design)
 
-_2026-12-06. A small change, approved approach C._
+_2026-12-06. A small change, approved approach C. **Status: done 2026-12-06**: the card is in "R+1 Tue - Your favorite", backed up first as "(before card)"._
 
 ## Why
 
@@ -8,7 +8,7 @@ R+1 Tue ("Your favorite") asks people which of the four songs is their favourite
 
 ## Goals, non-goals, anti-goals
 
-- **Goal:** the first thing on screen asks "Which one's your favourite?" and shows the four songs, numbered, so the numbered sections and the closing "Comment the number." make sense from the start.
+- **Goal:** the first thing on screen asks "Which one's your favourite?" and shows the four songs, so the numbered sections and the closing "Comment the number." make sense from the start.
 - **Non-goal:** changing anything else in the clip. The artist's edit, the sections, the end card and the cover ending stay exactly as they are, only 2.5 seconds later.
 - **Anti-goals:**
   - A silent opening, or a jump in the music where the card meets the first section.
@@ -24,7 +24,7 @@ R+1 Tue ("Your favorite") asks people which of the four songs is their favourite
 ## The design
 
 **The card (2.5 seconds, 60 frames, before the footage):**
-- **Picture:** still, 1080×1920. A 2×2 grid of stills, one from each song's section of this clip, near its start. Each still is labelled with its number and song the way the sections are ("1: Faster Than Slow" … "4: Seasons"), in style F's headline look. The background is the cover, blurred and darkened, as behind the end card.
+- **Picture:** still, 1080×1920. A 2×2 grid of stills, one from each song's section of this clip, near its start. Each still is labelled with its song's name, in style F's headline look, all four at one size. (Changed 2026-12-06 on seeing the card: no number before each name. The numbered section titles and "Comment the number." in the artist's edit stay as they are.) The background is the cover, blurred and darkened, as behind the end card.
   - Kept clear of the top, where the question goes, and of the bottom and right edge, where Instagram and TikTok draw their buttons and caption.
 - **The question:** "Which one's your favourite?" as a Text+ headline in style F, at the usual headline spot. It's a title in Resolve, not part of the picture, so the artist can edit it like the other cards.
 - **Sound:** Faster Than Slow's own music from 1:13.5 to 1:16. That's the 2.5 seconds just before the first section, a little quieter than what follows, so it leads straight into it with no jump. The clip's short audio fade-in moves from the first section to the start of the card.

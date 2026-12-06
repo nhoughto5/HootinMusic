@@ -115,15 +115,15 @@ def write_coming_soon(art: Image.Image, path: Path, styles: dict, fonts: Path = 
     coming_soon_frame(art, styles, fonts).save(path, quality=92, **extra)
 
 
-def write_clip(frame: Image.Image, path: Path) -> None:
-    """A FRAMES-long, 24 fps H.264 clip of one still frame, with no audio."""
+def write_clip(frame: Image.Image, path: Path, frames: int = FRAMES) -> None:
+    """A frames-long (2 seconds unless given), 24 fps H.264 clip of one still frame, with no audio."""
     if not shutil.which("ffmpeg"):
         sys.exit("ffmpeg isn't on the PATH. Install it (choco install ffmpeg) and run this again.")
     with tempfile.TemporaryDirectory() as tmp:
         still = Path(tmp) / "frame.png"
         frame.save(still)
         done = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(still),
-                               "-frames:v", str(FRAMES), "-r", str(FPS), "-an", "-c:v", "libx264",
+                               "-frames:v", str(frames), "-r", str(FPS), "-an", "-c:v", "libx264",
                                "-pix_fmt", "yuv420p", str(path)], capture_output=True, text=True)
     if done.returncode:
         sys.exit(f"ffmpeg couldn't make {path.name}: {done.stderr.strip()}")

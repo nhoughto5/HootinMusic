@@ -33,7 +33,9 @@
 #                       ../resolve/text-styles.toml). words is the text, with \n for
 #                       a line break. scale shrinks a headline that's too wide.
 #                       fade_in and fade_out, if given, are how long it takes to
-#                       fade in and out (s). The artist has since edited the
+#                       fade in and out (s). y, if given, is how high it sits
+#                       (0 the bottom, 1 the top) in place of its style's height.
+#                       The artist has since edited the
 #                       timelines in Resolve, so they, not text, hold each clip's
 #                       final on-screen text, end cards included.
 #               fade    false for a clip that has to end abruptly (default true)
@@ -68,6 +70,9 @@ youtube_tags = "Hootin,new music,indie music"
 "Thank you, filmed" = "SelfRecorded/Thankyou.mp4"
 # The phone's screen recording of hootinmusic.com, made tall, sped up and silent by campaign/resolve/website_media.py.
 "Website, scrolled" = "website/Website_Vertical.mp4"
+# R+1 Tue's opening card: the four songs in a grid over the blurred cover. A silent,
+# 2.5-second still made by campaign/resolve/favourite_card.py make. Its sound is in [sound] below.
+"Favourite card" = "cards/Favourite_Card.mp4"
 
 # Sound used instead of a video's own: recorded apart from it, or its own sound levelled
 # by campaign/resolve/level_sound.py (speech to -16 LUFS, the 2022 song to -14). ahead is how
@@ -88,6 +93,12 @@ ahead = [[0.0, 0.0]]
 [sound."Stay Deranged, 2022"]
 file = "SelfRecorded/Levelled/oldInstagram.wav"
 ahead = [[0.0, 0.0]]
+
+# Under R+1 Tue's card: Faster Than Slow's own music, from 1:13.5, the 2.5 seconds just before
+# the clip's first section (1:16), so it runs straight into it.
+[sound."Favourite card"]
+file = "Vertical/FasterThanSlow_Vertical.mp4"
+ahead = [[0.0, 73.5]]
 
 # Markers the build puts on a source video in Resolve: [time in the video, name, note].
 # They show on the clip wherever it's used, and move with it when it's slipped.
@@ -805,9 +816,9 @@ hashtags = ""
 day = "Tue"
 name = "Your favorite"
 clip_url = ""
-title = "Which one's your favorite? | [EP TITLE] by Hootin"
+title = "Which one's your favourite? | [EP TITLE] by Hootin"
 caption = """
-It's been a few days, so I have to ask: which one's your favorite?
+It's been a few days, so I have to ask: which one's your favourite?
 
 Faster Than Slow, Old Glitch, Stay Deranged or Seasons. Tell me in the comments.
 
@@ -816,22 +827,25 @@ Haven't heard them yet? They're on Spotify, Apple Music and everywhere else: [LI
 
 [week.post.clip]
 parts = [
+  { video = "Favourite card", start = "0:00", end = "0:02.5" },
   { video = "Faster Than Slow", start = "1:16", end = "1:23" },
   { video = "Old Glitch", start = "0:49", end = "0:56" },
   { video = "Stay Deranged", start = "3:28", end = "3:35" },
   { video = "Seasons", start = "1:25", end = "1:32" },
 ]
 steps = [
-  "The teaser from R-5 Wed, with the songs numbered on screen: 1 Faster Than Slow, 2 Old Glitch, 3 Stay Deranged, 4 Seasons.",
+  "Opens on a 2.5-second card asking “Which one's your favourite?” over the four songs in a grid, with Faster Than Slow's music leading into the first section.",
+  "Then the teaser from R-5 Wed, with the songs numbered on screen: 1 Faster Than Slow, 2 Old Glitch, 3 Stay Deranged, 4 Seasons.",
   "End card: “Which one's yours? Comment the number.”",
 ]
 text = [
-  { from = "0:00.0", to = "0:07.0", style = "headline", words = "1 Faster Than Slow", scale = 0.74 },
-  { from = "0:07.0", to = "0:14.0", style = "headline", words = "2 Old Glitch" },
-  { from = "0:14.0", to = "0:21.0", style = "headline", words = "3 Stay Deranged", scale = 0.84 },
-  { from = "0:21.0", to = "0:26.0", style = "headline", words = "4 Seasons" },
-  { from = "0:26.0", to = "0:28.0", style = "headline", words = "Which one's yours?", scale = 0.72 },
-  { from = "0:26.0", to = "0:28.0", style = "line", words = "Comment the number." },
+  { from = "0:00.0", to = "0:02.5", style = "headline", words = "Which one's\nyour favourite?", scale = 0.72, y = 0.87, fade_in = 0 },
+  { from = "0:02.5", to = "0:09.5", style = "headline", words = "1: Faster Than Slow", scale = 0.74 },
+  { from = "0:09.5", to = "0:16.5", style = "headline", words = "2: Old Glitch" },
+  { from = "0:16.5", to = "0:23.5", style = "headline", words = "3: Stay Deranged", scale = 0.84 },
+  { from = "0:23.5", to = "0:28.5", style = "headline", words = "4: Seasons" },
+  { from = "0:28.5", to = "0:30.5", style = "headline", words = "Which one's yours?", scale = 0.72 },
+  { from = "0:28.5", to = "0:30.5", style = "line", words = "Comment the number." },
 ]
 
 [[week.post]]

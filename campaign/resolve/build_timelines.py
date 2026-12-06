@@ -156,7 +156,7 @@ def add_title(timeline, start, entry, styles):
         return f"Resolve wouldn't insert {entry['words']!r}"
     if not title.SetPosition({"trackIndex": TRACKS[entry["style"]], "startFrame": first}):
         return f"{entry['words']!r} overlaps another {entry['style']}"
-    style_title(title, entry["words"], styles[entry["style"]], entry.get("scale", 1), None,
+    style_title(title, entry["words"], styles[entry["style"]], entry.get("scale", 1), entry.get("y"),
                 round(entry.get("fade_in", TITLE_FADE / FPS) * FPS), round(entry.get("fade_out", TITLE_FADE / FPS) * FPS))
     return None
 

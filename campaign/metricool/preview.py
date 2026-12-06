@@ -173,8 +173,11 @@ def render_clip(post, videos):
                 for t in clip.get("text", []):
                     t_from, t_to = seconds(t["from"]), seconds(t["to"])
                     if t_from < offset + b - a and t_to > offset:
-                        cues.append({"a": a + max(t_from, offset) - offset, "b": a + min(t_to, offset + b - a) - offset,
-                                     "s": t.get("style", "caption"), "w": t.get("words", ""), "k": t.get("scale", 1)})
+                        cue = {"a": a + max(t_from, offset) - offset, "b": a + min(t_to, offset + b - a) - offset,
+                               "s": t.get("style", "caption"), "w": t.get("words", ""), "k": t.get("scale", 1)}
+                        if "y" in t:
+                            cue["y"] = t["y"]  # its own height, over the style's
+                        cues.append(cue)
                 player = (f'<div class="screen" data-cues="{html.escape(json.dumps(cues))}">{player}'
                           '<div class="overlay"></div></div>')
         if a is not None:
@@ -445,7 +448,7 @@ function drawCues(screen) {{
     const div = document.createElement('div');
     div.className = 'cue ' + c.s;
     div.textContent = c.w;
-    div.style.top = (1 - style.y) * 100 + '%';
+    div.style.top = (1 - (c.y ?? style.y)) * 100 + '%';
     div.style.fontSize = style.px * c.k * h / 1920 + 'px';
     return div;
   }}));

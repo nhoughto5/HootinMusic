@@ -4,7 +4,7 @@ import tomllib
 import unittest
 from pathlib import Path
 
-from build_timelines import clip_weeks, style_title
+from build_timelines import add_title, clip_weeks, style_title
 
 with (Path(__file__).resolve().parent / "text-styles.toml").open("rb") as f:
     STYLES = tomllib.load(f)
@@ -59,6 +59,26 @@ class StyleTitle(unittest.TestCase):
         title = FakeTitle()
         style_title(title, "Muffin Music", STYLES["headline"])
         self.assertEqual(title.tool.inputs["Center"], {1: 0.5, 2: 0.80, 3: 0.0})
+
+
+class AddTitle(unittest.TestCase):
+    """add_title on website_tail's fake timeline, with the four tracks a build starts with."""
+    def titled(self, entry):
+        from test_website_tail import Timeline  # here, not at the top: test_website_tail imports this module
+        timeline = Timeline({1: [], 2: [], 3: [], 4: []}, {}, {1: "Clip", 2: "caption", 3: "headline", 4: "line"})
+        self.assertIsNone(add_title(timeline, 0, entry, STYLES))
+        (title,) = timeline.GetItemListInTrack("video", 3)
+        return title
+
+    def test_an_entry_can_set_its_height(self):
+        title = self.titled({"from": "0:00.0", "to": "0:02.5", "style": "headline", "words": "Q", "y": 0.87, "fade_in": 0})
+        self.assertEqual(title.tool.inputs["Center"], {1: 0.5, 2: 0.87, 3: 0.0})
+        self.assertEqual((title.GetStart(), title.GetEnd()), (0, 60))
+        self.assertEqual(title.GetFades(), {"FadeIn": 0, "FadeOut": 3})
+
+    def test_without_y_it_uses_the_style_height(self):
+        title = self.titled({"from": "0:00.0", "to": "0:02.5", "style": "headline", "words": "Q"})
+        self.assertEqual(title.tool.inputs["Center"], {1: 0.5, 2: STYLES["headline"]["y"], 3: 0.0})
 
 
 WEEKS = {"week": [
