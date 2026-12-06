@@ -1,12 +1,15 @@
 """Tests for end_cards.py. Run from the repo root:  python -m unittest discover -s campaign/resolve -v"""
 
+import contextlib
+import io
 import tomllib
 import unittest
 from datetime import date
 from pathlib import Path
 
-from end_cards import (Card, after_release, backup, below, cards_in_window, find_post_timelines, ordinal_date, pick_posts,
-                       plan_end_card, post_timelines, swap_dates, swap_timeline)
+from end_cards import (Card, add_www, after_release, backup, below, cards_in_window, find_post_timelines, has_address,
+                       ordinal_date, pick_posts, plan_end_card, post_timelines, put_in_www, swap_dates, swap_timeline,
+                       www_timeline)
 from test_build_timelines import FakeComp, FakeTool
 
 with (Path(__file__).resolve().parent / "text-styles.toml").open("rb") as f:
@@ -101,7 +104,7 @@ class EndCardPlan(unittest.TestCase):
         got = plan_end_card([], False, STYLES)
         self.assertEqual([(l.track, l.style, l.words) for l in got], [
             ("end headline", "headline", "Muffin Music"), ("end date", "line", "Coming soon"),
-            ("end website", "line", "hootinmusic.com")])
+            ("end website", "line", "www.hootinmusic.com")])
         for line, y in zip(got, [0.80, 0.748, 0.70275]):
             self.assertAlmostEqual(line.y, y, places=4)
         self.assertEqual(plan_end_card([], True, STYLES)[1].words, "Out now")
@@ -109,13 +112,13 @@ class EndCardPlan(unittest.TestCase):
     def test_plan_under_a_card_that_says_coming_soon(self):
         got = plan_end_card([Card("Muffin Music", 0.80, 0.135), Card("4 new songs. Coming soon.", 0.748, 0.068)],
                             False, STYLES)
-        self.assertEqual([(l.track, l.words) for l in got], [("end website", "hootinmusic.com")])
+        self.assertEqual([(l.track, l.words) for l in got], [("end website", "www.hootinmusic.com")])
         self.assertAlmostEqual(got[0].y, 0.70275, places=4)
 
     def test_plan_under_any_other_card(self):
         got = plan_end_card([Card("Faster Than Slow", 0.8, 0.108), Card("+ 3 more songs.\nPre-save now.", 0.748, 0.068)],
                             False, STYLES)
-        self.assertEqual([(l.track, l.words) for l in got], [("end date", "Coming soon"), ("end website", "hootinmusic.com")])
+        self.assertEqual([(l.track, l.words) for l in got], [("end date", "Coming soon"), ("end website", "www.hootinmusic.com")])
         self.assertAlmostEqual(got[0].y, 0.683625, places=4)
         self.assertAlmostEqual(got[1].y, 0.638375, places=4)
 
@@ -186,6 +189,20 @@ class PickingPosts(unittest.TestCase):
         with self.assertRaises(SystemExit) as stop:
             pick_posts(DATA, ["R−4 Fri"])
         self.assertIn("R−4 Fri", str(stop.exception.code))
+
+
+PHOTO_DATA = {"week": [{"week": -6, "post": [{"day": "Mon", "name": "Coming soon", "type": "image"}]}] + DATA["week"]}
+
+
+class PhotoPosts(unittest.TestCase):
+    def test_photo_posts_have_no_timeline(self):
+        self.assertEqual([p[0] for p in post_timelines(PHOTO_DATA)], ["R-4 Mon", "R-4 Fri", "R Fri"])
+
+    def test_only_a_photo_post_stops_and_says_so(self):
+        with self.assertRaises(SystemExit) as stop:
+            pick_posts(PHOTO_DATA, ["R-6 Mon"])
+        self.assertIn("R-6 Mon", str(stop.exception.code))
+        self.assertIn("photo", str(stop.exception.code))
 
 
 class Named:
@@ -294,6 +311,117 @@ class Backups(unittest.TestCase):
         backup(self.project, timeline, "before end cards")
         self.assertEqual(self.names_in("Backups"), ["R-4 Fri - Cue the sunrise (before end cards)"])
         self.assertEqual(self.project.GetTimelineCount(), 2)
+
+
+
+class AddingWww(unittest.TestCase):
+    def test_add_www(self):
+        for old, new in [("hootinmusic.com", "www.hootinmusic.com"),
+                         ("www.hootinmusic.com", "www.hootinmusic.com"),
+                         ("WWW.hootinmusic.com", "WWW.hootinmusic.com"),
+                         ("Www.HootinMusic.com", "Www.HootinMusic.com"),
+                         ("HOOTINMUSIC.COM", "WWW.HOOTINMUSIC.COM"),
+                         ("More at\nhootinmusic.com!", "More at\nwww.hootinmusic.com!"),
+                         ("https://hootinmusic.com", "https://www.hootinmusic.com"),
+                         ("Coming soon", "Coming soon")]:
+            self.assertEqual(add_www(old), new, old)
+
+    def test_add_www_never_adds_a_second_one_or_touches_an_email(self):
+        # hand-typed lines in the clips: "www." already there with a space or a line break before the address
+        for text in ["www. hootinmusic.com", "www.\nhootinmusic.com", "WWW.  hootinmusic.com", "hello@hootinmusic.com"]:
+            self.assertEqual(add_www(text), text)
+
+    def test_www_timeline(self):
+        timeline = FakeTimeline({3: [title_item(0, 96, "Old Glitch. Coming soon.", 0.8, 0.098)],
+                                 7: [title_item(900, 948, "hootinmusic.com", 0.70275, 0.068)],
+                                 8: [title_item(900, 948, "www.hootinmusic.com", 0.6, 0.068)]})
+        self.assertEqual(www_timeline(timeline, dry_run=True), [("hootinmusic.com", "www.hootinmusic.com")])
+        self.assertEqual(timeline.text_on(7), "hootinmusic.com")  # a dry run changes nothing
+        www_timeline(timeline, dry_run=False)
+        self.assertEqual((timeline.text_on(3), timeline.text_on(7), timeline.text_on(8)),
+                         ("Old Glitch. Coming soon.", "www.hootinmusic.com", "www.hootinmusic.com"))
+
+    def test_www_timeline_stops_if_resolve_does_not_keep_the_change(self):
+        class StuckTool(FakeTool):
+            def SetInput(self, key, value):
+                return True  # says yes, keeps the old text
+
+        item = title_item(0, 96, "hootinmusic.com", 0.70275, 0.068)
+        item.tool = StuckTool()
+        item.tool.inputs.update({"StyledText": "hootinmusic.com", "Center": {1: 0.5, 2: 0.70275, 3: 0.0}, "Size": 0.068})
+        with self.assertRaises(SystemExit) as stop:
+            www_timeline(FakeTimeline({7: [item]}), dry_run=False)
+        self.assertIn('"R-4 Mon - Faster Than Slow (before www)"', str(stop.exception.code))  # the backup to restore from
+        self.assertIn("run www again", str(stop.exception.code))
+
+    def test_has_address(self):
+        self.assertTrue(has_address(FakeTimeline({7: [title_item(0, 48, "WWW.HootinMusic.com", 0.7, 0.068)]})))
+        self.assertFalse(has_address(FakeTimeline({3: [title_item(0, 48, "Coming soon", 0.7, 0.068)]})))
+
+    def test_the_date_swap_leaves_the_website_alone(self):
+        timeline = FakeTimeline({7: [title_item(900, 948, "www.hootinmusic.com", 0.7, 0.068)]})
+        self.assertEqual(swap_timeline(timeline, "March 14th", dry_run=True), [])
+
+
+class WwwProject(FakeProject):
+    """FakeProject whose timelines carry titles, and which can be made current (refocus needs it)."""
+    def add_titled(self, name, folder, tracks):
+        project = self
+
+        class Timeline(FakeTimeline):
+            def GetName(self):
+                return name
+
+            def DuplicateTimeline(self, new_name):
+                return project.add_titled(new_name, folder, {})
+
+        folder.clips.append(Named(name))
+        self.timelines.append(Timeline(tracks, names={7: "end website"}))
+        return self.timelines[-1]
+
+    def SetCurrentTimeline(self, timeline):
+        return True
+
+
+WWW_DATA = {"week": [{"week": -4, "post": [{"day": "Mon", "name": "Faster Than Slow"},
+                                           {"day": "Wed", "name": "Fixed"}, {"day": "Fri", "name": "Bare"}]}]}
+
+
+class PuttingInWww(unittest.TestCase):
+    def setUp(self):
+        self.week = FakeFolder("2 R-4 Faster Than Slow")
+        self.top = FakeFolder("Campaign timelines", [self.week])
+        self.project = WwwProject(FakeFolder("Master", [self.top]))
+        self.bare = self.project.add_titled("R-4 Mon - Faster Than Slow", self.week,
+                                            {7: [title_item(900, 948, "hootinmusic.com", 0.70275, 0.068)]})
+        self.fixed = self.project.add_titled("R-4 Wed - Fixed", self.week,
+                                             {7: [title_item(900, 948, "www.hootinmusic.com", 0.70275, 0.068)]})
+        self.none = self.project.add_titled("R-4 Fri - Bare", self.week,
+                                            {6: [title_item(900, 948, "Coming soon", 0.748, 0.068)]})
+
+    def backups(self):
+        folder = next((f for f in self.top.subs if f.GetName() == "Backups"), None)
+        return [c.GetName() for c in folder.clips] if folder else []
+
+    def test_put_in_www(self):
+        got = put_in_www(self.project, WWW_DATA, [], dry_run=False)
+        self.assertEqual(got, (["R-4 Mon"], ["R-4 Wed"], ["R-4 Fri"]))
+        self.assertEqual(self.backups(), ["R-4 Mon - Faster Than Slow (before www)"])
+        self.assertEqual((self.bare.text_on(7), self.fixed.text_on(7), self.none.text_on(6)),
+                         ("www.hootinmusic.com", "www.hootinmusic.com", "Coming soon"))
+
+    def test_put_in_www_names_the_clips_already_right(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            put_in_www(self.project, WWW_DATA, [], dry_run=True)
+        self.assertIn("Already had www: R-4 Wed.", out.getvalue())  # the artist sees their own fixes recognised
+        self.assertIn("1 line in 1 clip would change", out.getvalue())
+
+    def test_put_in_www_dry_run_changes_nothing(self):
+        got = put_in_www(self.project, WWW_DATA, [], dry_run=True)
+        self.assertEqual(got, (["R-4 Mon"], ["R-4 Wed"], ["R-4 Fri"]))
+        self.assertEqual(self.backups(), [])
+        self.assertEqual(self.bare.text_on(7), "hootinmusic.com")
 
 
 if __name__ == "__main__":

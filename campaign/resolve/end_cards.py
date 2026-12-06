@@ -1,17 +1,19 @@
 """Put the release date and the website at the end of every campaign clip, in the timelines already in Resolve.
 
-    python campaign/resolve/end_cards.py add [--dry-run] [--only "R-4 Fri"]    now: "Coming soon" and hootinmusic.com
+    python campaign/resolve/end_cards.py add [--dry-run] [--only "R-4 Fri"]    now: "Coming soon" and www.hootinmusic.com
     python campaign/resolve/end_cards.py date [--dry-run] [--date 2027-03-12]  buffer week: "Coming soon" becomes the date
     python campaign/resolve/end_cards.py cover [--dry-run] [--only "R-4 Fri"]  the cover art under the end card
+    python campaign/resolve/end_cards.py www [--dry-run] [--only "R-4 Fri"]    "hootinmusic.com" becomes "www.hootinmusic.com"
 
 Resolve has to be running with the "Hootin EP clips" project open. Only the 20 post timelines named
-from posts.toml are touched, and each one is copied into "Campaign timelines/Backups" first.
+from posts.toml are touched (photo posts have none), and each one is copied into "Campaign timelines/Backups"
+first.
 
 add works over the last 2 seconds of each clip and never moves, trims or deletes anything. It adds
 three tracks, "end headline", "end date" and "end website", with Text+ titles in style F:
-  no card on screen then          "Muffin Music", "Coming soon" and "hootinmusic.com"
-  a card saying "Coming soon"     "hootinmusic.com" under it (its "Coming soon" becomes the date)
-  any other card                  "Coming soon" and "hootinmusic.com" under it
+  no card on screen then          "Muffin Music", "Coming soon" and "www.hootinmusic.com"
+  a card saying "Coming soon"     "www.hootinmusic.com" under it (its "Coming soon" becomes the date)
+  any other card                  "Coming soon" and "www.hootinmusic.com" under it
 On release day and after (R Fri, R+1), the date line reads "Out now". A timeline that already has
 the end tracks is skipped, so running add twice changes nothing.
 
@@ -28,6 +30,11 @@ clip (COVER_ZOOM and COVER_TILT, in the Inspector). A timeline that already ends
 timeline with a "cover" track but not the cover, or one that no longer matches its "(before cover)" backup (a
 run that stopped part way, or a clip rebuilt since), stops the run with how to restore it.
 Run cover_media.py first; it makes the two clips in campaign/images/.
+
+www puts "www." in front of every "hootinmusic.com" in a clip's titles that doesn't have it yet, the artist's own
+lines included ("WWW." if the address is in capitals), and leaves the rest of each line as it is. Only a clip that
+changes is backed up first, as "(before www)". It lists every change, longest first, then the clips that were
+already right, and names any clip with no address at all, to check in Resolve.
 """
 
 import argparse
@@ -37,14 +44,14 @@ import tomllib
 from dataclasses import dataclass
 from datetime import date
 
-from build_timelines import (POSTS, PROJECT, STYLES, TOP, connect, find_clip, find_timeline, style_title, subfolder, timecode,
-                             week_label)
+from build_timelines import (POSTS, PROJECT, STYLES, TOP, connect, find_clip, find_timeline, is_photo, style_title, subfolder,
+                             timecode, week_label)
 from cover_media import BACKGROUND_CLIP, COVER_CLIP, IMAGES
 
 BACKUPS = "Backups"
 
 EP = "Muffin Music"
-WEBSITE = "hootinmusic.com"
+WEBSITE = "www.hootinmusic.com"
 WINDOW = 48  # frames: the last 2 seconds at 24 fps
 ROW = 9 / 16  # a Text+ row's height as a share of the frame's height, per unit of Size (Size is relative to the width)
 GAP = 0.007  # space between stacked lines, as a share of the frame's height
@@ -135,17 +142,26 @@ def plan_end_card(cards: list[Card], after: bool, styles: dict) -> list[NewLine]
 
 
 def post_timelines(data: dict) -> list[tuple[str, str, bool]]:
-    """(label, timeline name, after release) for every post, named as build_timelines.py names them."""
+    """(label, timeline name, after release) for every post with a clip, named as build_timelines.py names them.
+    Photo posts have no timeline, so they're left out."""
     found = []
     for week in data["week"]:
         for post in week["post"]:
+            if is_photo(post):
+                continue
             label = f"{week_label(week['week'])} {post['day']}"
             found.append((label, f"{label} - {post['name']}", after_release(week["week"], post["day"])))
     return found
 
 
 def pick_posts(data: dict, only: list[str]) -> list[tuple[str, str, bool]]:
-    """post_timelines, just the labels in only (all of them if it's empty). An unknown label stops the run."""
+    """post_timelines, just the labels in only (all of them if it's empty). A photo post's label, or an unknown
+    one, stops the run."""
+    photos = {f"{week_label(week['week'])} {post['day']}" for week in data["week"] for post in week["post"] if is_photo(post)}
+    named = [label for label in only if label in photos]
+    if named:
+        sys.exit(f"{', '.join(named)} {'is a photo post' if len(named) == 1 else 'are photo posts'}, with no clip in "
+                 "Resolve. Nothing was changed.")
     posts = post_timelines(data)
     unknown = [label for label in only if label not in {p[0] for p in posts}]
     if unknown:
@@ -328,6 +344,80 @@ def put_in_date(project, data, day, only, dry_run):
           "Check the longest lines in Resolve before rendering.")
 
 
+ADDRESS = re.compile(r"\bhootinmusic\.com", re.IGNORECASE)
+WWW_BEFORE = re.compile(r"www\.\s*$", re.IGNORECASE)  # "www." just before, even with a space or line break between
+
+
+def add_www(text: str) -> str:
+    """Every "hootinmusic.com" without "www." in front (in any capitals, even with a space or line break between)
+    gets it: "WWW." if the address is in capitals. An email address (…@hootinmusic.com) is left alone."""
+    def fix(m):
+        before = text[:m.start()]
+        if WWW_BEFORE.search(before) or before.endswith("@"):
+            return m.group()
+        return ("WWW." if m.group().isupper() else "www.") + m.group()
+    return ADDRESS.sub(fix, text)
+
+
+def titles(timeline):
+    """(item, its Text+ tool) for every title on every video track."""
+    for track in range(1, timeline.GetTrackCount("video") + 1):
+        for item in timeline.GetItemListInTrack("video", track) or []:
+            tool = template(item)
+            if tool:
+                yield item, tool
+
+
+def has_address(timeline) -> bool:
+    return any("hootinmusic.com" in str(tool.GetInput("StyledText")).lower() for _, tool in titles(timeline))
+
+
+def www_timeline(timeline, dry_run: bool) -> list[tuple[str, str]]:
+    """add_www on every title in the timeline. Returns (old, new) for each title that changes."""
+    changes = []
+    for _, tool in titles(timeline):
+        old = tool.GetInput("StyledText")
+        if not isinstance(old, str):
+            continue
+        new = add_www(old)
+        if new != old:
+            changes.append((old, new))
+            if not dry_run:
+                tool.SetInput("StyledText", new)
+                if tool.GetInput("StyledText") != new:
+                    sys.exit(f"{timeline.GetName()}: Resolve didn't keep {new!r}. The project wasn't saved. Its backup "
+                             f"is \"{timeline.GetName()} (before www)\" in {TOP}/{BACKUPS}. Fix that line by hand, or "
+                             "restore the backup, then run www again: it skips whatever already has www.")
+    return changes
+
+
+def put_in_www(project, data, only, dry_run):
+    """www over the post timelines. Returns the labels (changed, already right, with no address)."""
+    found, changed, right, missing = [], [], [], []
+    for label, name, _, timeline in find_post_timelines(project, pick_posts(data, only)):
+        if not www_timeline(timeline, dry_run=True):
+            (right if has_address(timeline) else missing).append(label)
+            continue
+        if not dry_run:
+            backup(project, timeline, "before www")
+            refocus(project, timeline)
+        found += [(label, old, new) for old, new in www_timeline(timeline, dry_run)]
+        changed.append(label)
+    found.sort(key=lambda change: max(len(row) for row in change[2].split("\n")), reverse=True)
+    for label, old, new in found:
+        print(f"{label}: {old!r} -> {new!r}")
+    def count(n, word):
+        return f"{n} {word}{'' if n == 1 else 's'}"
+
+    print(f"\n{count(len(found), 'line')} in {count(len(changed), 'clip')} {'would change' if dry_run else 'changed'}, "
+          "longest first.")
+    if right:
+        print(f"Already had www: {', '.join(right)}.")
+    if missing:
+        print(f"No address at all, so check these in Resolve: {', '.join(missing)}.")
+    return changed, right, missing
+
+
 def cover_slot(timeline, first, last):
     """The track the cover background goes on: one above the highest video track with footage in [first, last)."""
     found = [n for n in range(1, timeline.GetTrackCount("video") + 1)
@@ -482,6 +572,9 @@ def main():
     cover = commands.add_parser("cover", help="put the cover under the end card in the last 2 seconds of every clip")
     cover.add_argument("--dry-run", action="store_true", help="say where each clip's cover would go, and change nothing")
     cover.add_argument("--only", action="append", default=[], metavar="LABEL", help='just this post, like "R-5 Mon" (repeatable)')
+    www = commands.add_parser("www", help='put "www." in front of every hootinmusic.com in the clips')
+    www.add_argument("--dry-run", action="store_true", help="list what would change, and change nothing")
+    www.add_argument("--only", action="append", default=[], metavar="LABEL", help='just this post, like "R-5 Mon" (repeatable)')
     args = parser.parse_args()
 
     with POSTS.open("rb") as f:
@@ -497,6 +590,8 @@ def main():
 
     if args.command == "date":
         put_in_date(project, data, day, args.only, args.dry_run)
+    elif args.command == "www":
+        changed, _, _ = put_in_www(project, data, args.only, args.dry_run)
     elif args.command == "cover":
         changed, skipped = add_covers(project, data, args.only, args.dry_run)
     else:
@@ -507,6 +602,8 @@ def main():
     resolve.GetProjectManager().SaveProject()
     if args.command in ("add", "cover"):
         print(f"\n{len(changed)} changed, {len(skipped)} left as they were. Backups are in {TOP}/{BACKUPS}.")
+    elif args.command == "www":
+        print(f"\nSaved. The {len(changed)} changed clips' backups are in {TOP}/{BACKUPS}, named \"(before www)\".")
 
 
 if __name__ == "__main__":

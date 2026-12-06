@@ -34,6 +34,7 @@ import webbrowser
 import build_csv as bc
 
 VIDEOS = bc.HERE.parent / "videos"
+IMAGES = bc.HERE.parent / "images"  # a photo post's `image` is a file here
 TEXT_STYLES = bc.HERE.parent / "resolve" / "text-styles.toml"
 RECORDED = VIDEOS / "SelfRecorded"
 PORT = 8765
@@ -121,6 +122,24 @@ def render_recordings(pairs, videos):
             f'{"".join(sections)}</details>')
 
 
+def image_file(name):
+    """A photo post's image in campaign/images/, or None if it isn't there (or the name points outside it)."""
+    file = (IMAGES / name).resolve()
+    return file if file.is_relative_to(IMAGES.resolve()) and file.is_file() else None
+
+
+def render_photo(post):
+    """A photo post's image from campaign/images/, so it can be seen before its Drive link is in."""
+    name = post.get("image", "")
+    if not name:
+        return '<p class="muted">Photo post. Name its file in campaign/images/ with image = "…" in posts.toml.</p>'
+    if not image_file(name):
+        return f'<p class="muted">{html.escape(name)} isn\'t in campaign/images/.</p>'
+    return (f'<img class="photo" src="/images/{urllib.parse.quote(name)}" alt="">'
+            f'<p class="muted">Photo post: {html.escape(name)}, as a photo on Instagram, TikTok and Facebook. '
+            'No YouTube.</p>')
+
+
 def render_clip(post, videos):
     clip = post.get("clip", {})
     url = post.get("clip_url", "")
@@ -178,6 +197,8 @@ def render_clip(post, videos):
             + f'<div class="parts{" multi" if len(parts) > 1 else ""}">{"".join(parts)}</div>'
             + text
             + (f'<ol class="steps">{steps}</ol>' if steps else ""))
+    if post.get("type") == "image":
+        return status, f'<section class="clip"><h4>Photo</h4>{thumb}{render_photo(post)}</section>'
     if not clip:
         body = '<p class="muted">No clip instructions yet.</p>'
     return status, f'<section class="clip"><h4>Clip</h4>{thumb}{body}</section>'
@@ -376,6 +397,7 @@ mark {{ background:var(--mark); color:inherit; border-radius:3px; padding:0 2px;
 .parts.multi {{ display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; }}
 .part p {{ margin:4px 0; font-size:14px; }}
 video {{ display:block; width:auto; max-width:100%; max-height:420px; border-radius:8px; background:#000; }}
+.photo {{ display:block; max-width:100%; max-height:420px; border-radius:8px; margin-bottom:6px; }}
 .screen {{ position:relative; display:inline-block; max-width:100%; }}
 .overlay {{ position:absolute; left:0; top:0; pointer-events:none; overflow:hidden; }}
 .cue {{ position:absolute; left:50%; transform:translate(-50%, -50%); white-space:pre; text-align:center; line-height:1.15; }}
@@ -470,6 +492,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     self.send_error(404)
             elif path.startswith("/videos/"):
                 self.send_video(urllib.parse.unquote(path[8:]))
+            elif path.startswith("/images/"):
+                file = image_file(urllib.parse.unquote(path[8:]))
+                if file:
+                    kind = "image/png" if file.suffix.lower() == ".png" else "image/jpeg"
+                    self.send_bytes(file.read_bytes(), kind)
+                else:
+                    self.send_error(404)
             else:
                 self.send_error(404)
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):

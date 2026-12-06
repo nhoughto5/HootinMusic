@@ -16,9 +16,12 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 
 ---
 
-## R−6 · Buffer week
+## R−6 · Buffer week, and the warm-up
 
-**Nothing posts this week.** It's for putting the date on the clips, rendering them, uploading them to Drive and loading Metricool. The steps are in the plan's [buffer week](marketing-plan.md#buffer-week-r6-about-2-hours).
+**Scheduled (loaded on kickoff day):** Mon *Coming soon* · Wed *Nearly there* · Fri *Monday*. All three are the same image, the cover with "Coming soon" (`campaign/images/coming-soon.jpg`), as a photo on Instagram, TikTok and Facebook, with no YouTube, link or date. They wake the accounts up before the story on R−5 Mon.
+**By hand:** nothing required. Optional: reply to comments.
+
+Otherwise the week is for putting the date on the clips, rendering them, uploading them to Drive and loading Metricool. The steps are in the plan's [buffer week](marketing-plan.md#buffer-week-r6-about-2-hours).
 
 ---
 
@@ -79,7 +82,7 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 **Scheduled:** Tue *Your favorite* · Fri *Thank you* (you, to camera, then the website scrolling)
 **DM #3, sent by hand mid-week.**
 **Optional Stories:** reshare friends' posts and messages about the songs (with their OK).
-**After Friday's post, by hand (about 5 min):** make hootinmusic.com the first link in every bio, in place of HyperFollow. The HyperFollow page is only about *Muffin Music*, while the website keeps up with everything you release. Switch the Instagram, Facebook and YouTube profile pictures back from the cover, too.
+**After Friday's post, by hand (about 5 min):** make www.hootinmusic.com the first link in every bio, in place of HyperFollow. The HyperFollow page is only about *Muffin Music*, while the website keeps up with everything you release. Switch the Instagram, Facebook and YouTube profile pictures back from the cover, too.
 
 ---
 
@@ -160,6 +163,6 @@ Make a clip, upload it to Google Drive (shared as "Anyone with the link", Editor
 Posts marked ● in the calendar need something from you: a phone video, or your 2022 Instagram video of Stay Deranged. Each card says what to record and what to say, and the page's "For anything you record yourself" box covers how.
 
 - Export every clip with audio at **128 kbps or lower**, because Instagram rejects anything higher.
-- A post that uses the cover art needs `type = "image"` in `posts.toml`. Image posts go to Instagram, TikTok (as a photo) and Facebook, but not YouTube.
+- A post that uses the cover art needs `type = "image"` in `posts.toml`. Image posts go to Instagram, TikTok (as a photo) and Facebook, but not YouTube, and have no timeline in Resolve. The three R−6 warm-up posts are the only ones. Their `image` names the file in `campaign/images/`, which the preview shows until the Drive link is in.
 
-That's **20 feed posts** in total, plus 4 videos on YouTube, 3 rounds of DMs, and the optional Stories.
+That's **20 clips plus 3 warm-up photos: 23 feed posts** in total, plus 4 videos on YouTube, 3 rounds of DMs, and the optional Stories.

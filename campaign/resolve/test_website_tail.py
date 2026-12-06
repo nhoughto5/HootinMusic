@@ -297,6 +297,14 @@ class AddingTheWebsite(unittest.TestCase):
         self.assertEqual(footage.fades, {"FadeIn": 0.0, "FadeOut": 0})
         self.assertIs(project.current, other)
 
+    def test_a_photo_week_first_changes_nothing_for_r1_fri(self):
+        tl, _, project = setup()
+        photo_first = {**DATA, "week": [{"week": -6, "post": [{"day": "Mon", "name": "Coming soon", "type": "image"}]}]
+                       + DATA["week"]}
+        self.assertTrue(add_website(project, photo_first, STYLES, dry_run=False))
+        self.assertEqual(sorted((i.start, i.end, i.name) for i in tl.GetItemListInTrack("video", 1)),
+                         [(0, 610, "Thankyou.mp4"), (610, 802, CLIP)])
+
     def test_dry_run_changes_nothing(self):
         tl, _, project = setup()
         before = rows(tl)

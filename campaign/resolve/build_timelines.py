@@ -65,6 +65,18 @@ def week_label(week):
     return "R" if week == 0 else f"R{week:+d}"
 
 
+def is_photo(post):
+    """A photo post (type = "image" in posts.toml) has no clip, so no timeline in Resolve."""
+    return post.get("type") == "image"
+
+
+def clip_weeks(data):
+    """(folder number, week, its posts with clips) for each week that has any, numbered from 1. A week of only
+    photo posts gets no folder, so the week folders keep their numbers ("1 R-5 The story", ...)."""
+    weeks = [(week, [post for post in week["post"] if not is_photo(post)]) for week in data["week"]]
+    return [(n, week, posts) for n, (week, posts) in enumerate(((w, p) for w, p in weeks if p), 1)]
+
+
 def timecode(frame):
     return f"{frame // (3600 * FPS):02d}:{frame // (60 * FPS) % 60:02d}:{frame // FPS % 60:02d}:{frame % FPS:02d}"
 
@@ -304,9 +316,9 @@ def main():
     mark_takes(media_pool, data)
 
     built, skipped, problems = [], [], {}
-    for n, week in enumerate(data["week"], 1):
+    for n, week, posts in clip_weeks(data):
         folder = subfolder(media_pool, top, f"{n} {week_label(week['week'])} {week['focus']}")
-        for post in week["post"]:
+        for post in posts:
             label = f"{week_label(week['week'])} {post['day']}"
             name = f"{label} - {post['name']}"
             existing = find_timeline(project, name)

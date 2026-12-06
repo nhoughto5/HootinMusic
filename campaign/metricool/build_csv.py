@@ -1,7 +1,9 @@
 """Build the Metricool import CSV from posts.toml.
 
-    python build_csv.py          writes metricool-import.csv, with every post
-    python build_csv.py --test   writes metricool-test.csv: the first post only, as drafts
+    python build_csv.py                    writes metricool-import.csv, with every post except the kickoff weeks
+    python build_csv.py --kickoff          writes metricool-kickoff.csv: just the weeks marked load = "kickoff"
+                                           in posts.toml (the R-6 warm-up), loaded on kickoff day
+    python build_csv.py [--kickoff] --test writes metricool-test.csv: the first post of that set only, as drafts
 
 Everything is checked first. If anything isn't ready, it lists the problems
 and writes nothing.
@@ -173,20 +175,41 @@ def fail(errors):
     sys.exit(1)
 
 
+def select_posts(data, kickoff):
+    """(the (week, post) pairs to build, the ones left out): the weeks marked load = "kickoff" with --kickoff,
+    every other week without it."""
+    chosen, left_out = [], []
+    for week in data.get("week", []):
+        for post in week.get("post", []):
+            (chosen if (week.get("load") == "kickoff") == kickoff else left_out).append((week, post))
+    return chosen, left_out
+
+
+def out_name(test, kickoff):
+    return "metricool-test.csv" if test else "metricool-kickoff.csv" if kickoff else "metricool-import.csv"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--test", action="store_true",
                         help="write only the first post, as drafts, to metricool-test.csv")
+    parser.add_argument("--kickoff", action="store_true",
+                        help='only the weeks marked load = "kickoff" (the warm-up), to metricool-kickoff.csv')
     args = parser.parse_args()
 
     with POSTS.open("rb") as f:
         data = tomllib.load(f)
     release = data.get("release", {})
-    pairs = [(week, post) for week in data.get("week", []) for post in week.get("post", [])]
+    errors = [f'{week_label(week["week"])}: load must be "kickoff", or left out.'
+              for week in data.get("week", []) if week.get("load", "kickoff") != "kickoff"]
+    if errors:
+        fail(errors)
+    pairs, left_out = select_posts(data, args.kickoff)
+    if args.kickoff and not pairs:
+        fail(['No week has load = "kickoff" in posts.toml, so there\'s nothing to load on kickoff day.'])
     if args.test:
         pairs = pairs[:1]
 
-    errors = []
     date = check_release(release, errors)
     for week, post in pairs:
         check_post(week, post, errors)
@@ -200,7 +223,7 @@ def main():
 
     with TEMPLATE.open(encoding="utf-8-sig", newline="") as f:
         header = next(csv.reader(f))
-    out = HERE / ("metricool-test.csv" if args.test else "metricool-import.csv")
+    out = HERE / out_name(args.test, args.kickoff)
     rows = [r for *_, post_rows in built for r in post_rows]
     try:
         with out.open("w", encoding="utf-8-sig", newline="") as f:
@@ -218,6 +241,9 @@ def main():
     for week, post, when, time, _ in built:
         past = "  <- already past" if when < today else ""
         print(f"  {when:%a %b} {when.day:>2}  {time}  {week_label(week['week']):<4} {post['name']}{past}{'  (image)' if post.get('type') == 'image' else ''}")
+    if not args.kickoff and left_out:
+        names = ", ".join(f"{week_label(week['week'])} {post['day']} ({post.get('name', 'unnamed')})" for week, post in left_out)
+        print(f"\nLeft out, because they're loaded on kickoff day with --kickoff: {names}.")
     print("\nIn Metricool's Planning calendar, open the options menu and choose Import CSV.\n"
           "Pick YYYY-MM-DD for the date format and 00:00:00 for the time format.")
 

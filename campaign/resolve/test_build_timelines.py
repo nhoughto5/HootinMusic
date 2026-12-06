@@ -4,7 +4,7 @@ import tomllib
 import unittest
 from pathlib import Path
 
-from build_timelines import style_title
+from build_timelines import clip_weeks, style_title
 
 with (Path(__file__).resolve().parent / "text-styles.toml").open("rb") as f:
     STYLES = tomllib.load(f)
@@ -59,6 +59,19 @@ class StyleTitle(unittest.TestCase):
         title = FakeTitle()
         style_title(title, "Muffin Music", STYLES["headline"])
         self.assertEqual(title.tool.inputs["Center"], {1: 0.5, 2: 0.80, 3: 0.0})
+
+
+WEEKS = {"week": [
+    {"week": -6, "focus": "Warm-up", "post": [{"day": "Mon", "name": "Coming soon", "type": "image"}]},
+    {"week": -5, "focus": "The story", "post": [{"day": "Mon", "name": "The story"},
+                                                {"day": "Fri", "name": "A photo", "type": "image"}]},
+    {"week": -4, "focus": "Faster Than Slow", "post": [{"day": "Mon", "name": "Faster Than Slow"}]}]}
+
+
+class ClipWeeks(unittest.TestCase):
+    def test_photo_posts_and_photo_only_weeks_get_no_timeline_or_folder(self):
+        got = [(n, week["week"], [p["name"] for p in posts]) for n, week, posts in clip_weeks(WEEKS)]
+        self.assertEqual(got, [(1, -5, ["The story"]), (2, -4, ["Faster Than Slow"])])  # folders keep "1 R-5 ..."
 
 
 if __name__ == "__main__":
