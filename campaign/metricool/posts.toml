@@ -48,7 +48,7 @@
 #             of the normal import. Only the R-6 warm-up has it.
 
 [release]
-date = 2027-02-19 # the release Friday, written as 2027-03-05 (picked 2026-12-07)
+date = 2027-02-19 # the release Friday, written as YYYY-MM-DD with no quotes (picked 2026-12-07)
 ep_title = "Muffin Music"
 link = "https://distrokid.com/hyperfollow/hootin/muffin-music"  # the DistroKid HyperFollow link
 time = "18:00"    # when posts go out, in the brand's time zone in Metricool
