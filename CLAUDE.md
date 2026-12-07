@@ -30,7 +30,7 @@ The repo is **public**, and the artist chose (2026-11-01) to commit the campaign
 
 - The plan was approved on 2026-10-18.
 - The release date is deliberately unpicked. It gets chosen on kickoff day, once every Phase 1 asset is ready.
-- **Clips:** each post's `clip` table in `posts.toml` holds the clip: its parts, its timed on-screen text (`text`) and steps. Claude builds each clip as a Resolve timeline from that table, and the artist reviews and tweaks it. The artist has since edited every timeline, so the timelines, not `text`, now hold each clip's final on-screen text. Finished clips go to Google Drive, and each share link goes in that post's `clip_url`. Canvas loops stay the artist's call.
+- **Clips:** each post's `clip` table in `posts.toml` holds the clip: its parts, its timed on-screen text (`text`) and steps. Claude builds each clip as a Resolve timeline from that table, and the artist reviews and tweaks it. The artist has since edited every timeline, so the timelines, not `text`, now hold each clip's final on-screen text. Finished clips go to Google Drive, and each share link goes in that post's `clip_url`. The Spotify Canvas is done: one loop for all four songs, made by the cover's artist (`videos/canvas/`, see the plan's Phase 1).
 - **Preview:** `python campaign/metricool/preview.py` serves a live page of every post, with its clip instructions, a player for each part with the on-screen text drawn over it, each photo post's image from `campaign/images/`, and a ready check. It reloads when `posts.toml` changes, but a change to `preview.py` itself needs a restart. Use Chrome or Edge, because VS Code's built-in browser can't play MP4s.
 - **Feed posts:** [campaign/metricool/posts.toml](campaign/metricool/posts.toml) is the only place captions live. `build_csv.py` next to it turns them into Metricool's import CSV. Run it with `--test` for a one-post draft file. Weeks marked `load = "kickoff"` (the R−6 warm-up) are built only with `--kickoff`, on kickoff day, and the normal build leaves them out. Its tests run with `python -m unittest discover -s campaign/metricool`.
 - **Photo posts** (`type = "image"`, the three R−6 warm-up posts) have no clip and no Resolve timeline. `build_timelines.py` and `end_cards.py` skip them, and the week folders count only weeks with clips.
@@ -41,7 +41,7 @@ The repo is **public**, and the artist chose (2026-11-01) to commit the campaign
 - **Never use the daughter's name or any image of her.** That includes partial shots, silhouettes and ultrasounds. The repo is public, so her name must never appear in any file here either. The story stays at the conservative level set out in the plan unless the artist loosens it.
 - **Official platform tools and APIs only.** No scraping, no auto-like or auto-comment bots, no automated DMs.
 - **Nothing in the live campaign may depend on the artist's computer being on.** Local scripts are fine for prep only.
-- **The budget is $200 total.**
+- **The budget is $200 total.** DistroKid's own plan is outside it.
 
 ### Tools and accounts
 

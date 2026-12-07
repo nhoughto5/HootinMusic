@@ -41,7 +41,7 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
 
 ## Constraints
 
-- **Budget:** $200 total, including any paid tool plans and ads.
+- **Budget:** $200 total, including any paid tool plans and ads. DistroKid's own plan is outside it (the artist, 2026-12-07).
 - **No local automation.** The artist's computer isn't always on, so nothing can depend on a local cron job or script. All scheduling runs in the cloud on the platforms' or tools' own servers.
 - **Official tools only.** Use each platform's own features, or schedulers that publish through official APIs.
 - **The date isn't fixed.** Prep has no deadline. The release date is chosen at kickoff, once every asset is ready.
@@ -100,7 +100,7 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
 | Tool | Used for | Notes |
 |---|---|---|
 | **Metricool** | Scheduling every feed post to Instagram (Reels/posts), Facebook, TikTok and YouTube (Shorts and full videos) | Start on the free plan and upgrade if limits get in the way. Paid was about $20–25/month last checked (not re-verified). Every feed post is loaded in one go by importing a CSV. `metricool/build_csv.py` builds it from `metricool/posts.toml`. Metricool fetches each clip from a Google Drive link, and the link never appears in the post. Check that Import CSV is available on your plan. |
-| **DistroKid** | Delivering the songs. Its **HyperFollow** page is the one link used everywhere | HyperFollow acts as a pre-save page before release and switches to "listen now" links on release day. Confirm this at kickoff. |
+| **DistroKid** | Delivering the songs. Its **HyperFollow** page is the one link used everywhere | HyperFollow acts as a pre-save page before release and switches to "listen now" links on release day. Confirm this at kickoff. A future release date needs the Musician Plus or Ultimate plan; the artist is on Ultimate (confirmed 2026-12-07). Leave YouTube Content ID off in the upload form, so the campaign's own videos and Shorts can't get claimed. |
 | **YouTube Studio** | Scheduling the release-day video(s) and the Premiere | Premieres give a countdown page with a "notify me" button. |
 | **Spotify for Artists** | Pitching one song (gets it into followers' Release Radar) and uploading the Canvas | The pitch must be in at least 7 days before release. It only works once the release appears in Spotify for Artists, a few days after the DistroKid upload. The artist has access to Hootin's profile (confirmed 2026-12-07). |
 | **Meta Ads Manager** (or the "Boost" button) | Boosting the story post on R−5, and a clip on release week | Done by hand. The story post goes to followers only, through a custom audience with audience expansion off. On release week it boosts whichever clip actually did best. |
