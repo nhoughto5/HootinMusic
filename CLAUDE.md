@@ -29,7 +29,7 @@ The repo is **public**, and the artist chose (2026-11-01) to commit the campaign
 **Source of truth: [campaign/marketing-plan.md](campaign/marketing-plan.md).** Read it before doing campaign work. When a decision changes, update the plan; don't repeat it here.
 
 - The plan was approved on 2026-10-18.
-- The release date is deliberately unpicked. It gets chosen on kickoff day, once every Phase 1 asset is ready.
+- The release date is **Friday, February 19, 2027** (picked 2026-12-07). It's in `[release]` in `posts.toml`. The first warm-up post goes out Monday, January 4.
 - **Clips:** each post's `clip` table in `posts.toml` holds the clip: its parts, its timed on-screen text (`text`) and steps. Claude builds each clip as a Resolve timeline from that table, and the artist reviews and tweaks it. The artist has since edited every timeline, so the timelines, not `text`, now hold each clip's final on-screen text. Finished clips go to Google Drive, and each share link goes in that post's `clip_url`. The Spotify Canvas is done: one loop for all four songs, made by the cover's artist (`videos/canvas/`, see the plan's Phase 1).
 - **Preview:** `python campaign/metricool/preview.py` serves a live page of every post, with its clip instructions, a player for each part with the on-screen text drawn over it, each photo post's image from `campaign/images/`, and a ready check. It reloads when `posts.toml` changes, but a change to `preview.py` itself needs a restart. Use Chrome or Edge, because VS Code's built-in browser can't play MP4s.
 - **Feed posts:** [campaign/metricool/posts.toml](campaign/metricool/posts.toml) is the only place captions live. `build_csv.py` next to it turns them into Metricool's import CSV. Run it with `--test` for a one-post draft file. Weeks marked `load = "kickoff"` (the R−6 warm-up) are built only with `--kickoff`, on kickoff day, and the normal build leaves them out. Its tests run with `python -m unittest discover -s campaign/metricool`.
@@ -73,7 +73,7 @@ The design and build plan are in `docs/superpowers/`: [the design](docs/superpow
   - The site shows each playlist as it is. If something looks wrong, fix the playlist on YouTube, not the site's code.
 - **Commands:**
   - `npm run dev`: the site as it is today.
-  - `npm run preview:launch` and `npm run preview:release`: *Muffin Music* before release and from release day.
+  - `npm run preview:launch` and `npm run preview:release`: *Muffin Music* five days before its February 19 release, and on release day.
   - `npm test` and `npm run test:build`: the unit tests, and the build tests. If every test file fails with "Vitest failed to find the current suite", Vitest's cache has gone stale: delete `node_modules/.vitest-cache` and run them again (happened 2026-12-06).
   - `npm run playlists`: the channel's playlist IDs.
 - **Deploy:** GitHub Actions (`.github/workflows/site.yml`) builds every push. On `master` it also deploys to GitHub Pages.
@@ -87,6 +87,7 @@ The design and build plan are in `docs/superpowers/`: [the design](docs/superpow
 - `docs/superpowers/`: the website's design and build plan.
 - `campaign/marketing-plan.md`: the plan.
 - `campaign/content-calendar.md`: by-hand tasks week by week, plus the profile, website and YouTube copy.
+- `campaign/youtube-videos.md`: the four music videos' YouTube titles, descriptions (with the lyrics) and settings, ready to paste.
 - `campaign/recording-guide.md`: how the artist sets up and records the posts they record themselves (room, lights, camera, sound).
 - `campaign/metricool/`:
   - `posts.toml`: the feed posts.

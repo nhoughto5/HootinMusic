@@ -7,6 +7,7 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 ## How to read this
 
 - **Weeks** count back from release day (**R**, a Friday). Feed posts go out **Monday, Wednesday and Friday**.
+- **Release day is Friday, February 19, 2027.** The weeks start on these Mondays: R−6 January 4, R−5 January 11, R−4 January 18, R−3 January 25, R−2 February 1, R−1 February 8, R February 15, R+1 February 22. The last post is Friday, February 26.
 - Each feed post goes to **Instagram, TikTok, YouTube Shorts and Facebook** from Metricool, using the same vertical clip.
 - **The EP is called *Muffin Music*.**
 - **Placeholders** get filled in on kickoff day:
@@ -38,7 +39,7 @@ Otherwise the week is for putting the date on the clips, rendering them, uploadi
 ## R−4 · Faster Than Slow
 
 **Scheduled:** Mon *Faster Than Slow* · Wed *Little hands over sound* · Fri *Cue the sunrise*
-**Required this week:** once the release shows up in Spotify for Artists, pitch *Faster Than Slow* and upload `videos/canvas/MuffinMusic_Canvas_8s.mp4` as the Canvas on all four songs.
+**Required by this week, if not done already:** as soon as the release shows up in Spotify for Artists, pitch *Faster Than Slow* and upload `videos/canvas/MuffinMusic_Canvas_8s.mp4` as the Canvas on all four songs.
 **Optional Story:** a "Cue the sunrise" lyric card with a poll: "Sunrise person or sunset person?"
 
 ---
@@ -68,7 +69,7 @@ Otherwise the week is for putting the date on the clips, rendering them, uploadi
 ## R · Release week
 
 **Scheduled:** Mon *This Friday* · Thu *Tomorrow* · Fri *Out now* (9 am)
-**Fri on YouTube (set up in YouTube Studio on kickoff day):** the *Faster Than Slow* Premiere, plus the other three videos published at the same moment in a "Muffin Music" playlist. Descriptions are in the YouTube section below.
+**Fri on YouTube (set up in YouTube Studio on kickoff day):** the *Faster Than Slow* Premiere, plus the other three videos published at the same moment in a "Muffin Music" playlist. Titles, descriptions and settings are in [youtube-videos.md](youtube-videos.md).
 **Share *Out now* from your personal accounts, by hand on Friday (about 3 min):** on Facebook, share the Page's post to your personal profile and to the HootinMusic profile; on Instagram, Repost it or share it to your Story.
 **Website, by hand on Friday (optional, about 5 min):**
 - Add the Muffin Music playlist's ID to `src/data/releases.json` (`muffin-music.playlist`) and push, so the Music page links it. The site does everything else by itself.
@@ -138,20 +139,7 @@ The profiles change on kickoff day and change back after R+1 Fri's post. Why, an
 
 ## YouTube video descriptions
 
-Use this for all four videos, and adjust the one-line description for each song:
-
-> **[SONG]** by Hootin, from the EP Muffin Music.
-> [One line about the song, taken from its week's posts.]
->
-> Listen everywhere: [LINK]
-> More from Hootin: https://www.hootinmusic.com
->
-> Lyrics:
-> [paste from the `lyrics/` folder]
-
-The *Faster Than Slow* Premiere uses `images/cover-thumbnail.jpg` as its thumbnail, so the countdown page shows the cover.
-
-For Seasons, credit Nicole Smith in both places: title the video "Seasons (ft. Nicole Smith)", and start the description with "**Seasons** by Hootin, featuring Nicole Smith, from the EP Muffin Music."
+The four videos' titles, descriptions (with the lyrics) and settings are ready to paste, in [youtube-videos.md](youtube-videos.md). All four are scheduled for Friday, February 19 at 9:00 am, with *Faster Than Slow* as the Premiere and `images/cover-thumbnail.jpg` as its thumbnail. Seasons credits Nicole Smith in its title, "Hootin - Seasons (ft. Nicole Smith)", and in its description's first line.
 
 ---
 

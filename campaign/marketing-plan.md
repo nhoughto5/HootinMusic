@@ -1,6 +1,6 @@
 # Hootin EP Release Campaign: Plan
 
-_Written 2026-10-18. Release date not chosen yet (see "Picking the date")._
+_Written 2026-10-18. Release day: **Friday, February 19, 2027** (picked 2026-12-07)._
 
 ## What this is and why
 
@@ -52,7 +52,7 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
 - The story about the daughter's early arrival is shared. Her name and image are not.
 - Use an off-the-shelf cloud scheduler rather than custom code: **Metricool**. The artist is setting up the account.
 - The distributor is **DistroKid**.
-- Don't lock a release date now. Plan in relative weeks, and pick the date when everything is ready.
+- Don't lock a release date now. Plan in relative weeks, and pick the date when everything is ready. (Picked 2026-12-07: **Friday, February 19, 2027**. It's the first Friday whose whole campaign, from the first warm-up post on Monday, January 4 to the last post on Friday, February 26, misses Christmas and New Year. BC's Family Day, Monday, February 15, only touches release week's Monday post. The artist chose no extra teaser posts in the four weeks before January 4: they'd land over the holidays, the campaign is already 23 posts to the same few dozen people, and the warm-up week already does the teasing. The time goes on getting the prep done early.)
 - **Front-load everything.** All posts written and all clips cut before kickoff, with the campaign as automated as possible. Some manual work is fine, such as posting Instagram Stories by hand.
 - **After release: "Option A".** All four videos come out on release day, followed by one wrap-up week. The other option, one video per week after release, was turned down.
 - **Clips: Claude builds them in Resolve, the artist reviews them.** Each post in `metricool/posts.toml` holds its clip: the parts of which videos, the timed on-screen text, and steps saying what it's for. Claude builds each clip from that as a timeline in the "Hootin EP clips" Resolve project. The artist reviews and tweaks the timelines, and the finished clips go to Google Drive, each share link going into its post's `clip_url`. `metricool/preview.py` shows every post with its parts playing and the on-screen text drawn over them, and whether its clip is ready. Canvas loops stay the artist's call. (Changed 2026-10-31: originally the artist was going to pick every clip alone. Changed again 2026-11-23: originally the artist was going to edit every clip.)
@@ -135,13 +135,15 @@ Everything here gets finished before a date is picked:
 
 ### Kickoff day (R−7, one sitting, about 2 hours)
 
-- Pick a **Friday at least 7 weeks out**: the campaign's 6 weeks plus a buffer week (R−6) to put the date on the clips, render them and load Metricool. "At least" matters: the first warm-up post goes out on R−6 Mon, 46 days before release day, so a Friday 49 or more days away always leaves that Monday ahead, and one 6½ weeks away may not. Friday is the industry release day and when Release Radar updates. Avoid holiday weeks.
-- Upload to DistroKid with that date and the cover (`campaign/images/Hootin_MuffinMusic_Art.jpg`), and get the HyperFollow link. On Seasons, add **Nicole Smith as a featured artist**, so streaming services show "Seasons (feat. Nicole Smith)".
-- Fill in `[release]` at the top of `metricool/posts.toml`: the date and the HyperFollow link. The EP title is already there.
+**For February 19:** the DistroKid upload is done (2026-12-07). Do the rest of this list by Sunday, January 3, because the first warm-up post goes out Monday, January 4 at 6 pm. The buffer week's steps can be done any time before Monday, January 11, when the first clip post, the story, goes out.
+
+- Pick a **Friday at least 7 weeks out**: the campaign's 6 weeks plus a buffer week (R−6) to put the date on the clips, render them and load Metricool. "At least" matters: the first warm-up post goes out on R−6 Mon, 46 days before release day, so a Friday 49 or more days away always leaves that Monday ahead, and one 6½ weeks away may not. Friday is the industry release day and when Release Radar updates. Avoid holiday weeks. (Done: February 19, 2027.)
+- Upload to DistroKid with that date and the cover (`campaign/images/Hootin_MuffinMusic_Art.jpg`), and get the HyperFollow link. Do it as soon as the date is picked: nothing else has to happen first, and the earlier it's in, the sooner the Spotify pitch and the Canvas can go in. Leave YouTube Content ID and the Social Media Pack off. (Done 2026-12-07. DistroKid makes one HyperFollow page for the whole EP, which is all the campaign uses: https://distrokid.com/hyperfollow/hootin/muffin-music.) On Seasons, add **Nicole Smith as a featured artist**, so streaming services show "Seasons (feat. Nicole Smith)".
+- Fill in `[release]` at the top of `metricool/posts.toml`: the date and the HyperFollow link. The EP title is already there. (Both are in, 2026-12-07.)
 - **Load the warm-up posts**, which go out from R−6 Mon at 6 pm, so kickoff has to happen by the weekend before:
   1. Run `python campaign/metricool/build_csv.py --kickoff --test` and import `metricool-test.csv`. It holds R−6 Mon as a draft. Check that it shows up at the right time in your time zone and that the image shows, then delete it.
   2. Run `python campaign/metricool/build_csv.py --kickoff` and import `metricool-kickoff.csv`: 3 posts as 6 rows.
-- Upload the YouTube videos as scheduled for release day, and set up the Premiere, with `campaign/images/cover-thumbnail.jpg` as its thumbnail.
+- Upload the YouTube videos as scheduled for release day, and set up the Premiere, with `campaign/images/cover-thumbnail.jpg` as its thumbnail. Titles, descriptions and settings are in [youtube-videos.md](youtube-videos.md): all four at 9:00 am on release day, the same moment as the "Out now" post, which says each song has a video on YouTube. (Uploaded 2026-12-07. None of them is public yet, which the YouTube API confirmed. What's left: switch Faster Than Slow from Private to a scheduled Premiere on January 2 or 3. That creates its public countdown page.)
 - **Update every profile** (about 15 minutes; see "The profiles change twice"). The bios' text is in the content calendar's [Profiles](content-calendar.md#profiles) section. Before changing TikTok's bio, copy the old one somewhere, because it goes back after R+1 Fri.
   - **Picture:** the cover, on the Hootin Instagram, Facebook and YouTube accounts. It switches back after R+1 Fri.
   - **Bio:** the campaign line, on all four.
@@ -152,17 +154,17 @@ Everything here gets finished before a date is picked:
     - **YouTube:** the channel's links.
     - **TikTok** has one bio link, so it stays HyperFollow. A personal account needs about 1,000 followers before TikTok shows a website field at all. If yours doesn't have one, write www.hootinmusic.com in the bio text instead. It can't be tapped there, but it's short enough to type, and the site's button leads to HyperFollow. Otherwise "link in bio" on TikTok points nowhere.
 - **Put *Muffin Music* on the website.**
-  1. Add the real cover (`campaign/images/Hootin_MuffinMusic_Art.jpg`) to `src/assets/covers/`.
-  2. In `src/data/releases.json`, set `muffin-music`'s `cover`, its `date`, and its HyperFollow link as `mainLink`.
+  1. Add the real cover (`campaign/images/Hootin_MuffinMusic_Art.jpg`) to `src/assets/covers/`, and name it and the HyperFollow link in `src/data/releases.json`. (Done 2026-12-07, as `muffin-music.jpg`. With no date, nothing shows yet, so it's safe to push. `npm run preview:launch` shows how it will look.)
+  2. In `src/data/releases.json`, set `muffin-music`'s `date` to `"2027-02-19"`. That's the only change left on the day.
   3. Run `npm test` and `npm run test:build`, then commit and push to `master`. GitHub deploys it within a few minutes.
   4. Check www.hootinmusic.com on a phone. It should say "Coming [date]" and "Pre-save".
   5. In Facebook's Sharing Debugger (developers.facebook.com/tools/debug), enter `https://www.hootinmusic.com/` and click **Scrape Again**. Facebook and Messenger keep their own copy of a page's preview, and this refreshes it so shared links show the *Muffin Music* card.
-- **Later, once the videos are uploaded:** make a public "Muffin Music" YouTube playlist with the four videos, and put its ID in `src/data/playlists.json`, in the Videos section. Scheduled Premieres stay hidden there until they've played.
+- **Later, once the videos are uploaded:** make a public "Muffin Music" YouTube playlist with the four videos, and put its ID in `src/data/playlists.json`, in the Videos section. Keep the playlist private until kickoff, because a public one shows the EP's name on the channel, and add its ID only once it's public. Scheduled Premieres stay hidden there until they've played.
   - Add the same ID to `src/data/releases.json` (`muffin-music.playlist`) only on release day. The Music page links the playlist as soon as it's there, scheduled videos or not.
 
 ### Buffer week (R−6, about 2 hours)
 
-The three warm-up posts go out this week, Monday, Wednesday and Friday, loaded on kickoff day (see "The warm-up week" above). Nothing else posts. The week is for putting the date on the clips and getting them out of Resolve and into Metricool:
+The three warm-up posts go out this week, Monday, Wednesday and Friday, loaded on kickoff day (see "The warm-up week" above). Nothing else posts. With the date picked early, the steps below can be done any time before R−5 Mon (January 11). The week is for putting the date on the clips and getting them out of Resolve and into Metricool:
 
 1. With Resolve open on "Hootin EP clips", run `python campaign/resolve/end_cards.py date --only "R-5 Mon"` and check that clip in Resolve. Then run `python campaign/resolve/end_cards.py date` for the rest. Every "Coming soon" in the clips becomes the date ("Coming March 14th"), and the end cards' "Out now" becomes "Out March 14th". It backs up each timeline first, checks that each change took, then lists every line it changed, longest first. A date is longer than "soon", so check the longest ones in Resolve. To see the list without changing anything, add `--dry-run`.
 2. Render all 20 clips: 1080×1920 MP4 (H.264). Claude then re-encodes just the audio to AAC at 128 kbps, Instagram's limit, and leaves the picture untouched.
@@ -178,7 +180,7 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 | Week | Focus | Scheduled | By hand |
 |---|---|---|---|
 | **R−5** | **The story.** "These songs were meant to arrive with my daughter. She came six weeks early." Announce the date. | Story video (the artist, to camera), four-song teaser, website post | Once the story post is up: **boost it** (about $40, followers only) and **share it** from your personal Facebook and Instagram. Optional: Story with a pre-save link sticker |
-| **R−4** | **Faster Than Slow.** The pregnancy, becoming a dad, and not running from it. It follows straight on from the story. | Clip, a note on what the song is about, second clip | **Required (about 20 min):** once the release shows in Spotify for Artists, pitch a song and upload the Canvas to all four songs. Optional: Stories. |
+| **R−4** | **Faster Than Slow.** The pregnancy, becoming a dad, and not running from it. It follows straight on from the story. | Clip, a note on what the song is about, second clip | **Required (about 20 min), if not done already:** once the release shows in Spotify for Artists, pitch a song and upload the Canvas to all four songs. Do it as soon as it shows; this week is the latest. Optional: Stories. |
 | **R−3** | **Old Glitch.** Electric alt-disco, set in a space station bar with two characters, Lena and old Jack, each dealing with tragedy alongside the other without either knowing. One post per character, opening on the "Come on in" hook. | Clip, character posts, second clip | Optional: Stories |
 | **R−2** | **Stay Deranged.** Lead with the hook: _"Honestly, I might change if this world weren't so strange, maybe I should stay deranged."_ It opens as an acoustic song and builds into a rock anthem. | Clip, a note on the song, the ending played live into the big finish | Optional: Stories |
 | **R−1** | **Seasons.** The guilt of moving on from trauma into something more hopeful. It pairs with a reflective "finally finishing these" post. Countdown starts. | Clip, reflective post (Stay Deranged in 2022 against the finished song), countdown post | **Share Friday's "One week" post** from your personal Facebook and Instagram. Optional: Story with a countdown sticker |
@@ -215,7 +217,7 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 - **Cadence:** about 3 feed posts a week, with the same clip cross-posted to all four platforms. The buffer week has three too: the warm-up photos, on every platform but YouTube.
 - **Posting time:** 6 pm in the brand's time zone, and 9 am for "Out now" on release day. The CSV needs fixed times, so Metricool's suggested times aren't used. Change it in `posts.toml`.
 - **How posts go out:** Reels on Instagram and Facebook, also shown on the Instagram feed. Shorts on YouTube in the Music category. Public on TikTok. Hashtags go everywhere except Facebook.
-- **How much of the story to tell.** The artist hasn't set the limits, so this plan stays conservative. The story is "these were meant to arrive with my daughter; she came six weeks early; the songs sat unfinished until now." The artist's wife isn't named, tagged or shown, and the hospital stay isn't described. Loosen this if the artist wants. Before kickoff, check that none of the four videos shows the daughter.
+- **How much of the story to tell.** The artist hasn't set the limits, so this plan stays conservative. The story is "these were meant to arrive with my daughter; she came six weeks early; the songs sat unfinished until now." The artist's wife isn't named, tagged or shown, and the hospital stay isn't described. Loosen this if the artist wants. None of the four videos shows the daughter (the artist confirmed it, 2026-12-07).
 - **Spending:** Metricool free plan first. A small boost for the story post on R−5, to followers only, then boosts on release week, picked by hand.
 - **"Never her image"** means no photo of her at all, including partial shots (a hand, a foot), silhouettes and ultrasounds.
 - **Assets:** most posts are built from the existing videos plus text overlays and lyric captions. Four use something the artist records (see "Personal posts" above). The story video to camera is the strongest single piece for a friends-and-family audience.
