@@ -34,7 +34,7 @@ The repo is **public**, and the artist chose (2026-11-01) to commit the campaign
 - **Preview:** `python campaign/metricool/preview.py` serves a live page of every post, with its clip instructions, a player for each part with the on-screen text drawn over it, each photo post's image from `campaign/images/`, and a ready check. It reloads when `posts.toml` changes, but a change to `preview.py` itself needs a restart. Use Chrome or Edge, because VS Code's built-in browser can't play MP4s.
 - **Feed posts:** [campaign/metricool/posts.toml](campaign/metricool/posts.toml) is the only place captions live. `build_csv.py` next to it turns them into Metricool's import CSV. Run it with `--test` for a one-post draft file. Weeks marked `load = "kickoff"` (the R−6 warm-up) are built only with `--kickoff`, on kickoff day, and the normal build leaves them out. Its tests run with `python -m unittest discover -s campaign/metricool`.
 - **Photo posts** (`type = "image"`, the three R−6 warm-up posts) have no clip and no Resolve timeline. `build_timelines.py` and `end_cards.py` skip them, and the week folders count only weeks with clips.
-- **Everything else:** [campaign/content-calendar.md](campaign/content-calendar.md) holds the weekly by-hand tasks, the DM drafts, Story ideas, and the website, profile and YouTube copy.
+- **Everything else:** [campaign/content-calendar.md](campaign/content-calendar.md) holds the weekly by-hand tasks, Story ideas, and the website, profile and YouTube copy.
 
 ### Rules that never bend
 
@@ -50,7 +50,6 @@ The repo is **public**, and the artist chose (2026-11-01) to commit the campaign
 - **YouTube Studio:** the release-day Premiere.
 - **Spotify for Artists:** the song pitch and Canvas loops.
 - **Meta Ads Manager:** the R−5 story-post boost (followers only) and release-week boosts.
-- **DMs, sent by hand** on Messenger, Instagram and TikTok.
 - **Accounts:** Instagram and YouTube are Hootin accounts, and Facebook is the Hootin Page. The older HootinMusic is a personal profile, which Metricool can't post to; it shares the key posts by hand. TikTok is the artist's personal account.
 
 ## Website
@@ -87,7 +86,7 @@ The design and build plan are in `docs/superpowers/`: [the design](docs/superpow
 - `src/`, `public/`, `scripts/`, `tests/`, `.github/`, `astro.config.mjs`, `package.json`: the website (committed).
 - `docs/superpowers/`: the website's design and build plan.
 - `campaign/marketing-plan.md`: the plan.
-- `campaign/content-calendar.md`: by-hand tasks week by week, plus the DMs and other copy.
+- `campaign/content-calendar.md`: by-hand tasks week by week, plus the profile, website and YouTube copy.
 - `campaign/recording-guide.md`: how the artist sets up and records the posts they record themselves (room, lights, camera, sound).
 - `campaign/metricool/`:
   - `posts.toml`: the feed posts.
@@ -96,7 +95,7 @@ The design and build plan are in `docs/superpowers/`: [the design](docs/superpow
   - `template.csv`: the header row of Metricool's import template. If Metricool changes its template, replace this file.
   - The generated `metricool-*.csv` files also go here.
 - `campaign/lyrics/`: the lyrics for all four songs, exactly as the artist wrote them.
-- `campaign/images/`: the cover art (`Hootin_MuffinMusic_Art.jpg`), plus the cover clips, the Premiere thumbnail and the warm-up image (`coming-soon.jpg`) `resolve/cover_media.py` makes from it.
+- `campaign/images/`: the cover art (`Hootin_MuffinMusic_Art.jpg`), plus the cover clips, the Premiere thumbnail and the warm-up image (`coming-soon.jpg`) `resolve/cover_media.py` makes from it, and the Facebook and YouTube banners (`banner-facebook.jpg`, `banner-youtube.jpg`) from `resolve/banners.py`.
   - The cover carries the title "MUFFIN MUSIC", painted on the road; the artist added it on 2026-12-05.
   - `Hootin_MuffinMusic_Art.xcf` is its layered GIMP file. It holds the two words, each with a wear mask, plus hidden flat copies of the words for retyping.
   - `Hootin_MuffinMusic_Art_no-title.jpg` is the Fiverr original, with only "HOOTIN" on it.
@@ -117,6 +116,7 @@ The design and build plan are in `docs/superpowers/`: [the design](docs/superpow
   - `build_timelines.py` builds every post's timeline from `posts.toml`, with Resolve open on the campaign project. It never touches a timeline that already exists, unless that post is named with `--rebuild`. The artist may have edited it, so rebuild only when asked.
   - `end_cards.py` puts the date and website at the end of every clip, in the artist's edited timelines. `add` put "Coming soon" and the address there (done 2026-12-03); it now writes www.hootinmusic.com. `www` puts "www." in front of every bare "hootinmusic.com" in the clips, leaving lines that already have it, and backs up only the clips it changes, as "(before www)" (done 2026-12-05: 15 changed, 5 the artist had already fixed). The artist has since lengthened the cover ending in 10 clips (R−5 Mon to R−3 Fri, and R−1 Mon). `cover --dry-run` reports those as "an earlier run stopped part way", but they're deliberate edits: never restore them from "(before cover)", which would throw the edits away. `date`, in the buffer week, turns every "Coming soon" into the date from `posts.toml`. Both back up each timeline first; `--dry-run` shows what would change, and `--only LABEL` (like "R-5 Mon", with a plain hyphen) does one clip. `cover` put the cover under the end card's words for the same last 2 seconds (done 2026-12-04). It opens a "cover background" and a "cover" track right above the footage by moving every track above it up two, so a clip's track numbers changed then. It's the same size and place in every clip; Resolve applies Tilt at 1080/1920 on these vertical timelines, which `COVER_TILT` allows for. After a `build_timelines.py --rebuild` of a clip, run `end_cards.py add --only LABEL` again, then `cover --only LABEL`, and `date` too if the date is already in. `cover` refuses a clip that doesn't match its "(before cover)" backup, so first delete or rename that clip's old backup in Backups. If a `cover` run stops part way, it says how to restore the clip from its backup. Its tests run with `python -m unittest discover -s campaign/resolve`.
   - `cover_media.py` makes the two 2-second cover clips, the 16:9 Premiere thumbnail and the 1080×1350 warm-up image `coming-soon.jpg` in `campaign/images/` from the cover art. Run it again only if the cover changes. `--coming-soon` makes only the image, leaving the clips Resolve uses alone. The image needs Windows' Georgia and Bahnschrift fonts, and keeps the art's colour profile.
+  - `banners.py` makes the Facebook Page's cover photo (`banner-facebook.jpg`, 1640×624) and the YouTube channel banner (`banner-youtube.jpg`, 2560×1440) in `campaign/images/`: the cover in the middle, over the four songs' stills, blended, blurred and turned the cover's night-sky blue (the artist's pick, 2026-12-07). The stills are the favourite card's moments, taken from the `Horizontal/` videos. Both are converted to sRGB. Run it again only if the cover or the stills change. It needs ffmpeg. Its tests are in `test_banners.py`.
   - `level_sound.py` levels the self-recorded sound into `videos/SelfRecorded/Levelled/`, which `[sound]` in `posts.toml` points at. Run it again only if a recording changes.
   - `website_media.py` makes `videos/website/Website_Vertical.mp4` from the phone's screen recording of the site: tall, silent, the whole scroll sped up to 6 seconds plus a 2-second hold. Run it again only if the recording changes.
   - `website_tail.py` puts that clip into R+1 Fri's edited timeline, between the thank-you and the ending, once (done 2026-12-05). It backs the timeline up first as "(before website)", moves the ending 8 seconds later untouched, adds the website's text from `posts.toml`, carries the music bed on A2 on under it, and skips a timeline that already has the website. After a `build_timelines.py --rebuild "R+1 Fri"` the website is already part of the build, so don't run it then. R+1 Fri's music bed, `FasterThanSlow_NoVox_mastered_chrorus.wav`, is in the artist's Downloads folder, outside the project. The artist has since lengthened R+1 Fri's ending (to 833 frames), so `--dry-run` reports it as not the way the script left it. That's a deliberate edit: never restore it from "(before website)".

@@ -1,6 +1,6 @@
 # Hootin EP: Content Calendar
 
-Everything for the campaign apart from the feed posts, week by week: what you do by hand, the DMs, Story ideas, and the website, profile and YouTube copy. The overall plan is in [marketing-plan.md](marketing-plan.md).
+Everything for the campaign apart from the feed posts, week by week: what you do by hand, Story ideas, and the website, profile and YouTube copy. The overall plan is in [marketing-plan.md](marketing-plan.md).
 
 **Feed posts live in [metricool/posts.toml](metricool/posts.toml):** every caption, clip link, YouTube title and the hashtags. `metricool/build_csv.py` turns that file into the CSV you import into Metricool. Edit captions there, not here.
 
@@ -28,7 +28,6 @@ Otherwise the week is for putting the date on the clips, rendering them, uploadi
 ## R−5 · The story
 
 **Scheduled:** Mon *The story* · Wed *Teaser* · Fri *Pre-save*
-**DM #1, sent by hand on Monday or Tuesday after the story post is up.** The wording is in the DMs section below.
 **Boost the story post, by hand, Monday evening once it's up or Tuesday morning (about 5 min):** about $40 over 3 days, in Meta Ads Manager. Audience: a custom audience of people who follow or have engaged with the Hootin Instagram and Facebook, with audience expansion off. Not Instagram's "Automatic" audience, which reaches strangers too, and this post is about your daughter. If Meta says the audience is too small, skip it and keep the money for release week.
 **Share the story post from your personal accounts, by hand (about 3 min):** on Facebook, share the Page's post to your personal profile and to the HootinMusic profile; on Instagram, Repost it or share it to your Story.
 **Website:** nothing to do. *Muffin Music* went on the home page on kickoff day.
@@ -70,7 +69,6 @@ Otherwise the week is for putting the date on the clips, rendering them, uploadi
 
 **Scheduled:** Mon *This Friday* · Thu *Tomorrow* · Fri *Out now* (9 am)
 **Fri on YouTube (set up in YouTube Studio on kickoff day):** the *Faster Than Slow* Premiere, plus the other three videos published at the same moment in a "Muffin Music" playlist. Descriptions are in the YouTube section below.
-**DM #2, sent by hand on Friday.**
 **Share *Out now* from your personal accounts, by hand on Friday (about 3 min):** on Facebook, share the Page's post to your personal profile and to the HootinMusic profile; on Instagram, Repost it or share it to your Story.
 **Website, by hand on Friday (optional, about 5 min):**
 - Add the Muffin Music playlist's ID to `src/data/releases.json` (`muffin-music.playlist`) and push, so the Music page links it. The site does everything else by itself.
@@ -84,34 +82,8 @@ Otherwise the week is for putting the date on the clips, rendering them, uploadi
 ## R+1 · Wrap-up
 
 **Scheduled:** Tue *Your favorite* · Fri *Thank you* (you, to camera, then the website scrolling)
-**DM #3, sent by hand mid-week.**
 **Optional Stories:** reshare friends' posts and messages about the songs (with their OK).
 **After Friday's post, by hand (about 10 min):** make www.hootinmusic.com the first link in every bio, in place of HyperFollow. The HyperFollow page is only about *Muffin Music*, while the website keeps up with everything you release. Change the bios to the ones for after the campaign (see [Profiles](#profiles) below), and switch the Instagram, Facebook and YouTube profile pictures back from the cover, too. The banners stay.
-
----
-
-## DMs
-
-Send these one by one, by hand, from Messenger, Instagram or TikTok, depending on how you usually talk to each person. Start each one with their name. Change the wording for anyone you're especially close to.
-
-**DM #1 · R−5 (heads-up)**
-> Hey [name]! I finally finished the four songs I was working on before my daughter showed up six weeks early. They're coming out [DATE].
->
-> If you've got ten seconds, this link lets you pre-save them so they land in your library on release day: [LINK]
->
-> No pressure at all, I just wanted you to hear it from me first.
-
-**DM #2 · R (release day)**
-> They're out! [LINK]
->
-> It would mean a lot if you gave them a listen this weekend. Faster Than Slow is the one closest to my heart.
-
-**DM #3 · R+1 (feedback)**
-> Thanks again for checking out the songs, if you got the chance. Honest question: which one did you like best?
-
-**Who gets which:**
-- Anyone who replies "I listened!" to DM #2 doesn't need DM #3. Just say thanks instead.
-- Anyone who never replied to #1 or #2 still gets #3. It's the most low-key ask of the three.
 
 ---
 
@@ -150,7 +122,7 @@ The profiles change on kickoff day and change back after R+1 Fri's post. Why, an
 
   On YouTube, make it the first line of the channel description and keep the rest. Before changing TikTok's bio, copy the old one somewhere.
 - **Picture:** the cover, `images/Hootin_MuffinMusic_Art.jpg`, on Instagram, Facebook and YouTube. TikTok keeps yours.
-- **Header:** the Facebook banner as the Page's cover photo, and the YouTube banner as the channel banner. Instagram and TikTok don't have one.
+- **Header:** `images/banner-facebook.jpg` as the Page's cover photo, and `images/banner-youtube.jpg` as the channel banner. Instagram and TikTok don't have one.
 - **Links:** HyperFollow first, the website second, as the plan's kickoff day says.
 
 **After R+1 Fri's post:**
@@ -196,4 +168,4 @@ Posts marked ● in the calendar need something from you: a phone video, or your
 - Export every clip with audio at **128 kbps or lower**, because Instagram rejects anything higher.
 - A post that uses the cover art needs `type = "image"` in `posts.toml`. Image posts go to Instagram, TikTok (as a photo) and Facebook, but not YouTube, and have no timeline in Resolve. The three R−6 warm-up posts are the only ones. Their `image` names the file in `campaign/images/`, which the preview shows until the Drive link is in.
 
-That's **20 clips plus 3 warm-up photos: 23 feed posts** in total, plus 4 videos on YouTube, 3 rounds of DMs, and the optional Stories.
+That's **20 clips plus 3 warm-up photos: 23 feed posts** in total, plus 4 videos on YouTube and the optional Stories.

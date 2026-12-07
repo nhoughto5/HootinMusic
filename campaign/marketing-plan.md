@@ -84,7 +84,7 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
   - The Page invites the profile's friends with Facebook's own "Invite friends". That's a plain notification, not a plea, so it fits "No asking for favors". Followers who aren't friends can't be invited, so the profile also posts once, plainly, that Hootin's on a Page now.
   - The HootinMusic profile shares the same three key posts as the personal accounts (below).
   - **Turned down:** keeping only the profile and posting to it by hand. That's about 23 posts over seven weeks, and no Facebook boosts.
-- **Personal messages go by DM only:** Facebook Messenger, Instagram or TikTok. No texts or emails. None of these apps can schedule messages, so the messages are written ahead and sent by hand.
+- **No personal messages** (decided 2026-12-07). The plan had three rounds of DMs, written ahead and sent by hand: a heads-up with the pre-save link on R−5, "it's out" on release day, and a question about which song people liked on R+1. The artist dropped them because they felt a bit cheesy. Friends and family now hear through the three shares from the personal accounts (below), and R+1 Tue's "Your favourite" asks the feedback question in public. If the shares seem to reach too few people, sharing more of the weeks' posts from the personal accounts is the fallback (see "How much work").
 - **A boost for the story, and shares from the personal accounts** (decided 2026-12-06). The Hootin accounts have been quiet for a long time, and many friends and family may follow only the artist's personal profiles, so three things reach them more directly:
   - **The story post gets a small boost:** about $40, by hand, on R−5 Mon, the first post that asks for anything and the one followers most need to see. It goes only to people who follow or have engaged with the Hootin Instagram and Facebook, because the post is about the artist's daughter. Instagram's "Automatic" audience and Meta's Advantage+ audience both reach strangers too, so build a custom audience in Meta Ads Manager and leave audience expansion off. If Meta says the audience is too small, skip it and keep the money for release week.
   - **Three posts get shared from the artist's personal Facebook and Instagram, by hand:** the story (R−5 Mon), "One week" (R−1 Fri) and "Out now" (R Fri). On Facebook, share the Page's post to your personal profile, and to the HootinMusic profile too. On Instagram, Repost it, which can show it in your followers' feeds and keeps it on your profile, or share it to your Story. About a minute each. Metricool can't do it: it connects only Facebook Pages and professional Instagram accounts, and its free plan holds one account per network. TikTok needs nothing, because it already is the personal account.
@@ -92,7 +92,7 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
 - **The profiles change twice** (decided 2026-12-07). Anyone who taps through from a post lands on a profile, so from kickoff day until after R+1 Fri every profile says *Muffin Music*. The exact text is in the content calendar's "Profiles" section.
   - **Bio:** one line with the date, the same on all four accounts. It reads right both before and after release, so release day needs no change, and at under 80 characters it fits TikTok's limit, the shortest. After R+1 Fri, the Hootin accounts get a line that lasts until the next release, and TikTok, the artist's personal account, gets its old bio back.
   - **Picture and links:** the cover as the profile picture, and HyperFollow as the first link (see kickoff day).
-  - **Header:** the Facebook Page's cover photo and the YouTube channel banner become the cover art on a blurred copy of itself, as at the end of every clip, laid out so nothing is cut off on a computer or a phone. They carry no date, so they go up on kickoff day and stay up after the campaign, until the next release. Instagram and TikTok have no header.
+  - **Header:** the Facebook Page's cover photo and the YouTube channel banner become the cover in the middle, over the four songs' stills, two either side. The stills are blended into one strip, blurred and turned the cover's night-sky blue, so they read as texture and the cover stays the focus (the artist's pick, 2026-12-07, after the stills at full colour looked too busy). The cover sits where every screen shows it, computer or phone. They carry no date, so they go up on kickoff day and stay up after the campaign, until the next release. Instagram and TikTok have no header.
   - **The names stay as they are.** "Hootin" is how people find the accounts, and Instagram allows only two name changes in 14 days.
 
 ## Tools
@@ -102,8 +102,7 @@ That's the whole bar. Getting to 100 plays mostly means a few dozen people who c
 | **Metricool** | Scheduling every feed post to Instagram (Reels/posts), Facebook, TikTok and YouTube (Shorts and full videos) | Start on the free plan and upgrade if limits get in the way. Paid was about $20–25/month last checked (not re-verified). Every feed post is loaded in one go by importing a CSV. `metricool/build_csv.py` builds it from `metricool/posts.toml`. Metricool fetches each clip from a Google Drive link, and the link never appears in the post. Check that Import CSV is available on your plan. |
 | **DistroKid** | Delivering the songs. Its **HyperFollow** page is the one link used everywhere | HyperFollow acts as a pre-save page before release and switches to "listen now" links on release day. Confirm this at kickoff. |
 | **YouTube Studio** | Scheduling the release-day video(s) and the Premiere | Premieres give a countdown page with a "notify me" button. |
-| **Spotify for Artists** | Pitching one song (gets it into followers' Release Radar) and uploading the Canvas | The pitch must be in at least 7 days before release. It only works once the release appears in Spotify for Artists, a few days after the DistroKid upload. |
-| **Facebook Messenger, Instagram DMs, TikTok DMs** | Personal messages to friends and family, written ahead and sent by hand | None of these can be scheduled, and automating DMs is off-limits (see anti-goals). On Facebook, the messages come from the artist's personal Messenger, because a Page can't start a conversation. Send them one by one, not as group messages. |
+| **Spotify for Artists** | Pitching one song (gets it into followers' Release Radar) and uploading the Canvas | The pitch must be in at least 7 days before release. It only works once the release appears in Spotify for Artists, a few days after the DistroKid upload. The artist has access to Hootin's profile (confirmed 2026-12-07). |
 | **Meta Ads Manager** (or the "Boost" button) | Boosting the story post on R−5, and a clip on release week | Done by hand. The story post goes to followers only, through a custom audience with audience expansion off. On release week it boosts whichever clip actually did best. |
 | **Instagram app** | Optional Stories by hand: link stickers, countdown sticker, reshared reactions | Schedulers can't add Story stickers. |
 | **Hootin website** | From kickoff day, the home page leads with *Muffin Music*: the cover with a "Coming [date]" stamp, the story, the songs and the HyperFollow button. That's the release page and the announcement in one. | Rebuilt in Astro and launched early, on 2026-12-02, so kickoff only adds *Muffin Music* to it. GitHub rebuilds it every hour, so "Pre-save" switches to "Listen" on release day, and the four videos show up once they're public in a "Muffin Music" playlist, all without the computer on. See `CLAUDE.md`. |
@@ -126,15 +125,13 @@ Everything here gets finished before a date is picked:
 - [ ] **The cover at the end of every clip.** (Done 2026-12-04: `python campaign/resolve/cover_media.py` made the clips in `campaign/images/`, and `python campaign/resolve/end_cards.py cover` put the cover under the end card in all 20 timelines, backing each up first. The artist tidies up the lyric lines that now run over it.)
 - [ ] **www.hootinmusic.com on every clip.** (Done 2026-12-05: `python campaign/resolve/end_cards.py www` changed 15 clips, each backed up first as "(before www)". The other 5 the artist had already fixed. All 20 read www.hootinmusic.com.)
 - [ ] **The warm-up image.** `python campaign/resolve/cover_media.py --coming-soon` makes `campaign/images/coming-soon.jpg`. (Made, approved by the artist and copied into `GoogleDriveSync/` on 2026-12-05. Done 2026-12-06: shared, and its link is in the `clip_url` of all three R−6 posts in `metricool/posts.toml`.)
-- [ ] **Banners for Facebook and YouTube.** Claude makes them from the cover art: one for the Facebook Page's cover photo, one for the YouTube channel banner. They go up on kickoff day (see "The profiles change twice").
+- [ ] **Banners for Facebook and YouTube.** Claude makes them from the cover art: one for the Facebook Page's cover photo, one for the YouTube channel banner. They go up on kickoff day (see "The profiles change twice"). (Done 2026-12-07: `python campaign/resolve/banners.py` made `campaign/images/banner-facebook.jpg` and `banner-youtube.jpg`.)
 - Rendering the clips and uploading them to **Google Drive** waits for the buffer week (R−6), once the date is on them.
 - [ ] Write **every post caption** for the whole campaign, with `[DATE]` and `[LINK]` placeholders. Done: they're in `metricool/posts.toml`.
-- [ ] Write the three **personal messages**: heads-up with pre-save, "it's out", and asking for feedback. Keep them short enough to paste and add a name to.
-- [ ] Make the **list** of friends and family to message, noting which app reaches each person (Messenger, Instagram or TikTok).
 - [ ] **The new website.** (Done: rebuilt in Astro. It launches early, before kickoff, at the artist's call, with Aptitude at the top until *Muffin Music* goes on at kickoff.)
 - [ ] **Cover art.** (Done 2026-12-04: made by a human, non-AI collage artist on Fiverr, and saved as `campaign/images/Hootin_MuffinMusic_Art.jpg`, 3000 × 3000 px. It came with only "HOOTIN" on it; no version without text came with it. Nothing in it could read as the daughter. On 2026-12-05 the artist added the title in GIMP, so the cover ties the art to the music: "MUFFIN MUSIC" painted on the road in worn yellow, one word per lane. The original, with only "HOOTIN", is kept as `Hootin_MuffinMusic_Art_no-title.jpg`. The layered GIMP file is `Hootin_MuffinMusic_Art.xcf`. The cover clips and the Premiere thumbnail were remade from the titled cover the same day.) The EP title is done: *Muffin Music*.
 - [ ] **Make the Hootin Facebook Page** from the HootinMusic profile (see "Facebook moves to a Page"): named Hootin, category Musician/band, website www.hootinmusic.com. Add the personal profile as a second admin with full control, invite the profile's friends, and post once on the profile that Hootin's on a Page now. (Made 2026-12-06, at facebook.com/profile.php?id=61597317000107, and the website's Facebook link in `src/data/site.json` now goes to it. If the Page gets a username, that link can switch to the shorter address; the id one keeps working either way.)
-- [ ] Connect Instagram, Facebook, TikTok and YouTube to Metricool. (Instagram, TikTok and YouTube connected 2026-12-06. Facebook waits for the Page: connect it logged into Facebook as HootinMusic, and tick the Hootin Page when Facebook asks which Pages to share.) Check first that the Hootin Instagram is a **Professional** (Creator or Business) account, which Metricool needs before it can publish. Also check that Metricool can publish to the personal TikTok account. If it can't, post the TikTok clips by hand, or use TikTok's own scheduler, which only works about 10 days ahead.
+- [ ] Connect Instagram, Facebook, TikTok and YouTube to Metricool. (All four connected: Instagram, TikTok and YouTube on 2026-12-06, and the Hootin Facebook Page on 2026-12-07.) Check first that the Hootin Instagram is a **Professional** (Creator or Business) account, which Metricool needs before it can publish. Also check that Metricool can publish to the personal TikTok account. If it can't, post the TikTok clips by hand, or use TikTok's own scheduler, which only works about 10 days ahead.
 
 ### Kickoff day (R−7, one sitting, about 2 hours)
 
@@ -180,7 +177,7 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 
 | Week | Focus | Scheduled | By hand |
 |---|---|---|---|
-| **R−5** | **The story.** "These songs were meant to arrive with my daughter. She came six weeks early." Announce the date. | Story video (the artist, to camera), four-song teaser, website post | **Personal message #1** (heads-up + pre-save link). Once the story post is up: **boost it** (about $40, followers only) and **share it** from your personal Facebook and Instagram. Optional: Story with a pre-save link sticker |
+| **R−5** | **The story.** "These songs were meant to arrive with my daughter. She came six weeks early." Announce the date. | Story video (the artist, to camera), four-song teaser, website post | Once the story post is up: **boost it** (about $40, followers only) and **share it** from your personal Facebook and Instagram. Optional: Story with a pre-save link sticker |
 | **R−4** | **Faster Than Slow.** The pregnancy, becoming a dad, and not running from it. It follows straight on from the story. | Clip, a note on what the song is about, second clip | **Required (about 20 min):** once the release shows in Spotify for Artists, pitch a song and upload the Canvas to all four songs. Optional: Stories. |
 | **R−3** | **Old Glitch.** Electric alt-disco, set in a space station bar with two characters, Lena and old Jack, each dealing with tragedy alongside the other without either knowing. One post per character, opening on the "Come on in" hook. | Clip, character posts, second clip | Optional: Stories |
 | **R−2** | **Stay Deranged.** Lead with the hook: _"Honestly, I might change if this world weren't so strange, maybe I should stay deranged."_ It opens as an acoustic song and builds into a rock anthem. | Clip, a note on the song, the ending played live into the big finish | Optional: Stories |
@@ -189,7 +186,7 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 ### Release week (R, Friday)
 
 - **Scheduled:** the songs go live via DistroKid, along with "out now" posts on every platform.
-- **By hand:** **personal message #2** ("it's out, here's the link"), and **share the "Out now" post** from your personal Facebook and Instagram.
+- **By hand:** **share the "Out now" post** from your personal Facebook and Instagram.
 - **Scheduled, YouTube:** all four videos go up on release day. My call is to make the **focus track** a Premiere and publish the other three at the same moment in an EP playlist. Four simultaneous Premieres would split the audience.
 - **By hand (about 5 min):** boost the clip that did best during the lead-up.
 - **Optional:** an "out now" Story with a listen link.
@@ -197,7 +194,6 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 ### Wrap-up week (R+1)
 
 - **Scheduled:** a thank-you video (the artist, to camera), ending on the website scrolling.
-- **By hand:** **personal message #3**, asking people what they thought.
 - **Optional:** reshare friends' reactions to Stories, and reply to comments.
 - **By hand, after the last post:** make www.hootinmusic.com the first bio link everywhere, in place of HyperFollow, change the bios to the ones for after the campaign (content calendar, "Profiles"), and switch the profile pictures back from the cover. The banners stay.
 
@@ -208,7 +204,7 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 | Phase 1 | All the creative work, at the artist's own pace |
 | Kickoff day | About 2 hours in one sitting, plus about 10 minutes loading the warm-up posts |
 | Buffer week (R−6) | About 2 hours: the date on the clips, rendering, uploading, and loading Metricool |
-| During the campaign | **Required, by hand:** the Spotify pitch + Canvas (about 20 min, once), three rounds of personal messages (R−5, R and R+1; about 15–30 min each, depending on the list size), about 5 min boosting on R−5 and again on release week, and three shares from the personal Facebook and Instagram (R−5 Mon, R−1 Fri, R Fri; about a minute each) |
+| During the campaign | **Required, by hand:** the Spotify pitch + Canvas (about 20 min, once), about 5 min boosting on R−5 and again on release week, and three shares from the personal Facebook and Instagram (R−5 Mon, R−1 Fri, R Fri; about a minute each) |
 | Optional, weekly | About 15 min: Stories, replying to comments, checking Metricool for failed posts (it emails you if one fails). Also sharing other weeks' main posts from the personal accounts, but only if many friends and family don't follow the Hootin accounts. |
 
 ## My calls (the artist can override any of these)
@@ -219,7 +215,6 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 - **Cadence:** about 3 feed posts a week, with the same clip cross-posted to all four platforms. The buffer week has three too: the warm-up photos, on every platform but YouTube.
 - **Posting time:** 6 pm in the brand's time zone, and 9 am for "Out now" on release day. The CSV needs fixed times, so Metricool's suggested times aren't used. Change it in `posts.toml`.
 - **How posts go out:** Reels on Instagram and Facebook, also shown on the Instagram feed. Shorts on YouTube in the Music category. Public on TikTok. Hashtags go everywhere except Facebook.
-- **Three waves of personal messages:** heads-up, out now, feedback.
 - **How much of the story to tell.** The artist hasn't set the limits, so this plan stays conservative. The story is "these were meant to arrive with my daughter; she came six weeks early; the songs sat unfinished until now." The artist's wife isn't named, tagged or shown, and the hospital stay isn't described. Loosen this if the artist wants. Before kickoff, check that none of the four videos shows the daughter.
 - **Spending:** Metricool free plan first. A small boost for the story post on R−5, to followers only, then boosts on release week, picked by hand.
 - **"Never her image"** means no photo of her at all, including partial shots (a hand, a foot), silhouettes and ultrasounds.
@@ -229,7 +224,6 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 
 - The exact captions, hashtags, post times and Story ideas.
 - Whether the Old Glitch character posts use clips, stills or text.
-- The wording of the three personal messages.
 - How assets are organized in this folder.
 - Whether any scripting would speed up the prep work, such as batch-cutting clips with ffmpeg or drafting caption variations. It can run locally because prep doesn't need the computer to stay on. Nothing in the campaign itself may depend on a local machine.
 
@@ -241,7 +235,5 @@ About 3 feed posts a week. Each 9:16 post is cross-posted to Instagram Reels, Ti
 
 ## Still unknown
 
-- Whether the artist already has Spotify for Artists access for Hootin.
 - How active the Facebook and TikTok audiences are compared with Instagram.
-- How many people are on the message list.
 - How many of the HootinMusic profile's friends follow the new Hootin Page by kickoff. The three key posts get shared from both profiles either way; this decides whether other weeks' posts are worth sharing too.
