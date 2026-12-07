@@ -10,8 +10,8 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 - **Release day is Friday, February 19, 2027.** The weeks start on these Mondays: R−6 January 4, R−5 January 11, R−4 January 18, R−3 January 25, R−2 February 1, R−1 February 8, R February 15, R+1 February 22. The last post is Friday, February 26.
 - Each feed post goes to **Instagram, TikTok, YouTube Shorts and Facebook** from Metricool, using the same vertical clip.
 - **The EP is called *Muffin Music*.**
-- **Placeholders** get filled in on kickoff day:
-  - `[DATE]`: the release date, written like "Friday, March 5"
+- **Placeholders** are filled in when `build_csv.py` builds the import file:
+  - `[DATE]`: the release date, written like "Friday, February 19"
   - `[LINK]`: the DistroKid HyperFollow link. In `posts.toml`, the script writes "link in bio" for Instagram, TikTok and YouTube, and the link itself for Facebook.
 - **The story stays conservative.** Your daughter is mentioned only as "my daughter". There's no name, no photo, and no hospital details, and your wife isn't named.
 
@@ -19,10 +19,10 @@ Everything for the campaign apart from the feed posts, week by week: what you do
 
 ## R−6 · Buffer week, and the warm-up
 
-**Scheduled (loaded on kickoff day):** Mon *Coming soon* · Wed *Nearly there* · Fri *Monday*. All three are the same image, the cover with "Coming soon" (`campaign/images/coming-soon.jpg`), as a photo on Instagram, TikTok and Facebook, with no YouTube, link or date. They wake the accounts up before the story on R−5 Mon.
+**Scheduled (loaded early, on 2026-12-07):** Mon *Coming soon* · Wed *Nearly there* · Fri *Monday*. All three are the same image, the cover with "Coming soon" (`campaign/images/coming-soon.jpg`), as a photo on Instagram, TikTok and Facebook, with no YouTube, link or date. They wake the accounts up before the story on R−5 Mon.
 **By hand:** nothing required. Optional: reply to comments.
 
-Otherwise the week is for putting the date on the clips, rendering them, uploading them to Drive and loading Metricool. The steps are in the plan's [buffer week](marketing-plan.md#buffer-week-r6-about-2-hours).
+The buffer week's own work (the date on the clips, rendering, Drive and Metricool) was all done early, on 2026-12-07, so nothing else is due this week.
 
 ---
 
