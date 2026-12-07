@@ -101,7 +101,7 @@ The copy it was written from:
 >
 > - **Faster Than Slow:** cue the sunrise.
 > - **Old Glitch:** a bar on a space station, where the misfits meet.
-> - **Stay Deranged:** starts quiet, ends loud.
+> - **Stay Deranged:** a mask that's safer to keep on.
 > - **Seasons (ft. Nicole Smith):** moving on, and the guilt that comes with it.
 
 (The one-liner for each song isn't on the site yet. It shows the plain track list.)

@@ -186,7 +186,7 @@ Come on in
 
 ```text
 Stay Deranged by Hootin, from the EP Muffin Music.
-It's about someone who's been pushed to the edges, trying to make peace with how hard that is to understand for people living comfortably. It starts quiet. It doesn't stay that way.
+A mask that's safer to keep on. It's about hiding who you really are because the world feels too cold to show it, and not being ready to take the mask off, even when people tell you it's okay. It starts quiet. It doesn't stay that way.
 
 Listen everywhere: https://distrokid.com/hyperfollow/hootin/muffin-music
 More from Hootin: https://www.hootinmusic.com

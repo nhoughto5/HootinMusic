@@ -18,6 +18,11 @@ from a file in campaign/videos/SelfRecorded/ that's there.
 The players play the suggested part of each video, from the files in
 campaign/videos/ named in [videos]. VS Code's built-in browser can't play
 MP4s, so use Chrome or Edge.
+
+Once a clip is rendered into campaign/GoogleDriveSync/ (resolve/render_clips.py
+names it after its timeline), the finished clip plays at the top of its card,
+beside the captions, and the cutting instructions fold away under it. The page
+reloads when a clip is re-rendered.
 """
 
 import html
@@ -37,6 +42,7 @@ VIDEOS = bc.HERE.parent / "videos"
 IMAGES = bc.HERE.parent / "images"  # a photo post's `image` is a file here
 TEXT_STYLES = bc.HERE.parent / "resolve" / "text-styles.toml"
 RECORDED = VIDEOS / "SelfRecorded"
+DRIVE = bc.HERE.parent / "GoogleDriveSync"  # the rendered clips, named after their timelines
 PORT = 8765
 DAYS = list(bc.DAY_OFFSET)
 _thumbnails = {}  # Drive file id -> (when fetched, image bytes, or None if Drive wouldn't share it)
@@ -83,9 +89,24 @@ def drive_thumbnail(file_id):
 
 
 def version():
-    """Changes whenever posts.toml is saved or a file lands in videos/SelfRecorded/, so the page reloads."""
+    """Changes whenever posts.toml is saved, a file lands in videos/SelfRecorded/, or a clip is rendered or
+    re-rendered into GoogleDriveSync/, so the page reloads."""
     recorded = RECORDED.stat().st_mtime_ns if RECORDED.is_dir() else 0
-    return f"{bc.POSTS.stat().st_mtime_ns}-{recorded}"
+    renders = [f.stat().st_mtime_ns for f in DRIVE.glob("*.mp4")] if DRIVE.is_dir() else []
+    return f"{bc.POSTS.stat().st_mtime_ns}-{recorded}-{len(renders)}-{max(renders, default=0)}"
+
+
+def rendered_name(week, post):
+    """The rendered clip's file name in GoogleDriveSync/: its timeline's name, as build_timelines.py makes it."""
+    return f"{bc.week_label(week['week'])} {post.get('day', '?')} - {post.get('name', '?')}.mp4"
+
+
+def rendered_file(name):
+    """The rendered clip in GoogleDriveSync/, or None if it isn't there (or the name points outside it)."""
+    if not name:
+        return None
+    file = (DRIVE / name).resolve()
+    return file if file.is_relative_to(DRIVE.resolve()) and file.is_file() else None
 
 
 def recorded_files(post, videos):
@@ -140,9 +161,10 @@ def render_photo(post):
             'No YouTube.</p>')
 
 
-def render_clip(post, videos):
+def render_clip(post, videos, rendered=None):
     clip = post.get("clip", {})
     url = post.get("clip_url", "")
+    finished = rendered_file(rendered) if post.get("type") != "image" else None
     match = bc.DRIVE_ID.search(url)
     if match:
         status = "checking"
@@ -151,7 +173,7 @@ def render_clip(post, videos):
     elif url:
         status, thumb = "ready", '<div class="thumb none">Link added (not on Drive, so not checked)</div>'
     else:
-        status, thumb = "todo", '<div class="thumb none">No clip yet</div>'
+        status, thumb = "todo", f'<div class="thumb none">{"Rendered, no Drive link yet" if finished else "No clip yet"}</div>'
 
     parts, offset = [], 0.0
     for part in clip.get("parts", []):
@@ -204,6 +226,12 @@ def render_clip(post, videos):
         return status, f'<section class="clip"><h4>Photo</h4>{thumb}{render_photo(post)}</section>'
     if not clip:
         body = '<p class="muted">No clip instructions yet.</p>'
+    if finished:
+        size = finished.stat().st_size / 1e6
+        body = (f'<div class="rendered"><p><b>Rendered</b> <span class="muted">{html.escape(finished.name)} · '
+                f'{size:.0f} MB</span></p><video controls preload="metadata" '
+                f'src="/rendered/{urllib.parse.quote(finished.name)}?v={finished.stat().st_mtime_ns}"></video></div>'
+                f'<details class="plan"><summary>How it was cut</summary>{body}</details>')
     return status, f'<section class="clip"><h4>Clip</h4>{thumb}{body}</section>'
 
 
@@ -233,7 +261,7 @@ def render_post(index, week, post, release, date, videos):
     if len(main_plain) > bc.CAPTION_MAX:
         warnings.append(f"The caption is {len(main_plain)} characters. The limit is {bc.CAPTION_MAX}.")
 
-    status, clip_html = render_clip(post, videos)
+    status, clip_html = render_clip(post, videos, rendered_name(week, post))
     platforms = "Instagram · TikTok · YouTube Shorts" if kind == "video" else "Instagram · TikTok photo"
     title_name = "YouTube title" if kind == "video" else "TikTok title"
     warning_html = "".join(f"<li>{html.escape(w)}</li>" for w in warnings)
@@ -400,6 +428,10 @@ mark {{ background:var(--mark); color:inherit; border-radius:3px; padding:0 2px;
 .parts.multi {{ display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; }}
 .part p {{ margin:4px 0; font-size:14px; }}
 video {{ display:block; width:auto; max-width:100%; max-height:420px; border-radius:8px; background:#000; }}
+.rendered p {{ margin:4px 0; font-size:14px; }}
+.rendered video {{ max-height:min(75vh, 680px); }}
+.plan {{ margin-top:10px; }}
+.plan summary {{ cursor:pointer; font-weight:600; }}
 .photo {{ display:block; max-width:100%; max-height:420px; border-radius:8px; margin-bottom:6px; }}
 .screen {{ position:relative; display:inline-block; max-width:100%; }}
 .overlay {{ position:absolute; left:0; top:0; pointer-events:none; overflow:hidden; }}
@@ -495,6 +527,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     self.send_error(404)
             elif path.startswith("/videos/"):
                 self.send_video(urllib.parse.unquote(path[8:]))
+            elif path.startswith("/rendered/"):
+                self.send_video(urllib.parse.unquote(path[10:]), DRIVE)
             elif path.startswith("/images/"):
                 file = image_file(urllib.parse.unquote(path[8:]))
                 if file:
@@ -515,9 +549,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def send_video(self, name):
-        file = (VIDEOS / name).resolve()
-        if not file.is_relative_to(VIDEOS.resolve()) or not file.is_file():
+    def send_video(self, name, folder=None):
+        folder = folder or VIDEOS
+        file = (folder / name).resolve()
+        if not file.is_relative_to(folder.resolve()) or not file.is_file():
             return self.send_error(404)
         size = file.stat().st_size
         start, end = 0, size - 1
