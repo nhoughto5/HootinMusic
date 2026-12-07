@@ -8,7 +8,7 @@ describe('nav and footer on every page', () => {
     test.skipIf(!exists('launch', p))(`/${p}`, () => {
       const h = page('launch', p);
       for (const href of ['/music', '/videos', '/streams', '/30MinuteJams']) expect(h).toContain(`href="${href}`);
-      for (const s of ['instagram.com/hootinmusic', 'facebook.com/hootinMusic', 'tiktok.com/@nhoughton', 'youtube.com/@hootinmusic']) expect(h).toContain(s);
+      for (const s of ['instagram.com/hootinmusic', 'facebook.com/profile.php?id=61597317000107', 'tiktok.com/@nhoughton', 'youtube.com/@hootinmusic']) expect(h).toContain(s);
       expect(h).not.toMatch(/twitter\.com|fonts\.googleapis|Lorizzle|gatsby/i);
     });
   }

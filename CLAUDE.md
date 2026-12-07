@@ -34,7 +34,7 @@ The repo is **public**, and the artist chose (2026-11-01) to commit the campaign
 - **Preview:** `python campaign/metricool/preview.py` serves a live page of every post, with its clip instructions, a player for each part with the on-screen text drawn over it, each photo post's image from `campaign/images/`, and a ready check. It reloads when `posts.toml` changes, but a change to `preview.py` itself needs a restart. Use Chrome or Edge, because VS Code's built-in browser can't play MP4s.
 - **Feed posts:** [campaign/metricool/posts.toml](campaign/metricool/posts.toml) is the only place captions live. `build_csv.py` next to it turns them into Metricool's import CSV. Run it with `--test` for a one-post draft file. Weeks marked `load = "kickoff"` (the R−6 warm-up) are built only with `--kickoff`, on kickoff day, and the normal build leaves them out. Its tests run with `python -m unittest discover -s campaign/metricool`.
 - **Photo posts** (`type = "image"`, the three R−6 warm-up posts) have no clip and no Resolve timeline. `build_timelines.py` and `end_cards.py` skip them, and the week folders count only weeks with clips.
-- **Everything else:** [campaign/content-calendar.md](campaign/content-calendar.md) holds the weekly by-hand tasks, the DM drafts, Story ideas, and the website and YouTube copy.
+- **Everything else:** [campaign/content-calendar.md](campaign/content-calendar.md) holds the weekly by-hand tasks, the DM drafts, Story ideas, and the website, profile and YouTube copy.
 
 ### Rules that never bend
 
@@ -51,7 +51,7 @@ The repo is **public**, and the artist chose (2026-11-01) to commit the campaign
 - **Spotify for Artists:** the song pitch and Canvas loops.
 - **Meta Ads Manager:** the R−5 story-post boost (followers only) and release-week boosts.
 - **DMs, sent by hand** on Messenger, Instagram and TikTok.
-- **Accounts:** Instagram, Facebook and YouTube are Hootin accounts. TikTok is the artist's personal account.
+- **Accounts:** Instagram and YouTube are Hootin accounts, and Facebook is the Hootin Page. The older HootinMusic is a personal profile, which Metricool can't post to; it shares the key posts by hand. TikTok is the artist's personal account.
 
 ## Website
 
@@ -75,7 +75,7 @@ The design and build plan are in `docs/superpowers/`: [the design](docs/superpow
 - **Commands:**
   - `npm run dev`: the site as it is today.
   - `npm run preview:launch` and `npm run preview:release`: *Muffin Music* before release and from release day.
-  - `npm test` and `npm run test:build`: the unit tests, and the build tests.
+  - `npm test` and `npm run test:build`: the unit tests, and the build tests. If every test file fails with "Vitest failed to find the current suite", Vitest's cache has gone stale: delete `node_modules/.vitest-cache` and run them again (happened 2026-12-06).
   - `npm run playlists`: the channel's playlist IDs.
 - **Deploy:** GitHub Actions (`.github/workflows/site.yml`) builds every push. On `master` it also deploys to GitHub Pages.
   - It rebuilds every hour, so new playlist videos appear, and "Pre-save" switches to "Listen" on release day by itself. A small script on the page makes the same switch in visitors' browsers in case a build is late.
@@ -130,7 +130,7 @@ The design and build plan are in `docs/superpowers/`: [the design](docs/superpow
       - The artist has since edited R+1 Tue: Faster Than Slow's sound is now one clip under the card and the first section, and the timeline runs 831 frames. So `add --dry-run` reports it as not the way the script left it. That's deliberate: never restore it from "(before card)".
     - After a `build_timelines.py --rebuild "R+1 Tue"` the card is already part of the build (it's R+1 Tue's first part in `posts.toml`, with its `[sound]`), so don't run `add` then.
   - `text-styles.toml` holds the on-screen text style. A `text` entry in `posts.toml` can set its own `y`.
-- `campaign/videos/`: the four finished music videos, in `Horizontal/` (16:9) and `Vertical/` (9:16). They're the same edits, with identical lengths, so clip times work on both. Clips are cut from `Vertical/`. The artist's own footage for the campaign goes in `SelfRecorded/`, and each file is named in `[videos]` in `posts.toml`. `website/` holds the phone's screen recording of the site, and the tall clip `website_media.py` makes from it for R+1 Fri. `cards/` holds R+1 Tue's opening card from `favourite_card.py make`.
+- `campaign/videos/`: the four finished music videos, in `Horizontal/` (16:9) and `Vertical/` (9:16). They're the same edits, with identical lengths, so clip times work on both. Clips are cut from `Vertical/`. The artist's own footage for the campaign goes in `SelfRecorded/`, and each file is named in `[videos]` in `posts.toml`. `website/` holds the phone's screen recording of the site, and the tall clip `website_media.py` makes from it for R+1 Fri. `cards/` holds R+1 Tue's opening card from `favourite_card.py make`. `canvas/` holds the Spotify Canvas the cover's artist made (`MuffinMusic_Canvas.mp4`, 8.03 s) and the copy trimmed to exactly 8.00 s for upload (`MuffinMusic_Canvas_8s.mp4`).
 - `campaign/GoogleDriveSync/`: Google Drive for desktop syncs this folder to Drive. Finished clips go here, and each one's share link goes in its post's `clip_url`. Deleting a file here deletes it from Drive too, which breaks any post that links to it.
 - **DaVinci Resolve Studio 21** is installed and the artist edits in it. External scripting works from here: set `RESOLVE_SCRIPT_API` and `RESOLVE_SCRIPT_LIB`, add `Modules` to the path, and call `scriptapp("Resolve")` while Resolve is running. The API docs are `DaVinciResolveScript.pyi` and `README.md` in `C:\ProgramData\Blackmagic Design\DaVinci Resolve\Support\Developer\Scripting\`. Never modify the artist's existing projects (FasterThanSlow, Old_Glitch, Stay_Deranged, Seasons and others). Work only in projects made for the campaign. In the campaign project, "Hootin EP clips", every timeline Claude makes goes in the media pool folder "Campaign timelines": a numbered sub-folder per week, plus "Reference" for "Text style F" and the Stay Deranged session, and "Backups" for the copies `end_cards.py` makes before it changes a timeline. The cover clips are in the media pool bin "images".
 - `.superpowers/brainstorm/`: mockups from planning. `roadmap-v2.html` is out of date in places. Where it disagrees with the plan, the plan wins.
